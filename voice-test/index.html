@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2eee6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voice Test">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Voice Test · MONOC</title>
+<style>
+:root{--bg:#f2eee6;--panel:#fbf9f4;--ink:#141414;--mut:#5f5952;--acc:#c44a15;--acct:#a63a12;--dim:#e4ddd0;--ok:#2c7a45;--bad:#b3261e;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;transition:background .3s}
+body{padding:calc(14px + var(--safe-t)) 14px calc(20px + var(--safe-b))}
+h1{margin:0;font-size:22px;letter-spacing:.04em}
+h1::before{content:"";display:inline-block;width:12px;height:12px;background:var(--acc);margin-right:8px;vertical-align:2px}
+.sub{color:var(--mut);font-size:13px;margin:4px 0 12px}
+.panel{background:var(--panel);border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 0 rgba(20,20,20,.06),0 6px 18px -10px rgba(20,20,20,.28)}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-bottom:6px}
+.diag{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px}
+.diag b{font-weight:600;text-align:right}
+.yes{color:var(--ok)}.no{color:var(--bad)}.maybe{color:#7a5000}
+button{font:inherit;border:0;cursor:pointer;color:var(--ink)}
+.mic{width:100%;height:96px;border-radius:16px;background:var(--acc);color:#fff;font-size:22px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:12px}
+.mic.on{background:var(--ok);animation:pulse 1.2s ease-in-out infinite}
+.mic:disabled{background:#cfc7b8;color:#6b6352}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(44,122,69,.18)}}
+.row{display:flex;gap:8px;margin-top:8px}
+.row button{flex:1;min-height:46px;border-radius:10px;background:var(--dim);font-size:15px;font-weight:600}
+.row button.on{background:var(--ink);color:#fff}
+.heard{font-size:24px;font-weight:700;min-height:32px;word-break:break-word}
+.interim{color:var(--mut);font-size:15px;min-height:20px}
+.cmds{margin:0;padding-left:18px;font-size:15px;line-height:1.6}
+.cmds b{color:var(--acct)}
+.stage{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;background:var(--dim);transition:background .3s,transform .15s}
+.stage.flash{transform:scale(1.03)}
+.log{font:12px/1.45 ui-monospace,Menlo,monospace;max-height:220px;overflow:auto;white-space:pre-wrap;background:#141414;color:#e8e2d0;border-radius:10px;padding:10px;-webkit-user-select:text;user-select:text}
+.note{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Voice Test</h1>
+<div class="sub">Standalone test for voice commands. Add it to your Home Screen to test the installed-app case.</div>
+
+<div class="panel">
+  <div class="label">This device</div>
+  <div class="diag" id="diag"></div>
+</div>
+
+<div class="panel">
+  <button class="mic" id="mic" aria-live="polite"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micT">Tap to talk</span></button>
+  <div class="row">
+    <button id="contT" aria-pressed="false">Keep listening: off</button>
+    <button id="ttsT">Test speaking</button>
+  </div>
+  <div class="row">
+    <button id="beepThenListen">Beep, then listen</button>
+    <button id="beepBtn">Test beep</button>
+  </div>
+  <div class="note">"Beep, then listen" checks the known iPhone problem where listening fails right after a sound plays.</div>
+</div>
+
+<div class="panel">
+  <div class="label">Heard</div>
+  <div class="heard" id="heard">—</div>
+  <div class="interim" id="interim"></div>
+</div>
+
+<div class="stage" id="stage" aria-live="polite">●</div>
+
+<div class="panel" style="margin-top:10px">
+  <div class="label">Say one of these</div>
+  <ul class="cmds">
+    <li><b>"Beep"</b> plays a beep and flashes the box</li>
+    <li><b>"Red"</b>, <b>"Blue"</b>, <b>"Green"</b> or <b>"Reset"</b> changes the color</li>
+    <li><b>"Start timer"</b> counts down 5 with beeps, then says "Go"</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <div class="label" style="display:flex;justify-content:space-between;align-items:center">Event log <button id="copyLog" style="background:var(--dim);border-radius:8px;padding:6px 10px;font-size:12px;letter-spacing:.08em">COPY</button></div>
+  <div class="log" id="log"></div>
+</div>
+<div class="note" style="text-align:center">MONOC Engineering · voice test v1</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||(window.matchMedia&&matchMedia("(display-mode: fullscreen)").matches)||navigator.standalone===true;
+const ua=navigator.userAgent, isIOS=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const t0=Date.now();
+function log(msg){ const el=$("#log"); el.textContent+=`${((Date.now()-t0)/1000).toFixed(1).padStart(6)}s  ${msg}\n`; el.scrollTop=el.scrollHeight; }
+
+/* ---- diagnostics ---- */
+function diag(extra){
+  const rows=[
+    ["Device", isIOS?"iPhone / iPad":/Android/.test(ua)?"Android":"Other"],
+    ["Opened as", standalone?"Home Screen app":"Browser tab"],
+    ["Speech recognition", SR?"<span class=yes>Available</span>":"<span class=no>Not available</span>"],
+    ["Speaking (text-to-speech)", "speechSynthesis" in window?"<span class=yes>Available</span>":"<span class=no>Not available</span>"],
+    ["Microphone", extra&&extra.mic||"<span class=maybe>Not asked yet</span>"]];
+  $("#diag").innerHTML=rows.map(r=>`<span>${r[0]}</span><b>${r[1]}</b>`).join("");
+}
+let micState=null; diag();
+log(`Start · ${isIOS?"iOS":"other"} · ${standalone?"standalone":"browser"} · SR ${SR?"yes":"no"}`);
+log(ua);
+
+/* ---- beep (audio element WAV, plays through the silent switch) ---- */
+function wav(segs){
+  const rate=22050,total=segs.reduce((a,s)=>a+s[2],0)+.04,n=Math.floor(rate*total),buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  let i=0,ph=0; for(const [f0,f1,d] of segs){ const m=Math.floor(rate*d); for(let j=0;j<m&&i<n;j++,i++){ let a=0; if(f0){ const t=j/rate,p=j/m,f=f0*Math.pow(f1/f0,p); ph+=2*Math.PI*f/rate; a=Math.sin(ph)*Math.min(1,t/.006,(d-t)/.02)*.6; } v.setInt16(44+i*2,Math.round(a*32767),true);} }
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+}
+const SND={beep:wav([[1480,1480,.06],[0,0,.03],[1976,1976,.09]]), tick:wav([[1976,1976,.045]]), go:wav([[1480,1480,.06],[0,0,.03],[1700,1700,.06],[0,0,.03],[1976,1976,.06],[0,0,.03],[1700,2270,.13]])};
+const AUD={}; for(const k in SND){ const a=new Audio(SND[k]); a.preload="auto"; a.setAttribute("playsinline",""); AUD[k]=a; }
+try{ if(navigator.audioSession) navigator.audioSession.type="transient"; }catch(e){}
+function play(k){ const a=AUD[k]; try{ a.currentTime=0; const p=a.play(); if(p&&p.catch) p.catch(e=>log("audio blocked: "+e.name)); }catch(e){ log("audio error: "+e.message); } }
+
+/* ---- speaking ---- */
+function say(text){ if(!("speechSynthesis" in window)) return log("no speechSynthesis"); try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.rate=1.05; u.onend=()=>log(`spoke "${text}"`); u.onerror=e=>log("speak error: "+e.error); speechSynthesis.speak(u); }catch(e){ log("speak error: "+e.message); } }
+
+/* ---- commands ---- */
+const COLORS={red:"#f6c7c1",blue:"#c9daf0",green:"#c8e8d2"};
+let countdown=null;
+function flash(txt,bg){ const s=$("#stage"); s.textContent=txt; if(bg) s.style.background=bg; s.classList.add("flash"); setTimeout(()=>s.classList.remove("flash"),160); }
+function handle(raw){
+  const t=(raw||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  $("#heard").textContent=raw||"—";
+  if(!t) return false;
+  if(/\b(start|begin|run)( the)? (timer|time|countdown)\b|\bstart timer\b|\bcountdown\b/.test(t)){ startCountdown(); log(`command: start timer ("${raw}")`); return true; }
+  if(/\b(beep|peep|bleep|beat|deep)\b/.test(t)){ play("beep"); flash("BEEP","#f6e3d3"); log(`command: beep ("${raw}")`); return true; }
+  for(const c in COLORS){ if(new RegExp("\\b"+c+"\\b").test(t)){ document.body.style.background=COLORS[c]; flash(c.toUpperCase(),COLORS[c]); log(`command: ${c} ("${raw}")`); return true; } }
+  if(/\b(reset|clear|normal)\b/.test(t)){ document.body.style.background=""; $("#stage").style.background=""; flash("●"); log(`command: reset ("${raw}")`); return true; }
+  log(`no command in "${raw}"`); flash("?"); return false;
+}
+function startCountdown(){
+  clearInterval(countdown); let n=5; flash(n,"#f6e3d3"); play("tick");
+  countdown=setInterval(()=>{ n--; if(n>0){ flash(n); play("tick"); } else { clearInterval(countdown); flash("GO","#c8e8d2"); play("go"); setTimeout(()=>say("Go"),450); } },1000);
+}
+window.__handle=handle; // used by automated tests
+
+/* ---- recognition ---- */
+let rec=null, listening=false, keep=false, restarting=false;
+function setMic(on,label){ listening=on; $("#mic").classList.toggle("on",on); $("#micT").textContent=label||(on?"Listening…":"Tap to talk"); }
+function build(){
+  const r=new SR(); r.lang="en-US"; r.interimResults=true; r.maxAlternatives=3; r.continuous=keep;
+  r.onstart=()=>{ log("onstart"); setMic(true); };
+  r.onaudiostart=()=>log("onaudiostart (mic open)");
+  r.onspeechstart=()=>log("onspeechstart (voice detected)");
+  r.onspeechend=()=>log("onspeechend");
+  r.onnomatch=()=>log("onnomatch");
+  r.onresult=e=>{
+    let interim="";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i];
+      if(res.isFinal){ const alts=[...res].map(a=>a.transcript.trim()); log(`result: ${alts.map((a,k)=>`"${a}" ${(res[k].confidence||0).toFixed(2)}`).join(" | ")}`);
+        if(!alts.some(a=>handle(a))) $("#heard").textContent=alts[0]; }
+      else interim+=res[0].transcript;
+    }
+    $("#interim").textContent=interim;
+  };
+  r.onerror=e=>{ log("onerror: "+e.error+(e.message?" · "+e.message:"")); if(e.error==="not-allowed"||e.error==="service-not-allowed"){ micState="<span class=no>Blocked</span>"; diag({mic:micState}); keep=false; updKeep(); } };
+  r.onend=()=>{ log("onend"); $("#interim").textContent=""; setMic(false);
+    if(keep && !restarting){ restarting=true; setTimeout(()=>{ restarting=false; if(keep) listen(); },250); } };
+  return r;
+}
+function listen(){
+  if(!SR){ log("SpeechRecognition not available here"); flash("✕","#f6c7c1"); return; }
+  try{ if(rec) try{ rec.abort(); }catch(e){} rec=build(); rec.start(); log("start() called"); micState=micState||"<span class=maybe>Asked</span>"; diag({mic:micState}); }
+  catch(e){ log("start() threw: "+e.name+" · "+e.message); setMic(false); }
+}
+function stop(){ keep=false; updKeep(); try{ rec&&rec.stop(); }catch(e){} }
+function updKeep(){ $("#contT").textContent="Keep listening: "+(keep?"on":"off"); $("#contT").classList.toggle("on",keep); $("#contT").setAttribute("aria-pressed",keep); }
+
+$("#mic").onclick=()=>{ if(listening){ stop(); } else listen(); };
+$("#contT").onclick=()=>{ keep=!keep; updKeep(); log("keep listening "+(keep?"on":"off")); if(keep&&!listening) listen(); if(!keep) try{rec&&rec.stop()}catch(e){} };
+$("#ttsT").onclick=()=>say("Voice test. Set logged. Switch sides.");
+$("#beepBtn").onclick=()=>{ play("beep"); log("test beep"); };
+$("#beepThenListen").onclick=()=>{ play("beep"); log("beep played, listening in 0.6 s"); setTimeout(listen,600); };
+$("#copyLog").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#log").textContent); log("log copied"); }catch(e){ log("copy failed: "+e.name); } };
+if(navigator.permissions&&navigator.permissions.query){ navigator.permissions.query({name:"microphone"}).then(p=>{ const m={granted:"<span class=yes>Allowed</span>",denied:"<span class=no>Blocked</span>",prompt:"<span class=maybe>Will ask</span>"}; micState=m[p.state]; diag({mic:micState}); p.onchange=()=>{ micState=m[p.state]; diag({mic:micState}); }; }).catch(()=>{}); }
+if(!SR){ $("#mic").disabled=true; $("#micT").textContent="Not available here"; }
+</script>
+</body>
+</html>

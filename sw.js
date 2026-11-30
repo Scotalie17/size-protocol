@@ -1,5 +1,5 @@
 // Offline cache for Warp Core. Bump VERSION whenever any app file changes.
-const VERSION = "sp-v15";
+const VERSION = "sp-v16";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
@@ -13,6 +13,7 @@ self.addEventListener("activate", e => {
 // Cache-first: the app always opens instantly and fully offline.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  if (new URL(e.request.url).pathname.includes("/voice-test/")) return; // separate test app, always fresh
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit ||
     fetch(e.request).then(res => {
       const copy = res.clone();
