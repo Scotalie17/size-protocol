@@ -1,6 +1,6 @@
 {
-  "name": "Monarch · Size Protocol",
-  "short_name": "Size Protocol",
+  "name": "MONOC Warp Core",
+  "short_name": "Warp Core",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

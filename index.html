@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Size Protocol">
-<title>Monarch · Size Protocol</title>
+<meta name="apple-mobile-web-app-title" content="Warp Core">
+<title>Warp Core · MONOC</title>
 <script>try{var _o=JSON.parse(localStorage.getItem("monarch.sizeprotocol.v1")||"{}");document.documentElement.setAttribute("data-theme",(_o.settings&&_o.settings.theme)||"monoc")}catch(e){document.documentElement.setAttribute("data-theme","monoc")}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -248,34 +248,6 @@ html[data-theme="monoc"]{
   --stt-c:#2f4f8f; --stt-p:#8a5a00; --stt-t:#a63a12; --stt-s:#b3261e;
   --font:-apple-system,"SF Pro Text","Helvetica Neue",system-ui,sans-serif; --r:12px; --rp:10px;
 }
-html[data-theme="mission"]{
-  --bg:#262521; --dim2:#33312b; --dim:#48443b; --text:#ece3cc; --muted:#bdb299; --on:#2a2722; --on-o:#fff;
-  --orange:#c0392b; --acct:#ff9a5a; --peach:#ece3cc; --head:#f5ecd6; --lav:#d9c9a3; --peri:#c8d2a8; --lbl:#e8b062;
-  --sky:#9fe870; --inf:#9fe870; --gold:#ffcf5a; --warnt:#ffcf5a; --red:#e0604f; --redt:#ff9688; --tan:#cfc3a4;
-  --ok:#7fd67f; --okt:#8fe08f; --hot:#3b3123; --hot2:#3b3123; --redbg:#3a1e1a; --sheet:#2e2c27; --field:#1c1b18;
-  --logw:#a8865a; --logl:#6a6250; --logt:#f5ecd6;
-  --st-c:#c8d2a8; --st-p:#ffcf5a; --st-t:#ff8a3d; --st-s:#e0604f; --st-u:#48443b; --st-d:#2f3a2a; --legu:#6a6450;
-  --font:"Futura","Avenir Next Condensed","Trebuchet MS",sans-serif; --r:6px; --rp:8px;
-}
-html[data-theme="blueprint"]{
-  --bg:#0e3a6b; --dim2:#123f72; --dim:#1f548c; --text:#f2f7ff; --muted:#b4cbe8; --on:#0b2f57; --on-o:#0b2f57;
-  --orange:#ffd36b; --acct:#ffd36b; --peach:#f2f7ff; --head:#ffffff; --lav:#b9d3f5; --peri:#9db8dc; --lbl:#cfe2ff;
-  --sky:#9fdcff; --inf:#9fdcff; --gold:#ffd36b; --warnt:#ffd36b; --red:#ff9c8a; --redt:#ffb3a6; --tan:#cfe2ff;
-  --ok:#8ff0b5; --okt:#8ff0b5; --hot:#16467c; --hot2:#16467c; --redbg:#3b2a55; --sheet:#0d3561; --field:#0b2f57;
-  --logw:#c9a74a; --logl:#5a78a8; --logt:#ffffff;
-  --st-c:#9db8dc; --st-p:#ffd36b; --st-t:#ffffff; --st-s:#ff9c8a; --st-u:#1f548c; --st-d:#1c4a5a; --legu:#3a6aa0;
-  --font:"Menlo","SF Mono",ui-monospace,monospace; --r:0px; --rp:0px;
-}
-html[data-theme="spy"]{
-  --bg:#0a0a0c; --dim2:#16161a; --dim:#2a2a30; --text:#e8e2d0; --muted:#9a958a; --on:#141414; --on-o:#fff;
-  --orange:#d7263d; --acct:#ff5466; --peach:#e8e2d0; --head:#f2ede0; --lav:#c9a66b; --peri:#b8b2a0; --lbl:#d4b47a;
-  --sky:#b8c4cc; --inf:#c9d4dc; --gold:#c9a66b; --warnt:#d9b97b; --red:#ff6b7a; --redt:#ff7a88; --tan:#9a8f78;
-  --ok:#7fbf8f; --okt:#8fd09f; --hot:#1c1712; --hot2:#1c1712; --redbg:#2a0e12; --sheet:#121215; --field:#0a0a0c;
-  --logw:#8a6a3a; --logl:#3a3a44; --logt:#f2ede0;
-  --st-c:#b8b2a0; --st-p:#c9a66b; --st-t:#d7263d; --st-s:#7a2a33; --st-u:#2a2a30; --st-d:#1e2a22; --legu:#4a4a52;
-  --stt-t:#ff5466; --stt-s:#ff7a88;
-  --font:"American Typewriter","Courier New",monospace; --r:0px; --rp:0px;
-}
 /* shared: themes without the console frame */
 html:not([data-theme="starship"]) body{font-stretch:normal}
 html:not([data-theme="starship"]) button{font-stretch:normal}
@@ -297,19 +269,6 @@ html[data-theme="monoc"] nav{border-top:1px solid #ddd5c7}
 html[data-theme="monoc"] .scrim{background:rgba(20,20,20,.45)}
 html[data-theme="monoc"] .title h1{letter-spacing:.04em}
 html[data-theme="monoc"] .title h1::before{content:"";display:inline-block;width:12px;height:12px;background:var(--orange);margin-right:8px;vertical-align:2px}
-/* Mission Control */
-html[data-theme="mission"] .pill, html[data-theme="mission"] nav button{box-shadow:0 3px 0 #11100e}
-html[data-theme="mission"] .panel, html[data-theme="mission"] .ex .body{box-shadow:inset 0 0 0 1px #4f4a3f}
-html[data-theme="mission"] .title{border-bottom:3px double var(--lbl)}
-/* Blueprint */
-html[data-theme="blueprint"] body{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
-html[data-theme="blueprint"] :is(.panel,.ex .body,.drow,.dnext, .hist-item,.drill,.warm button:not(.ibtn)){box-shadow:inset 0 0 0 1px rgba(242,247,255,.55)}
-html[data-theme="blueprint"] .title{border-bottom:1.5px solid #f2f7ff}
-html[data-theme="blueprint"] .pill.d{box-shadow:inset 0 0 0 1px rgba(242,247,255,.6)}
-/* Spy */
-html[data-theme="spy"] :is(.big,.dname,.herot h2,.title h1,.engage,nav button,.wval){font-family:"Avenir Next Condensed","Futura",sans-serif;font-weight:700}
-html[data-theme="spy"] .panel, html[data-theme="spy"] .ex .body{border-left:3px solid var(--orange)}
-html[data-theme="spy"] .title{border-bottom:2px solid var(--orange)}
 /* ---------- landing (home) ---------- */
 body.landing{padding-bottom:var(--safe-b)}
 body.landing nav{display:none}
@@ -317,7 +276,8 @@ body.landing nav{display:none}
 nav.five{grid-template-columns:40px 1.05fr 1.05fr .8fr 1.45fr;gap:5px;padding-left:6px;padding-right:6px}
 nav.five button{font-size:13px;letter-spacing:.02em;line-height:1.1}
 .lhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 12px}
-.lhead h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--acct);text-transform:uppercase;line-height:1}
+.lhead .brand{display:flex;flex-direction:column;gap:2px;min-width:0}.lhead .brand small{font-size:11px;letter-spacing:.3em;color:var(--lbl)}
+.lhead h1{margin:0;white-space:nowrap;font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--acct);text-transform:uppercase;line-height:1}
 .uchip{background:var(--peri);color:var(--on);border-radius:var(--rp);padding:6px 12px;font-size:14px;letter-spacing:.08em;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
 .lsect{font-size:13px;letter-spacing:.16em;color:var(--lbl);text-transform:uppercase;margin:14px 2px 6px}
 .pcard{background:var(--hot);border-left:12px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:12px;display:flex;flex-direction:column;gap:6px}
@@ -345,9 +305,6 @@ html:not([data-theme="starship"]) .pcard{border-radius:var(--r);border-left-widt
 .wrow>button:first-child{flex:1;min-width:0}
 .warm .ibtn{flex:none;justify-content:center;width:44px;border-radius:var(--rp);background:var(--sky);color:var(--on);font-size:18px;font-weight:700;font-style:italic;text-transform:none;letter-spacing:0;padding:0;font-family:Georgia,"Times New Roman",serif}
 html[data-theme="starship"] .ibtn{border-radius:0 22px 22px 0;font-family:var(--font);font-style:normal}
-html[data-theme="blueprint"] .ibtn{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
-html[data-theme="spy"] .ibtn{background:var(--orange);color:#fff;font-style:normal;font-family:"Avenir Next Condensed",sans-serif}
-html[data-theme="mission"] .ibtn{background:var(--peach);color:var(--on);box-shadow:0 3px 0 #11100e;border-radius:50%;width:44px}
 html[data-theme="monoc"] .ibtn{background:transparent;color:var(--acct);box-shadow:inset 0 0 0 1.5px var(--acct)}
 /* appearance picker */
 .thl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
@@ -357,6 +314,37 @@ html[data-theme="monoc"] .ibtn{background:transparent;color:var(--acct);box-shad
 .thr .tn2{flex:1;display:flex;flex-direction:column;min-width:0}.thr .tn2 b{font-size:17px;letter-spacing:.06em;text-transform:uppercase}.thr .tn2 small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .thr .rd{width:22px;height:22px;border-radius:11px;box-shadow:inset 0 0 0 2px var(--muted);flex:none;display:flex;align-items:center;justify-content:center}.thr.on .rd{box-shadow:inset 0 0 0 2px var(--acct)}.thr.on .rd::after{content:"";width:10px;height:10px;border-radius:5px;background:var(--acct)}
 .namein{width:100%;margin-top:8px;height:46px;border-radius:var(--r);border:2px solid var(--dim);background:var(--field);color:var(--text);padding:0 12px;font-size:16px;-webkit-user-select:text;user-select:text}
+/* ---------- timer sheet (timed sets, carries, stretches, bursts) ---------- */
+.set.timed{grid-template-columns:26px 1fr 108px 48px 48px}
+.tbtn{height:48px;border-radius:24px;background:var(--sky);color:var(--on);display:flex;align-items:center;justify-content:center;padding:0}
+.set.logged .tbtn{opacity:.35}
+.wrow .tplay{flex:none;width:44px;border-radius:var(--rp);background:var(--orange);color:var(--on-o);display:flex;align-items:center;justify-content:center;padding:0}
+html[data-theme="starship"] .wrow .tplay{border-radius:22px}
+.tsheet{position:fixed;left:0;right:0;bottom:var(--navh,0px);z-index:35;height:max(224px,25vh);box-sizing:border-box;background:var(--sheet);
+  border-top:4px solid var(--tacc,var(--orange));border-radius:28px 28px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.55);
+  padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px;transform:translateY(0);transition:transform .25s ease}
+.tsheet.hidden{display:flex!important;transform:translateY(calc(110% + var(--navh,0px)));pointer-events:none;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+html:not([data-theme="starship"]) .tsheet{border-radius:16px 16px 0 0;border-top-width:3px}
+html[data-theme="monoc"] .tsheet{box-shadow:0 -10px 30px rgba(20,20,20,.25)}
+.tsheet .grab{width:44px;height:4px;border-radius:2px;background:var(--dim);align-self:center;flex:none}
+.tsheet .tmain{display:flex;gap:12px;align-items:center;flex:1;min-height:0}
+.tsheet .tring{flex:none;width:140px;height:140px;position:relative}
+.tsheet .tring svg{display:block}
+.tsheet .tring .tv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.tsheet .tring .tv b{font-size:42px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.tsheet .tring .tv small{font-size:11px;letter-spacing:.12em;margin-top:5px;color:var(--lbl);text-transform:uppercase}
+.tsheet .tinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.tsheet .tst{font-size:12px;letter-spacing:.14em;color:var(--inf);text-transform:uppercase}
+.tsheet .tti{font-size:21px;font-weight:700;letter-spacing:.04em;color:var(--head);line-height:1.1;text-transform:uppercase;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tsheet .tme{font-size:13px;letter-spacing:.06em;color:var(--text)}
+.tsheet .tbtns{display:flex;gap:6px;margin-top:2px}
+.tsheet .tbtns button{flex:1;height:44px;border-radius:var(--rp);font-size:14px;font-weight:600;letter-spacing:.03em;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsheet .tbtns button.wide{flex:2.6}
+.tsheet .tph{display:flex;gap:4px;flex:none}
+.tsheet .tph span{flex:1;height:22px;border-radius:var(--rp);background:var(--dim);color:var(--text);font-size:11px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-transform:uppercase}
+.tsheet .tph span.done{background:var(--peri);color:var(--on)}
+.tsheet .tph span.now{background:var(--tacc,var(--orange));color:var(--tonc,var(--on))}
+body.tsheet-on{padding-bottom:calc(max(224px,25vh) + var(--navh,0px) + 20px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -369,11 +357,12 @@ html[data-theme="monoc"] .ibtn{background:transparent;color:var(--acct);box-shad
       <div class="seg" style="flex:2;background:var(--lav);border-radius:0 9px 9px 0"></div>
     </div>
   </div>
-  <div class="title"><h1 id="vtitle">Size Protocol</h1><small id="vsub"></small></div>
+  <div class="title"><h1 id="vtitle">Warp Core</h1><small id="vsub"></small></div>
   <div class="side"><div id="sd1">MON</div><div id="sd2">01</div><div id="sd3"></div><div id="sd4"></div></div>
   <main id="view"></main>
 </div>
 
+<div id="tsheet" class="tsheet hidden" role="dialog" aria-label="Timer" aria-live="polite"></div>
 <nav class="five">
   <button class="d navhome" data-v="landing" aria-label="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/></svg></button>
   <button class="o" data-v="home" data-w="cmd">Command</button>
@@ -514,16 +503,10 @@ const key=(w,d)=>w+"-"+d;
 const defaultSettings=()=>({accel:30,vibrate:true,lead:5,beep:true,awake:true,theme:"monoc",words:true,home:true,user:"S. Larsen",hero:0});
 const THEMES=[
  {id:"monoc",name:"MONOC",sub:"Default · clean working look",sw:["#f2eee6","#141414","#c44a15","#e4ddd0"],meta:"#f2eee6"},
- {id:"starship",name:"Starship",sub:"Console frame · Engage / Impulse burst",sw:["#ff9c3a","#cc99ff","#9999ff","#000"],meta:"#000000"},
- {id:"mission",name:"Mission Control",sub:"1960s flight console · Ignition / Booster burn",sw:["#ece3cc","#c0392b","#9fe870","#262521"],meta:"#262521"},
- {id:"blueprint",name:"Blueprint",sub:"Engineering drawing · Build / Power stage",sw:["#f2f7ff","#0e3a6b","#ffd36b","#0d3561"],meta:"#0e3a6b"},
- {id:"spy",name:"Spy",sub:"Dossier · Begin mission / Extraction sprint",sw:["#d7263d","#e8e2d0","#2a2a30","#0a0a0c"],meta:"#0a0a0c"}];
+ {id:"starship",name:"Starship",sub:"Console frame · Engage / Impulse burst",sw:["#ff9c3a","#cc99ff","#9999ff","#000"],meta:"#000000"}];
 const WORDS={
  starship:{engage:"Engage",burst:"Impulse burst",done:"Drill complete",eng:"Engineering",logs:"Logs",cmd:"Command",train:"Training",warm:"Pre-flight check",cool:"Cool-down",end:"End drill",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Acknowledge"},
- monoc:{engage:"Start",burst:"Cardio burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done"},
- mission:{engage:"Ignition",burst:"Booster burn",done:"Splashdown",eng:"Flight systems",logs:"Telemetry",cmd:"Flight plan",train:"Flight",warm:"Pre-launch checklist",cool:"Re-entry",end:"Splashdown",programs:"Active missions",newp:"New mission",alllogs:"All telemetry",ack:"Roger"},
- blueprint:{engage:"Build",burst:"Power stage",done:"Spec met",eng:"Workshop",logs:"Revisions",cmd:"Plans",train:"Shop floor",warm:"Prep",cool:"Finish work",end:"Sign off",programs:"Active projects",newp:"New drawing",alllogs:"All revisions",ack:"Approved"},
- spy:{engage:"Begin mission",burst:"Extraction sprint",done:"Mission accomplished",eng:"Gadget lab",logs:"Debrief",cmd:"Briefing",train:"Field op",warm:"Field prep",cool:"Exfil stretch",end:"End mission",programs:"Active operations",newp:"New operation",alllogs:"All debriefs",ack:"Understood"}};
+ monoc:{engage:"Start",burst:"Cardio burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done"},};
 const themeId=()=>{const t=(S.settings||{}).theme; return THEMES.some(x=>x.id===t)?t:"monoc"};
 function W(k){ const set=(S.settings||{}).words===false?"starship":themeId(); return (WORDS[set]||WORDS.starship)[k]||WORDS.starship[k]||k; }
 function applyTheme(){
@@ -641,7 +624,7 @@ function sideInfo(){
   $("#sd4").textContent=phaseOf(p.w).name.toUpperCase();
 }
 function render(){
-  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing");
+  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing"); if(VIEW!=="work"){ const ts=$("#tsheet"); if(ts){ ts.classList.add("hidden"); document.body.classList.remove("tsheet-on"); tmKey=""; } }
   sideInfo(); $("#frame").classList.toggle("norail",VIEW==="work"||VIEW==="home"||VIEW==="landing"); $("#frame").classList.toggle("notitle",VIEW==="home"||VIEW==="landing");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));
   if(VIEW==="landing") vLanding(); else if(!PROG && (VIEW==="home"||VIEW==="work")) vEmpty(); else ({home:vHome,work:vWork,log:vLog,sys:vSys})[VIEW]();
@@ -825,7 +808,7 @@ function railHTML(topC,dot,botC){return `<div class="rail"><i style="height:12px
 const DOT=(sz,bg,ring)=>`<b style="width:${sz}px;height:${sz}px;background:${bg};${ring?"box-shadow:inset 0 0 0 4px "+ring+";":""}"></b>`;
 const LINE_DONE="var(--peri)", LINE_TODO="var(--dim)";
 function checklist(items,ticked,attr,mv){
-  return `<div class="warm" style="margin-bottom:8px">`+items.map((t,i)=>`<div class="wrow"><button ${attr}="${i}" class="${ticked.includes(i)?"on":""}${/mckenzie/i.test(t)?" mck":""}"><i>${ticked.includes(i)?"✓":""}</i>${esc(t)}</button>${mv&&mv[i]?`<button class="ibtn" data-mv="${esc(mv[i])}" aria-label="Brief: ${esc((EX[mv[i]]||[t])[0])}">i</button>`:""}</div>`).join("")+`</div>`;
+  return `<div class="warm" style="margin-bottom:8px">`+items.map((t,i)=>`<div class="wrow"><button ${attr}="${i}" class="${ticked.includes(i)?"on":""}${/mckenzie/i.test(t)?" mck":""}"><i>${ticked.includes(i)?"✓":""}</i>${esc(t)}</button>${mv&&mv[i]?`<button class="ibtn" data-mv="${esc(mv[i])}" aria-label="Brief: ${esc((EX[mv[i]]||[t])[0])}">i</button>`:""}${parseMoveTime(t)?`<button class="tplay" data-tp="${attr==="data-wi"?"warm":"cool"}:${i}" aria-label="Start timer: ${esc(t)}">${PLAY_SVG}</button>`:""}</div>`).join("")+`</div>`;
 }
 /* burst rows */
 function burstHTML(exId,si,between){
@@ -867,7 +850,7 @@ function completeBurst(early){
 function makeBeepWav(kind){
   // "Signal Up/Down": start climbs (4 beeps, upward warble); done drops (5 beeps, downward warble that rings out).
   // seg: [f0, f1, dur, wave("sine"|"tri"|"warb"), ring]
-  const rate=22050, segs=kind===2
+  const rate=22050, segs=kind===3?[[1976,1976,.045,"sine"]]:kind===2
     ? [[2270,2270,.07,"tri"],[0,0,.03],[1976,1976,.07,"sine"],[0,0,.03],[1700,1700,.07,"tri"],[0,0,.03],[1480,1480,.07,"sine"],[0,0,.03],[1350,820,.22,"warb",1]]
     : [[1480,1480,.06,"sine"],[0,0,.03],[1700,1700,.06,"tri"],[0,0,.03],[1976,1976,.06,"sine"],[0,0,.03],[1700,2270,.13,"warb"]];
   const total=segs.reduce((a,s)=>a+s[2],0)+0.05, n=Math.floor(rate*total);
@@ -900,7 +883,7 @@ const BEEPS={}; let audioUnlocked=false;
 function beepEl(times){ if(!BEEPS[times]){ try{ const a=new Audio(makeBeepWav(times)); a.preload="auto"; a.setAttribute("playsinline",""); BEEPS[times]=a; }catch(e){} } return BEEPS[times]; }
 function unlockAudio(){ // iOS needs one tap before audio can play later from a timer
   if(audioUnlocked||!S.settings.beep) return;
-  [1,2].forEach(t=>{const a=beepEl(t); if(!a) return; a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{a.pause();a.currentTime=0;a.muted=false;audioUnlocked=true}).catch(()=>{a.muted=false}); });
+  [1,2,3].forEach(t=>{const a=beepEl(t); if(!a) return; a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{a.pause();a.currentTime=0;a.muted=false;audioUnlocked=true}).catch(()=>{a.muted=false}); });
 }
 document.addEventListener("click",unlockAudio,{passive:true});
 function beep(times){
@@ -974,6 +957,7 @@ function vWork(){
     m.cool=m.cool.includes(i)?m.cool.filter(x=>x!==i):[...m.cool,i]; save();
     if(m.cool.length>=day.cool.length) coolOpen=false; vWork()});
   document.querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>openHow(b.dataset.mv));
+  document.querySelectorAll("[data-tp]").forEach(b=>b.onclick=()=>{const [l,i]=b.dataset.tp.split(":"); tmStart({type:"move",list:l,i:+i})});
   document.querySelectorAll("[data-tog]").forEach(b=>b.onclick=()=>{const i=+b.dataset.tog; openEx.has(i)?openEx.delete(i):openEx.add(i); vWork()});
   const t=$("#addTog"); if(t) t.onclick=()=>{addOpen=!addOpen;vWork()};
   const g=$("#acGo"), sk=$("#acSkip"), p15=$("#acPlus2"), dn=$("#acDone2");
@@ -982,6 +966,7 @@ function vWork(){
   if(p15) p15.onclick=()=>{if(AC){AC.end+=15000;tickUI()}};
   if(dn) dn.onclick=()=>completeBurst(true);
   bindSets(); $("#finish").onclick=finishCheck; $("#delDrill").onclick=askDeleteDrill;
+  tmKey=""; renderTM();
   if(justBurst){ justBurst=false; const n=document.querySelector("#activeEx .set:not(.logged)"); if(n) n.classList.add("nextup"); }
 }
 function isLastVisible(ei){const v=visibleIdx(); return v[v.length-1]===ei}
@@ -1008,11 +993,12 @@ function exCard(it,ei,collapsible){
    <div class="cue">${esc(ex.cue)}${it.sg.why?` <span style="color:var(--lbl)">· ${esc(it.sg.why)}</span>`:""}${lastTxt?`<br><span style="color:var(--tan)">${esc(lastTxt)}</span>`:""}</div>`;
   it.rows.forEach((r,si)=>{
     const wtxt=!hasWeight(ex)?(ex.load==="band"?"BAND":"—"):(r.wt===0?"BW":r.wt);
-    h+=`<div class="set ${r.logged?"logged":""}" data-e="${ei}" data-s="${si}">
+    const timed=isTimed(ex);
+    h+=`<div class="set ${r.logged?"logged":""}${timed?" timed":""}" data-e="${ei}" data-s="${si}">
       <div class="n">S${si+1}</div>
       <button class="wbtn ${hasWeight(ex)?"":"na"}" data-act="w">${wtxt}${hasWeight(ex)&&r.wt>0?"<small>LB</small>":""}</button>
       <div class="step"><button data-act="r-">−</button><span>${r.r}<small>${unitShort(ex.unit)}</small></span><button data-act="r+">+</button></div>
-      <button class="chk" data-act="log">✓</button></div>`;
+      ${timed?`<button class="tbtn" data-act="timer" aria-label="Start timer for set ${si+1}">${PLAY_SVG}</button>`:""}<button class="chk" data-act="log">✓</button></div>`;
     if(ex.kind!=="cardio"){
       if(si<n-1) h+=burstHTML(ex.id,si,false);
       else { const live=AC&&AC.w===cur.w&&AC.d===cur.d&&AC.exId===ex.id&&AC.si===si; if(live||burstRec(ex.id,si)||!isLastVisible(ei)) h+=burstHTML(ex.id,si,false); }
@@ -1031,6 +1017,7 @@ function bindSets(){
       else if(a==="r+"){r.r=r.r+stepAmt; if(r.logged) relog(it,si); saveDraft(); vWork()}
       else if(a==="w"){ if(hasWeight(ex)) openSheet(ei,si)}
       else if(a==="log"){ toggleLog(ei,si) }
+      else if(a==="timer"){ if(!r.logged) tmStart({type:"set",ei,si}) }
     });
   });
 }
@@ -1089,6 +1076,158 @@ function tickUI(){
 setInterval(tickUI,500);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) tickUI(); });
 function stopAccel(){AC=null}
+/* ---------- timer sheet: timed sets, carries, intervals, timed stretches, and bursts ---------- */
+let TM=null, tmDoneTimer=null, tmKey="", tmLastTick=-1, tmNavH=-1;
+const PLAY_SVG='<svg width="14" height="16" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 L11 7 L1 13 Z" fill="currentColor"/></svg>';
+const TM_C=2*Math.PI*60;
+function isTimed(ex){return /^sec/.test(ex.unit)||ex.unit==="rounds"}
+function roundSpec(ex){ const m=/(\d+)\s*s(?:ec)?\s*(?:hard|on|work)\D*?(\d+)\s*s/i.exec(ex.cue||""); return {work:ex.work||(m?+m[1]:20),rest:ex.rest||(m?+m[2]:40)} }
+function parseMoveTime(t){ const m=/(\d+)\s*(min(?:utes?)?|s(?:ec(?:onds?)?)?)\b/i.exec(t||""); if(!m) return null;
+  return {secs:+m[1]*(/^m/i.test(m[2])?60:1), side:/\/\s*side|per side|each side/i.test(t)} }
+function tmLead(){ return S.settings.lead===undefined?5:S.settings.lead }
+function tmPhases(secs,side,rounds,spec){
+  const ph=[], L=tmLead();
+  if(L>0) ph.push({k:"ready",dur:L,lab:"Get ready",chip:"Ready "+L});
+  if(rounds){ for(let i=1;i<=rounds;i++){ ph.push({k:"work",dur:spec.work,lab:"Round "+i+" of "+rounds,chip:"R"+i}); if(i<rounds) ph.push({k:"rest",dur:spec.rest,lab:"Easy",chip:""}); } }
+  else if(side){ ph.push({k:"work",dur:secs,lab:"Left side",chip:"Left "+secs}); ph.push({k:"switch",dur:5,lab:"Switch sides",chip:"Switch 5"}); ph.push({k:"work",dur:secs,lab:"Right side",chip:"Right "+secs}); }
+  else ph.push({k:"work",dur:secs,lab:"Go",chip:"Go "+secs});
+  return ph;
+}
+function tmStart(o){
+  if(!cur) return;
+  if(AC) completeBurstSilently();
+  clearTimeout(tmDoneTimer);
+  const day=DAYS[cur.d-1]; let title,meta,phases;
+  if(o.type==="set"){
+    const it=cur.list[o.ei], r=it.rows[o.si], ex=it.ex;
+    if(ex.unit==="rounds"){ const sp=roundSpec(ex), n=Math.max(1,r.r||1); phases=tmPhases(0,false,n,sp); meta=`Set ${o.si+1} of ${it.rows.length} · ${n} rounds · ${sp.work}s / ${sp.rest}s`; }
+    else { const side=ex.unit==="sec/side", secs=Math.max(5,r.r||30); phases=tmPhases(secs,side); meta=`Set ${o.si+1} of ${it.rows.length} · ${secs} s${side?" per side":""}`; }
+    title=ex.name;
+  }else{
+    const txt=day[o.list][o.i], pt=parseMoveTime(txt), mid=day[o.list+"Mv"][o.i]; if(!pt) return;
+    phases=tmPhases(pt.secs,pt.side); title=(EX[mid]||[txt])[0];
+    meta=`${W(o.list==="warm"?"warm":"cool")} · ${o.i+1} of ${day[o.list].length} · ${pt.secs>=60&&pt.secs%60===0?pt.secs/60+" min":pt.secs+" s"}${pt.side?" per side":""}`;
+  }
+  { const c=clk(); if(!c||!c.run) clkStart(); }
+  TM=Object.assign({},o,{w:cur.w,d:cur.d,title,meta,phases,idx:0,end:Date.now()+phases[0].dur*1000,paused:null,done:false});
+  tmLastTick=-1; if(phases[0].k==="work") beep(1);
+  renderTM();
+}
+function tmElapsed(){ const p=TM.phases[TM.idx]; const left=TM.paused!=null?TM.paused:Math.max(0,TM.end-Date.now()); return p.dur-left/1000 }
+function tmTick(){
+  if(TM && !TM.done && TM.paused==null){
+    const now=Date.now(); let snd=0;
+    while(TM && !TM.done && now>=TM.end){
+      if(TM.idx+1>=TM.phases.length){ tmFinish(false); return; }
+      TM.idx++; TM.end+=TM.phases[TM.idx].dur*1000;
+      snd=TM.phases[TM.idx].k==="work"?1:2;
+    }
+    if(snd) beep(snd);
+    const p=TM.phases[TM.idx], left=Math.ceil((TM.end-now)/1000);
+    if(p.k!=="work" && left<=(p.k==="ready"?5:3) && left>=1 && left!==tmLastTick){ tmLastTick=left; beep(3); }
+  }
+  else if(!TM && AC && AC.phase==="ready" && !AC.frozenAt){ const left=Math.ceil((AC.readyEnd-Date.now())/1000);
+    if(left<=5 && left>=1 && left!==tmLastTick){ tmLastTick=left; beep(3); } }
+  renderTM();
+}
+function tmFinish(early){
+  const T=TM; if(!T) return;
+  let val=null;
+  if(early && T.type==="set"){
+    const it=cur&&cur.w===T.w&&cur.d===T.d?cur.list[T.ei]:null, ex=it&&it.ex, p=T.phases[T.idx], el=tmElapsed();
+    if(ex&&ex.unit==="rounds"){ val=T.phases.slice(0,T.idx).filter(x=>x.k==="work").length+(p.k==="work"&&el>=p.dur/2?1:0); }
+    else if(ex){ const works=T.phases.filter(x=>x.k==="work"), wi=T.phases.slice(0,T.idx+1).filter(x=>x.k==="work").length;
+      if(p.k==="work") val=wi>1?Math.min(works[0].dur,el):el; else if(p.k==="switch") val=works[0].dur; else val=0;
+      val=Math.round(val/5)*5; }
+    if(!val){ TM=null; renderTM(); toast("Timer stopped"); return; }
+  }
+  if(early && T.type==="move"){ const p=T.phases[T.idx]; if(p.k==="ready"){ TM=null; renderTM(); return; } }
+  T.done=true; T.doneAt=Date.now();
+  if(T.type==="set"){
+    const it=cur&&cur.w===T.w&&cur.d===T.d?cur.list[T.ei]:null;
+    if(it && !it.rows[T.si].logged){ if(val!=null) it.rows[T.si].r=val; toggleLog(T.ei,T.si); T.logged=true; }
+    T.next="";
+    if(cur){ const it2=cur.list[T.ei], ns=it2?it2.rows.findIndex(r=>!r.logged):-1;
+      if(ns>=0) T.next="Set "+(ns+1);
+      else { const nx=cur.list.find((x,j)=>j>T.ei&&(x.section==="core"||addOpen)&&!exComplete(x)); if(nx) T.next=nx.ex.name; } }
+  }else{
+    const m=mob(), arr=m[T.list]; if(!arr.includes(T.i)){ arr.push(T.i); save(); T.ticked=true; }
+    const day=DAYS[T.d-1]; if(m[T.list].length>=day[T.list].length){ if(T.list==="warm") warmOpen=false; else coolOpen=false; }
+    if(VIEW==="work") vWork();
+  }
+  beep(2); try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+  tmKey=""; renderTM();
+  tmDoneTimer=setTimeout(()=>{ if(TM===T){ TM=null; renderTM(); } },3000);
+}
+function tmUndo(){
+  const T=TM; if(!T) return; clearTimeout(tmDoneTimer); TM=null;
+  if(T.type==="set"){ if(T.logged && cur && cur.w===T.w && cur.d===T.d && cur.list[T.ei].rows[T.si].logged){ openEx.add(T.ei); toggleLog(T.ei,T.si); } }
+  else if(T.ticked){ const m=mob(); m[T.list]=m[T.list].filter(x=>x!==T.i); save(); if(VIEW==="work") vWork(); }
+  renderTM(); toast("Undone");
+}
+function tmModel(){
+  const now=Date.now();
+  if(TM){
+    const T=TM;
+    if(T.done) return {key:"done", acc:"var(--ok)", frac:1, check:true, st:T.type==="set"?(T.logged?"Logged":"Done"):"Ticked off", title:T.type==="set"?"Set logged":"Stretch done",
+      meta:T.title+" · "+(T.type==="set"?T.meta.split(" · ").slice(1).join(" · "):"complete"), chips:T.phases.map(p=>({t:p.chip,s:"done"})).filter(c=>c.t),
+      btns:[[T.next?"Next: "+T.next:"Close","close","o wide"],["Undo","undo","d"]]};
+    const p=T.phases[T.idx], left=T.paused!=null?T.paused/1000:Math.max(0,(T.end-now)/1000), paused=T.paused!=null;
+    const acc=p.k==="work"?"var(--orange)":p.k==="rest"?"var(--sky)":"var(--gold)";
+    const chips=[]; T.phases.forEach((q,i)=>{ if(!q.chip) return; let s=i<T.idx?"done":i===T.idx?"now":""; if(q.k==="work"&&T.phases[T.idx].k==="rest"&&i===T.idx-1) s="now"; chips.push({t:q.chip,s}); });
+    return {key:"tm"+T.idx+(paused?"p":""), acc, frac:1-left/p.dur, big:p.k==="work"||p.k==="rest"?mmss(Math.ceil(left)):String(Math.ceil(left)), small:p.lab,
+      st:paused?"Paused":p.k==="ready"?"Beep · beep · beep…":p.k==="switch"?"Switch sides":"Running", title:T.title, meta:T.meta, chips,
+      btns:[[paused?"Resume":"Pause",paused?"resume":"pause","p"],[p.k==="ready"?"Cancel":T.type==="move"?"Skip":"End early",p.k==="ready"?"cancel":"end",p.k==="ready"?"d":"r"]]};
+  }
+  if(AC && cur && AC.w===cur.w && AC.d===cur.d){
+    const ref=AC.frozenAt||now, ready=AC.phase==="ready", lead=Math.max(1,Math.round((AC.end-AC.readyEnd)/1000)===AC.dur?(tmLead()||1):1);
+    const left=ready?Math.max(0,(AC.readyEnd-ref)/1000):Math.max(0,(AC.end-ref)/1000);
+    return {key:"ac"+AC.phase, acc:"var(--sky)", frac:ready?1-left/(tmLead()||5):1-left/Math.max(1,AC.dur), big:ready?String(Math.ceil(left)):mmss(Math.ceil(left)), small:ready?"Get ready":"Burst",
+      st:AC.frozenAt?"Paused with the drill clock":ready?"Next · "+AC.label:"Running · music dips for beeps", title:W("burst"), meta:AC.label+" · "+AC.dur+" s",
+      chips:[{t:"Ready "+(tmLead()||0),s:ready?"now":"done"},{t:W("burst")+" "+AC.dur,s:ready?"":"now"}],
+      btns:ready?[["Go now","acgo","s"],["Skip","acskip","d"]]:[["+15","acplus","d"],["Done","acdone","s"]]};
+  }
+  return null;
+}
+function renderTM(){
+  const el=$("#tsheet"); if(!el) return;
+  const nv=document.querySelector("nav"); if(nv){ const h=document.body.classList.contains("landing")?0:nv.offsetHeight; if(h!==tmNavH){ tmNavH=h; document.documentElement.style.setProperty("--navh",h+"px"); } }
+  const m=(VIEW==="work")?tmModel():null;
+  el.classList.toggle("hidden",!m); document.body.classList.toggle("tsheet-on",!!m);
+  if(!m){ tmKey=""; return; }
+  const dash=`${(TM_C*Math.max(0,Math.min(1,m.frac))).toFixed(1)} ${TM_C.toFixed(1)}`;
+  if(m.key!==tmKey){
+    tmKey=m.key; el.style.setProperty("--tacc",m.acc); el.style.setProperty("--tonc",m.acc==="var(--orange)"?"var(--on-o)":"var(--on)");
+    const center=m.check?`<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33 L27 46 L51 19" fill="none" style="stroke:var(--ok)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      :`<b id="tmBig">${m.big}</b><small id="tmSmall">${esc(m.small)}</small>`;
+    el.innerHTML=`<div class="grab" aria-hidden="true"></div>
+      <div class="tmain"><div class="tring"><svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" fill="none" style="stroke:var(--dim)" stroke-width="12"/>
+        <circle id="tmArc" cx="70" cy="70" r="60" fill="none" style="stroke:${m.acc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${dash}" transform="rotate(-90 70 70)"/></svg><div class="tv">${center}</div></div>
+        <div class="tinfo"><div class="tst" id="tmSt">${esc(m.st)}</div><div class="tti">${esc(m.title)}</div><div class="tme">${esc(m.meta)}</div>
+          <div class="tbtns">${m.btns.map(b=>`<button class="${b[2].replace("wide","").trim()} ${b[2].includes("wide")?"wide":""}" data-ta="${b[1]}">${esc(b[0])}</button>`).join("")}</div></div></div>
+      ${m.chips.length?`<div class="tph">${m.chips.slice(0,10).map(c=>`<span class="${c.s}">${esc(c.t)}</span>`).join("")}</div>`:""}`;
+    el.querySelectorAll("[data-ta]").forEach(b=>b.onclick=()=>tmAction(b.dataset.ta));
+  }else{
+    const a=$("#tmArc"); if(a) a.setAttribute("stroke-dasharray",dash);
+    const bg=$("#tmBig"); if(bg && bg.textContent!==m.big) bg.textContent=m.big;
+    const st=$("#tmSt"); if(st && st.textContent!==m.st) st.textContent=m.st;
+  }
+}
+function tmAction(a){
+  const now=Date.now();
+  if(a==="pause"&&TM&&TM.paused==null){ TM.paused=Math.max(0,TM.end-now); }
+  else if(a==="resume"&&TM&&TM.paused!=null){ TM.end=now+TM.paused; TM.paused=null; tmLastTick=-1; }
+  else if(a==="cancel"){ TM=null; }
+  else if(a==="end"){ tmFinish(true); return; }
+  else if(a==="undo"){ tmUndo(); return; }
+  else if(a==="close"){ clearTimeout(tmDoneTimer); TM=null; renderTM(); revealActive(); return; }
+  else if(a==="acgo"&&AC){ AC.phase="go"; AC.end=now+AC.dur*1000; AC.readyEnd=now; delete AC.frozenAt; beep(1); if(VIEW==="work") vWork(); }
+  else if(a==="acskip"){ AC=null; if(VIEW==="work") vWork(); }
+  else if(a==="acplus"&&AC){ AC.end+=15000; }
+  else if(a==="acdone"&&AC){ completeBurst(true); }
+  tmKey=""; renderTM();
+}
+setInterval(tmTick,250);
 /* technique briefing */
 function openTech(){
   const w=cur.w, tech=isDeload(w)?"SHORE LEAVE":techFor(w), tb=(PROG.techniqueBriefs||{}), b=tb[tech];
@@ -1287,7 +1426,7 @@ function drawChart(id){
 }
 
 /* ---------- engineering: program / logs / everything ---------- */
-const CREDIT=`<div class="credit">Application created by S. Scott Larsen<br>MONOC Engineering</div>`;
+const CREDIT=`<div class="credit">Warp Core · Application created by S. Scott Larsen<br>MONOC Engineering</div>`;
 function vEmpty(){
   setTitle("","");
   $("#view").innerHTML=`<div class="hero" style="margin-bottom:6px"><div class="herot"><h2>${esc(W("cmd"))}</h2><div class="label">No training program loaded</div></div></div>
@@ -1445,7 +1584,6 @@ function vSys(){
 const EQUIP={"hexbar": ["HEX BAR", "<g fill=\"none\" style=\"stroke:var(--hl)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M110 105 L145 47 H215 L250 105 L215 163 H145 Z\"/><path d=\"M124 105 L153 57 H207 L236 105 L207 153 H153 Z\" opacity=\".5\"/><rect x=\"146\" y=\"80\" width=\"9\" height=\"50\" rx=\"3\"/><rect x=\"205\" y=\"80\" width=\"9\" height=\"50\" rx=\"3\"/><path d=\"M250 99 H340 M250 111 H340 M20 99 H110 M20 111 H110\"/><rect x=\"254\" y=\"93\" width=\"8\" height=\"24\"/><rect x=\"98\" y=\"93\" width=\"8\" height=\"24\"/><rect x=\"276\" y=\"62\" width=\"10\" height=\"86\" rx=\"2\"/><rect x=\"289\" y=\"72\" width=\"8\" height=\"66\" rx=\"2\"/><rect x=\"74\" y=\"62\" width=\"10\" height=\"86\" rx=\"2\"/><rect x=\"63\" y=\"72\" width=\"8\" height=\"66\" rx=\"2\"/></g><path d=\"M180 40 V170\" style=\"stroke:var(--hd)\" stroke-dasharray=\"3 4\"/><path d=\"M150 82 L120 22 H40\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"82\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"40\" y=\"18\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">GRIP · NEUTRAL</text><path d=\"M281 64 L300 22 H350\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"281\" cy=\"64\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"350\" y=\"18\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">PLATES · 2×45</text><g style=\"stroke:var(--hd)\" stroke-width=\"1\"><path d=\"M110 188 H250 M110 183 v10 M250 183 v10\"/></g><text x=\"180.0\" y=\"184\" style=\"fill:var(--hd)\" font-size=\"9\" letter-spacing=\"1\" text-anchor=\"middle\">FRAME 56 IN</text><text x=\"8\" y=\"208\" style=\"fill:var(--ha)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">LAST · 185 LB × 8</text>"], "dumbbell": ["DUMBBELL", "<g fill=\"none\" style=\"stroke:var(--hl)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><rect x=\"130\" y=\"99\" width=\"100\" height=\"12\" rx=\"3\"/><rect x=\"122\" y=\"90\" width=\"8\" height=\"30\"/><rect x=\"230\" y=\"90\" width=\"8\" height=\"30\"/><rect x=\"96\" y=\"58\" width=\"26\" height=\"94\" rx=\"4\"/><rect x=\"76\" y=\"72\" width=\"20\" height=\"66\" rx=\"3\"/><rect x=\"238\" y=\"58\" width=\"26\" height=\"94\" rx=\"4\"/><rect x=\"264\" y=\"72\" width=\"20\" height=\"66\" rx=\"3\"/><path d=\"M64 99 H76 M64 111 H76 M284 99 H296 M284 111 H296\"/></g><path d=\"M140 105 h80\" style=\"stroke:var(--hd)\" stroke-dasharray=\"2 3\"/><path d=\"M180 99 L180 30 H240\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"180\" cy=\"99\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"240\" y=\"26\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">KNURL GRIP</text><path d=\"M100 60 L70 26 H20\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"60\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"20\" y=\"22\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">PLATES · 2×10</text><path d=\"M234 121 L270 170 H340\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"234\" cy=\"121\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"340\" y=\"166\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">COLLAR LOCK</text><g style=\"stroke:var(--hd)\" stroke-width=\"1\"><path d=\"M64 188 H296 M64 183 v10 M296 183 v10\"/></g><text x=\"180.0\" y=\"184\" style=\"fill:var(--hd)\" font-size=\"9\" letter-spacing=\"1\" text-anchor=\"middle\">OVERALL 16 IN</text><text x=\"8\" y=\"208\" style=\"fill:var(--ha)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">LAST · ALT CURL 25 LB × 10</text>"], "kettlebell": ["KETTLEBELL", "<g fill=\"none\" style=\"stroke:var(--hl)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><circle cx=\"180\" cy=\"122\" r=\"58\"/><path d=\"M152 176 H208\"/><path d=\"M138 92 C132 22 228 22 222 92\"/><path d=\"M151 90 C147 40 213 40 209 90\" opacity=\".6\"/><path d=\"M150 120 a30 30 0 0 0 60 0\" opacity=\".35\"/></g><path d=\"M141 86 L90 46 H24\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"141\" cy=\"86\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"24\" y=\"42\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">HORN</text><path d=\"M180 30 L230 18 H330\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"180\" cy=\"30\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"330\" y=\"14\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">HANDLE · 33 MM</text><path d=\"M236 128 L268 128 H340\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"236\" cy=\"128\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"340\" y=\"124\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">BELL · 35 LB</text><path d=\"M200 176 L232 196 H330\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"200\" cy=\"176\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"330\" y=\"192\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">FLAT BASE</text><text x=\"8\" y=\"208\" style=\"fill:var(--ha)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">LAST · SWING 35 LB × 20</text>"], "landmine": ["LANDMINE", "<g fill=\"none\" style=\"stroke:var(--hl)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M20 180 H340\"/><rect x=\"40\" y=\"166\" width=\"70\" height=\"14\" rx=\"2\"/><path d=\"M68 166 L80 150 L92 166\"/><path d=\"M80 152 L306 54 M84 160 L310 62\"/><g transform=\"rotate(-23.5 300 58)\"><rect x=\"292\" y=\"18\" width=\"12\" height=\"80\" rx=\"3\"/><rect x=\"306\" y=\"30\" width=\"8\" height=\"56\" rx=\"2\"/></g><path d=\"M310 60 L334 50\"/></g><path d=\"M140 166 A60 60 0 0 0 135 130\" fill=\"none\" style=\"stroke:var(--hd)\"/><text x=\"146\" y=\"150\" style=\"fill:var(--hd)\" font-size=\"9\" letter-spacing=\"1\" text-anchor=\"start\">23°</text><path d=\"M334 50 C352 30 350 10 336 2\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-dasharray=\"4 4\"/><path d=\"M80 152 L60 110 H14\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"80\" cy=\"152\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"14\" y=\"106\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">PIVOT</text><path d=\"M262 90 L250 130 H330\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"262\" cy=\"90\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"330\" y=\"126\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">PLATE · 25 LB</text><text x=\"250\" y=\"12\" style=\"fill:var(--ha)\" font-size=\"9\" letter-spacing=\"1\" text-anchor=\"end\">PRESS PATH</text><text x=\"8\" y=\"208\" style=\"fill:var(--ha)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">LAST · LANDMINE PRESS 30 × 10</text>"], "bike": ["STATIONARY BIKE", "<g fill=\"none\" style=\"stroke:var(--hl)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M50 186 H310\"/><path d=\"M70 186 L110 176 M290 186 L250 176\"/><circle cx=\"262\" cy=\"134\" r=\"42\"/><circle cx=\"262\" cy=\"134\" r=\"6\"/><path d=\"M118 178 L132 80 M108 72 H156 M132 80 L176 148 L262 134 M176 148 L246 70 M228 56 H266\"/><circle cx=\"176\" cy=\"148\" r=\"15\"/><path d=\"M176 148 L190 160 M184 162 h14\"/><path d=\"M226 120 a40 40 0 0 1 72 0\" opacity=\".4\"/></g><path d=\"M132 74 L96 36 H24\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"132\" cy=\"74\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"24\" y=\"32\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">SADDLE</text><path d=\"M246 64 L268 30 H340\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"246\" cy=\"64\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"340\" y=\"26\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">BARS</text><path d=\"M290 110 L312 90 H350\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"290\" cy=\"110\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"350\" y=\"86\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">FLYWHEEL</text><path d=\"M176 148 L150 120 H60\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"176\" cy=\"148\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"60\" y=\"116\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">CRANK · LVL 6</text><text x=\"8\" y=\"208\" style=\"fill:var(--ha)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">LAST · RIDE 8 × 20 S</text>"], "bench": ["ADJUSTABLE BENCH", "<g fill=\"none\" style=\"stroke:var(--hl)\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><path d=\"M30 182 H330\"/><rect x=\"60\" y=\"104\" width=\"110\" height=\"14\" rx=\"4\"/><path d=\"M172 104 L292 44 L298 56 L178 116 Z\"/><path d=\"M80 118 V182 M56 182 H104 M240 118 V182 M216 182 H264 M80 132 H240 M222 132 L250 76\"/><path d=\"M230 120 l8 -6 M234 112 l8 -6 M238 104 l8 -6\" opacity=\".5\"/></g><path d=\"M236 104 A60 60 0 0 0 226 76\" fill=\"none\" style=\"stroke:var(--hd)\"/><text x=\"244\" y=\"98\" style=\"fill:var(--hd)\" font-size=\"9\" letter-spacing=\"1\" text-anchor=\"start\">30°</text><path d=\"M110 104 L90 60 H20\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"110\" cy=\"104\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"20\" y=\"56\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">SEAT PAD</text><path d=\"M262 60 L280 20 H345\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"262\" cy=\"60\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"345\" y=\"16\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">BACK · INCLINE</text><path d=\"M248 80 L300 110 H345\" fill=\"none\" style=\"stroke:var(--ha)\" stroke-width=\"1\"/><circle cx=\"248\" cy=\"80\" r=\"2.5\" style=\"fill:var(--ha)\"/><text x=\"345\" y=\"106\" style=\"fill:var(--ht)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"end\">LADDER 4/7</text><text x=\"8\" y=\"208\" style=\"fill:var(--ha)\" font-size=\"10\" letter-spacing=\"1\" text-anchor=\"start\">LAST · INCLINE DB 40 × 8</text>"]};
 /* ---------- landing (home) ---------- */
 const EQ_ORDER=["hexbar","dumbbell","kettlebell","landmine","bike","bench"];
-const CODENAMES=["IRON CURL","DEADLIFT DAWN","SILENT PRESS","COBALT CARRY","MIDNIGHT ROW","GRANITE SHRUG","VELVET HAMMER","STEEL SPARROW","BLACK KETTLE","ORBIT PULL"];
 let newOpen=false;
 function activeSession(){
   if(!PROG) return null;
@@ -1469,39 +1607,6 @@ function heroArt(){
         <div style="flex:1;background:var(--peri);color:#000;font-size:11px;display:flex;align-items:flex-end;justify-content:flex-end;padding:3px 6px;border-radius:0 0 0 26px">${String(i+1).padStart(2,"0")}/06</div></div>
       <div class="hpanel" style="--hl:#99ccff;--hd:#5b6f99;--ha:var(--orange);--ht:var(--text);justify-content:space-between">
         <div class="hlabel"><span style="color:#99ccff">Equipment schematic</span><span style="color:var(--orange)">${EQUIP[k][0]}</span></div>${eqSVG(k)}${heroDots(6,i)}</div></div>`;}
-  if(t==="blueprint"){ const i=hi%6, k=EQ_ORDER[i];
-    return `<div class="hero2" style="border:1.5px solid var(--text);--hl:#f2f7ff;--hd:#9db8dc;--ha:#ffd36b;--ht:#f2f7ff">
-      <div style="padding:8px">${eqSVG(k)}</div>
-      <div style="border-top:1px solid var(--text);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:10px;letter-spacing:.06em">
-        <div style="padding:4px 6px;border-right:1px solid var(--text)">DETAIL A</div><div style="padding:4px 6px;border-right:1px solid var(--text)">${EQUIP[k][0]}</div><div style="padding:4px 6px">SHEET ${i+1} OF 6</div></div></div>`;}
-  if(t==="mission"){
-    const gauge=(label,val,frac)=>{ frac=Math.max(0,Math.min(1,frac)); const a=Math.PI*(1-frac), x=50+34*Math.cos(a), y=48-34*Math.sin(a); let ticks="";
-      for(let k=0;k<=10;k++){const q=Math.PI*k/10, r2=k%5?32:29; ticks+=`<path d="M${(50+38*Math.cos(q)).toFixed(1)} ${(48-38*Math.sin(q)).toFixed(1)} L${(50+r2*Math.cos(q)).toFixed(1)} ${(48-r2*Math.sin(q)).toFixed(1)}" stroke="#2a2722" stroke-width="${k%5?1:1.6}"/>`}
-      return `<div style="flex:1;background:#ece3cc;border-radius:8px;box-shadow:inset 0 0 0 2px #cfc3a4;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a2722;min-height:0">
-        <svg viewBox="0 0 100 58" width="74%" role="img" aria-label="${label} gauge"><path d="M12 48 A38 38 0 0 1 88 48" fill="none" stroke="#cfc3a4" stroke-width="6"/><path d="M76.9 21.1 A38 38 0 0 1 88 48" fill="none" stroke="#c0392b" stroke-width="6" opacity=".7"/>${ticks}<path d="M50 48 L${x.toFixed(1)} ${y.toFixed(1)}" stroke="#c0392b" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="48" r="4" fill="#2a2722"/></svg>
-        <span style="font-size:10px;letter-spacing:.18em;color:#6b6352">${label}</span><span style="font-size:17px;font-weight:600;line-height:1">${val}</span></div>`};
-    const pname=esc(((PROG&&PROG.name)||"Monarch").toUpperCase());
-    return `<div class="hero2" style="display:flex;gap:10px;align-items:center;height:230px">
-      <div style="flex:none;width:170px;display:flex;justify-content:center"><svg viewBox="0 0 200 200" width="166" height="166" role="img" aria-label="Mission patch, week ${w}">
-        <defs><path id="pr" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
-        <circle cx="100" cy="100" r="96" fill="#1d3a5f" stroke="#d9b45a" stroke-width="5"/><circle cx="100" cy="100" r="62" fill="#0f2238" stroke="#d9b45a" stroke-width="2"/>
-        <text font-size="15" font-weight="600" fill="#ece3cc"><textPath href="#pr" textLength="455" lengthAdjust="spacing">${pname} · ${nw}-WEEK MISSION · CREW OF ONE · </textPath></text>
-        <path d="M40 128 Q100 30 160 128" fill="none" stroke="#ff8a3d" stroke-width="3"/>
-        <g fill="#ece3cc"><circle cx="66" cy="70" r="2"/><circle cx="140" cy="66" r="1.6"/><circle cx="122" cy="52" r="1.2"/><circle cx="80" cy="56" r="1.2"/></g>
-        <g stroke="#ece3cc" stroke-width="3" fill="#ece3cc"><path d="M70 104 H130"/><rect x="62" y="92" width="8" height="24" rx="2"/><rect x="130" y="92" width="8" height="24" rx="2"/><rect x="54" y="97" width="6" height="14" rx="2"/><rect x="140" y="97" width="6" height="14" rx="2"/></g>
-        <text x="100" y="146" text-anchor="middle" font-size="20" font-weight="600" letter-spacing="4" fill="#d9b45a">WK ${String(w).padStart(2,"0")}</text></svg></div>
-      <div style="flex:1;height:100%;display:flex;flex-direction:column;gap:8px;min-width:0">${gauge("WEEK",w+" / "+nw,w/nw)}${gauge("SESSIONS",doneN+" DONE",doneN/total)}</div></div>`;}
-  if(t==="spy"){ const cn=CODENAMES[hi%CODENAMES.length], nx=PROG?DAYS[S.ptr.d-1]:null;
-    return `<div class="hero2" style="position:relative;padding-top:18px;height:236px">
-      <div style="position:absolute;top:0;left:18px;width:120px;height:24px;background:#c9a66b;border-radius:6px 6px 0 0;color:#3b2f1a;font-size:11px;font-weight:700;letter-spacing:.14em;padding:5px 10px">FILE ${String(w).padStart(2,"0")}-${PROG?S.ptr.d:0}</div>
-      <div style="height:100%;background:linear-gradient(160deg,#d2b27a,#c9a66b);border-radius:0 6px 6px 6px;padding:14px 16px;color:#2a2116;display:flex;flex-direction:column;gap:6px;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.6)">
-        <span aria-hidden="true" style="position:absolute;top:-10px;right:34px;width:14px;height:46px;border:3px solid #9aa0a6;border-radius:8px"></span>
-        <span style="font-size:11px;letter-spacing:.2em">CODENAME</span>
-        <span style="font-family:'Avenir Next Condensed',Futura,sans-serif;font-weight:700;font-size:34px;letter-spacing:.04em;line-height:.95">OPERATION<br>${cn}</span>
-        <span style="font-size:12px"><b>OBJECTIVE:</b> ${nx?esc(nx.name.toUpperCase())+" · "+(PROG.sessionMinutes||30)+" MIN":"AWAITING ORDERS"}</span>
-        <span aria-hidden="true" style="display:block;height:10px;width:86%;background:#1a1612"></span><span aria-hidden="true" style="display:block;height:10px;width:64%;background:#1a1612"></span>
-        <span aria-hidden="true" style="position:absolute;right:14px;bottom:18px;font-family:'Avenir Next Condensed',sans-serif;font-weight:700;font-size:22px;letter-spacing:.12em;color:#b0182c;border:3px solid #b0182c;padding:2px 10px;transform:rotate(-10deg);opacity:.85">TOP SECRET</span>
-      </div></div>`;}
   // MONOC: a clean summary card
   const pct=PROG?Math.round(doneN/total*100):0, C=2*Math.PI*42;
   return `<div class="hero2 panel" style="display:flex;align-items:center;gap:16px;margin-bottom:0">
@@ -1511,7 +1616,7 @@ function heroArt(){
 }
 function vLanding(){
   const a=activeSession(), user=(S.settings.user||"").trim();
-  let h=`<div class="lhead"><h1>Monarch</h1><button class="uchip" id="uChip" aria-label="Profile">● ${esc(user||"Set your name")}</button></div>`;
+  let h=`<div class="lhead"><div class="brand"><small>MONOC</small><h1>Warp Core</h1></div><button class="uchip" id="uChip" aria-label="Profile">● ${esc(user||"Set your name")}</button></div>`;
   h+=heroArt();
   h+=`<div class="lsect">${esc(W("programs"))}</div>`;
   if(PROG){
