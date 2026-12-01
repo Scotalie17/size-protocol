@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2eee6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voice Timer">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Voice Timer Test · MONOC</title>
+<style>
+:root{--bg:#f2eee6;--panel:#fbf9f4;--ink:#141414;--mut:#5f5952;--acc:#c44a15;--acct:#a63a12;--dim:#e4ddd0;--ok:#2c7a45;--okbg:#c8e8d2;--warn:#7a5000;--warnbg:#f6e3c0;--bad:#b3261e;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Pro Text","Helvetica Neue",Roboto,system-ui,sans-serif}
+body{padding:calc(12px + var(--safe-t)) 14px calc(18px + var(--safe-b));max-width:720px;margin:0 auto}
+button{font:inherit;border:0;cursor:pointer;color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+h1{margin:0;font-size:20px;letter-spacing:.04em;white-space:nowrap}
+h1::before{content:"";display:inline-block;width:12px;height:12px;background:var(--acc);margin-right:8px;vertical-align:1px}
+.pill{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:18px;font-size:14px;font-weight:600;letter-spacing:.04em;background:var(--dim);color:var(--mut);white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.pill i{width:10px;height:10px;border-radius:5px;background:currentColor;flex:none}
+.pill.listen{background:var(--okbg);color:var(--ok)}.pill.listen i{animation:pulse 1.4s ease-in-out infinite}
+.pill.start{background:var(--warnbg);color:var(--warn)}
+.pill.heard{background:var(--ink);color:#fff}
+.pill.off{background:var(--dim);color:var(--mut)}
+@keyframes pulse{50%{opacity:.25}}
+.panel{background:var(--panel);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 0 rgba(20,20,20,.06),0 6px 18px -10px rgba(20,20,20,.28)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.tabs button{height:48px;border-radius:12px;background:var(--dim);font-size:16px;font-weight:700;letter-spacing:.06em}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.face{text-align:center;padding:10px 0 4px}
+.phase{font-size:15px;font-weight:700;letter-spacing:.18em;color:var(--mut);text-transform:uppercase;min-height:20px}
+.time{font-size:clamp(72px,24vw,150px);font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;margin:6px 0}
+.face.ready .time{color:#c8870f}.face.run .time{color:var(--acc)}.face.paused .time{color:var(--mut)}.face.done .time{color:var(--ok)}
+.bar{height:10px;border-radius:5px;background:var(--dim);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.set{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.set button{min-width:52px;height:48px;border-radius:12px;background:var(--dim);font-size:16px;font-weight:700}
+.set .v{font-size:22px;font-weight:700;min-width:92px;text-align:center;font-variant-numeric:tabular-nums}
+.presets{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.presets button{height:40px;padding:0 12px;border-radius:10px;background:var(--dim);font-size:14px;font-weight:600}
+.ctrl{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:6px;margin-top:10px}
+.ctrl button{height:58px;border-radius:12px;font-size:15px;font-weight:700;letter-spacing:0;background:var(--dim);padding:0 4px}
+.ctrl .go{background:var(--acc);color:#fff}
+.voice{width:100%;height:56px;border-radius:12px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;letter-spacing:.04em}
+.voice.on{background:var(--ok)}
+.cmds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center}
+.cmds div{background:var(--dim);border-radius:10px;padding:8px 4px}
+.cmds b{display:block;font-size:15px;color:var(--acct)}
+.cmds small{font-size:11px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;text-align:center}
+.stats div{background:var(--dim);border-radius:10px;padding:6px 2px}.stats b{display:block;font-size:20px}.stats small{font-size:11px;color:var(--mut)}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.heardline{font-size:18px;font-weight:600;min-height:24px;word-break:break-word}
+.log{font:12px/1.45 ui-monospace,Menlo,monospace;max-height:220px;overflow:auto;white-space:pre-wrap;background:#141414;color:#e8e2d0;border-radius:10px;padding:10px;-webkit-user-select:text;user-select:text}
+.small{font-size:12px;color:var(--mut);line-height:1.4;margin-top:6px}
+.copy{background:var(--dim);border-radius:8px;padding:6px 10px;font-size:12px;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Voice Timer</h1>
+  <button class="pill off" id="pill" aria-live="polite" aria-label="Voice status, tap to mute or unmute"><i></i><span id="pillT">Mic off</span></button>
+</div>
+
+<div class="tabs" role="group" aria-label="Mode">
+  <button id="mSw" aria-pressed="true">Stopwatch</button>
+  <button id="mTm" aria-pressed="false">Timer</button>
+</div>
+
+<div class="panel">
+  <div class="face" id="face">
+    <div class="phase" id="phase">Ready · say "Commence"</div>
+    <div class="time" id="time">0:00</div>
+    <div class="bar" id="barW" hidden><i id="bar"></i></div>
+  </div>
+  <div id="setter" hidden>
+    <div class="set">
+      <button data-adj="-60" aria-label="Minus 1 minute">−1m</button><button data-adj="-10" aria-label="Minus 10 seconds">−10s</button>
+      <span class="v" id="setV">5:00</span>
+      <button data-adj="10" aria-label="Plus 10 seconds">+10s</button><button data-adj="60" aria-label="Plus 1 minute">+1m</button>
+    </div>
+    <div class="presets"><button data-pre="30">0:30</button><button data-pre="60">1:00</button><button data-pre="300">5:00</button><button data-pre="600">10:00</button><button data-pre="1200">20:00</button></div>
+  </div>
+  <div class="ctrl">
+    <button class="go" id="bCommence">Commence</button><button id="bPause">Pause</button><button id="bPlay">Play</button><button id="bReset">Reset</button>
+  </div>
+</div>
+
+<div class="panel">
+  <button class="voice" id="voiceBtn">Turn on voice</button>
+  <div class="cmds">
+    <div><b>Commence</b><small>start (5 s get ready)</small></div>
+    <div><b>Pause</b><small>hold</small></div>
+    <div><b>Play</b><small>resume</small></div>
+    <div><b>Reset</b><small>back to start</small></div>
+  </div>
+  <div class="small">For this test the mic stays on while voice is turned on, so you can try it through a whole bike ride. The screen stays awake. Tap the status pill to mute for a moment.</div>
+</div>
+
+<div class="panel">
+  <div class="label">Last heard</div>
+  <div class="heardline" id="heard">—</div>
+  <div class="stats">
+    <div><b id="sCmd">0</b><small>commands</small></div>
+    <div><b id="sMiss">0</b><small>ignored</small></div>
+    <div><b id="sRe">0</b><small>restarts</small></div>
+    <div><b id="sErr">0</b><small>errors</small></div>
+  </div>
+  <div class="small">"Restarts" counts how often listening had to reconnect. On Android each one may play a short ding. Note whether you hear it.</div>
+</div>
+
+<div class="panel">
+  <div class="label">Event log <button class="copy" id="copyLog">COPY</button></div>
+  <div class="log" id="log"></div>
+</div>
+<div class="small" style="text-align:center">MONOC Engineering · voice timer test v1</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const ua=navigator.userAgent, isIOS=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const standalone=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
+const t0=Date.now(); const st={cmd:0,miss:0,re:0,err:0};
+function log(m){ const el=$("#log"); el.textContent+=`${((Date.now()-t0)/1000).toFixed(1).padStart(7)}s  ${m}\n`; el.scrollTop=el.scrollHeight; }
+function stat(k){ st[k]++; $("#s"+{cmd:"Cmd",miss:"Miss",re:"Re",err:"Err"}[k]).textContent=st[k]; }
+log(`${isIOS?"iOS":/Android/.test(ua)?"Android":"other"} · ${standalone?"home-screen app":"browser"} · speech ${SR?"yes":"no"}`); log(ua);
+
+/* ---------- sounds (audio element WAV; same style as Warp Core) ---------- */
+function wav(segs){
+  const rate=22050,total=segs.reduce((a,s)=>a+s[2],0)+.04,n=Math.floor(rate*total),buf=new ArrayBuffer(44+n*2),v=new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+  let i=0,ph=0; for(const [f0,f1,d,ring] of segs){ const m=Math.floor(rate*d); for(let j=0;j<m&&i<n;j++,i++){ let a=0; if(f0){ const t=j/rate,p=j/m,f=f0*Math.pow(f1/f0,p); ph+=2*Math.PI*f/rate; const env=ring?Math.min(1,t/.006)*Math.exp(-4*p):Math.min(1,t/.006,(d-t)/.02); a=Math.sin(ph)*env*.6; } v.setInt16(44+i*2,Math.round(a*32767),true);} }
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+}
+const SND={tick:wav([[1976,1976,.045]]), start:wav([[1480,1480,.06],[0,0,.03],[1700,1700,.06],[0,0,.03],[1976,1976,.06],[0,0,.03],[1700,2270,.13]]),
+  done:wav([[2270,2270,.07],[0,0,.03],[1976,1976,.07],[0,0,.03],[1700,1700,.07],[0,0,.03],[1480,1480,.07],[0,0,.03],[1350,820,.22,1]]), ack:wav([[1760,1760,.05]])};
+const AUD={}; for(const k in SND){ const a=new Audio(SND[k]); a.preload="auto"; a.setAttribute("playsinline",""); AUD[k]=a; }
+try{ if(navigator.audioSession) navigator.audioSession.type="transient"; }catch(e){}
+let quietUntil=0;
+function play(k){ quietUntil=Date.now()+700; const a=AUD[k]; try{ a.currentTime=0; const p=a.play(); if(p&&p.catch) p.catch(e=>log("audio blocked: "+e.name)); }catch(e){} }
+
+/* ---------- clock ---------- */
+let mode="sw", setSecs=300;
+// state: idle | ready | run | paused | done
+const C={state:"idle", readyEnd:0, base:0, startAt:0, pausedAt:0, lastTick:-1};
+const fmt=s=>{ s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s/60)%60, x=s%60; return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0"); };
+function elapsed(){ if(C.state==="run") return C.base+(Date.now()-C.startAt)/1000; if(C.state==="paused"||C.state==="done") return C.base; return 0; }
+function commence(src){
+  if(C.state==="run"||C.state==="ready") return log(`commence ignored (${C.state})`);
+  if(C.state==="paused") return resume(src);
+  if(mode==="tm"&&C.state==="done") reset("auto");
+  C.state="ready"; C.readyEnd=Date.now()+5000; C.lastTick=-1; C.base=0; log(`COMMENCE (${src})`); render();
+}
+function pause(src){ if(C.state==="run"){ C.base=elapsed(); C.state="paused"; log(`PAUSE (${src})`); play("ack"); render(); } else if(C.state==="ready"){ C.state="idle"; log(`PAUSE cancelled get-ready (${src})`); render(); } else log(`pause ignored (${C.state})`); }
+function resume(src){ if(C.state==="paused"){ C.startAt=Date.now(); C.state="run"; log(`PLAY (${src})`); play("start"); render(); } else if(C.state==="idle"||C.state==="done"){ commence(src); } else log(`play ignored (${C.state})`); }
+function reset(src){ C.state="idle"; C.base=0; log(`RESET (${src})`); if(src!=="auto") play("ack"); render(); }
+function tick(){
+  const now=Date.now();
+  if(C.state==="ready"){ const left=Math.ceil((C.readyEnd-now)/1000);
+    if(left<=0){ C.state="run"; C.startAt=C.readyEnd; C.base=0; play("start"); log("go"); }
+    else if(left!==C.lastTick){ C.lastTick=left; play("tick"); } }
+  if(C.state==="run"&&mode==="tm"&&elapsed()>=setSecs){ C.base=setSecs; C.state="done"; play("done"); log("timer done"); }
+  render();
+}
+function render(){
+  const f=$("#face"); f.className="face "+({ready:"ready",run:"run",paused:"paused",done:"done"}[C.state]||"");
+  let t, ph;
+  if(C.state==="ready"){ t=String(Math.max(1,Math.ceil((C.readyEnd-Date.now())/1000))); ph="Get ready"; }
+  else { const e=elapsed(); t=mode==="sw"?fmt(e):fmt(setSecs-e); ph={idle:'Ready · say "Commence"',run:mode==="sw"?"Running":"Counting down",paused:'Paused · say "Play"',done:"Time!"}[C.state]; }
+  $("#time").textContent=t; $("#phase").textContent=ph;
+  $("#barW").hidden=mode!=="tm"; if(mode==="tm") $("#bar").style.width=Math.min(100,elapsed()/setSecs*100)+"%";
+  $("#setter").hidden=mode!=="tm"||!(C.state==="idle"||C.state==="done");
+  $("#setV").textContent=fmt(setSecs);
+}
+setInterval(tick,100);
+
+/* ---------- mode + setter ---------- */
+function setMode(m){ if(C.state==="run"||C.state==="ready") return; mode=m; $("#mSw").setAttribute("aria-pressed",m==="sw"); $("#mTm").setAttribute("aria-pressed",m==="tm"); reset("auto"); }
+$("#mSw").onclick=()=>setMode("sw"); $("#mTm").onclick=()=>setMode("tm");
+document.querySelectorAll("[data-adj]").forEach(b=>b.onclick=()=>{ setSecs=Math.max(10,Math.min(5940,setSecs+ +b.dataset.adj)); render(); });
+document.querySelectorAll("[data-pre]").forEach(b=>b.onclick=()=>{ setSecs=+b.dataset.pre; render(); });
+$("#bCommence").onclick=()=>{ unlock(); commence("tap"); }; $("#bPause").onclick=()=>pause("tap"); $("#bPlay").onclick=()=>{ unlock(); resume("tap"); }; $("#bReset").onclick=()=>reset("tap");
+let unlocked=false; function unlock(){ if(unlocked) return; unlocked=true; for(const k in AUD){ const a=AUD[k]; a.muted=true; const p=a.play(); if(p&&p.then) p.then(()=>{a.pause();a.currentTime=0;a.muted=false}).catch(()=>{a.muted=false}); } }
+
+/* ---------- command matching (short utterances only, with near-misses) ---------- */
+const CMDS=[
+  ["commence",/\b(commence|commences|commencing|commenced|comments?|commerce|come(n|ns)ce|common ?s(e|ense)|come in(ce|s)?|kamen ?s|commons)\b/],
+  ["pause",/\b(pause|pauses|paused|paws|pose|pours|purse|paul'?s|hold|halt|stop)\b/],
+  ["play",/\b(play|plays|played|playing|plate|clay|blade|pray|resume|continue|unpause)\b/],
+  ["reset",/\b(reset|re set|resets|recep?t|reese?t|restart|re start|start over|reboot|resent|risette|preset)\b/]];
+function match(raw){
+  const t=(raw||"").toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+  if(!t) return null;
+  if(t.split(" ").length>4) return null;          // ignore sentences and lyrics
+  for(const [k,re] of CMDS) if(re.test(t)) return k;
+  return null;
+}
+function run(k,raw){
+  stat("cmd"); showPill("heard",`Heard: ${k}`); $("#heard").textContent=`"${raw}" → ${k.toUpperCase()}`;
+  if(k==="commence"){ unlock(); commence("voice"); } else if(k==="pause") pause("voice"); else if(k==="play"){ resume("voice"); } else if(k==="reset") reset("voice");
+}
+
+/* ---------- listening ---------- */
+let rec=null, voiceOn=false, muted=false, active=false, pillHold=0, lastStart=0;
+function showPill(cls,txt){ const p=$("#pill"); if(cls==="heard"){ pillHold=Date.now()+1200; } else if(Date.now()<pillHold) return; p.className="pill "+cls; $("#pillT").textContent=txt; }
+function pillIdle(){ if(!voiceOn) showPill("off",SR?"Mic off":"No voice here"); else if(muted) showPill("off","Muted · tap"); else if(active) showPill("listen","Listening"); else showPill("start","Starting…"); }
+setInterval(pillIdle,300);
+function startRec(){
+  if(!SR||!voiceOn||muted) return;
+  try{ if(rec){ rec.onend=null; try{rec.abort()}catch(e){} } }catch(e){}
+  const r=new SR(); rec=r; r.lang="en-US"; r.continuous=true; r.interimResults=true; r.maxAlternatives=4;
+  r.onstart=()=>{ active=true; log("listening"); };
+  r.onresult=e=>{
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i], alts=[...res].map(a=>a.transcript.trim());
+      if(!res.isFinal){ $("#heard").textContent=alts[0]+" …"; const k=match(alts[0]); if(k&&res[0].transcript.trim().split(" ").length<=2&&Date.now()>quietUntil&&!r._acted){ r._acted=true; run(k,alts[0]); log(`interim match: "${alts[0]}"`); } continue; }
+      if(Date.now()<quietUntil){ log(`ignored during app sound: "${alts[0]}"`); continue; }
+      if(r._acted){ r._acted=false; log(`final (already acted): ${alts.map(a=>`"${a}"`).join(" | ")}`); continue; }
+      let k=null, hit=""; for(const a of alts){ k=match(a); if(k){ hit=a; break; } }
+      log(`heard: ${alts.map((a,j)=>`"${a}"${res[j].confidence?" "+res[j].confidence.toFixed(2):""}`).join(" | ")}`);
+      if(k) run(k,hit); else { stat("miss"); $("#heard").textContent=`"${alts[0]}" (ignored)`; }
+    }
+  };
+  r.onerror=e=>{ log("error: "+e.error); if(e.error!=="no-speech"&&e.error!=="aborted") stat("err");
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){ voiceOn=false; updVoice(); } };
+  r.onend=()=>{ active=false; log("listening ended");
+    if(voiceOn&&!muted){ stat("re"); const wait=Date.now()-lastStart<1000?1200:250; setTimeout(()=>{ if(voiceOn&&!muted&&!active) { lastStart=Date.now(); startRec(); } },wait); } };
+  try{ lastStart=Date.now(); r.start(); }catch(e){ log("start failed: "+e.message); stat("err"); }
+}
+function stopRec(){ active=false; if(rec){ rec.onend=null; try{rec.stop()}catch(e){} } }
+function updVoice(){ $("#voiceBtn").textContent=voiceOn?"Turn off voice":"Turn on voice"; $("#voiceBtn").classList.toggle("on",voiceOn); pillIdle(); }
+$("#voiceBtn").onclick=()=>{ unlock(); if(!SR){ log("speech recognition not available in this browser"); return; } voiceOn=!voiceOn; muted=false; log("voice "+(voiceOn?"on":"off")); updVoice(); if(voiceOn){ startRec(); wake(true); } else { stopRec(); wake(false); } };
+$("#pill").onclick=()=>{ if(!voiceOn) return; muted=!muted; log(muted?"muted":"unmuted"); if(muted) stopRec(); else startRec(); pillIdle(); };
+$("#copyLog").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#log").textContent); log("log copied"); }catch(e){ log("copy failed: "+e.name); } };
+
+/* ---------- keep the screen awake while testing ---------- */
+let lock=null;
+async function wake(on){ try{ if(on&&"wakeLock" in navigator){ lock=await navigator.wakeLock.request("screen"); log("screen kept awake"); } else if(!on&&lock){ await lock.release(); lock=null; } }catch(e){ log("wake lock: "+e.name); } }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ if(voiceOn){ wake(true); if(!active&&!muted) startRec(); } } });
+window.__match=match; window.__run=run; window.__C=C; // for automated tests
+render(); pillIdle();
+</script>
+</body>
+</html>
