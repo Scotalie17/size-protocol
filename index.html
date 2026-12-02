@@ -320,7 +320,7 @@ html[data-theme="monoc"] .ibtn{background:transparent;color:var(--acct);box-shad
 .set.logged .tbtn{opacity:.35}
 .wrow .tplay{flex:none;width:44px;border-radius:var(--rp);background:var(--orange);color:var(--on-o);display:flex;align-items:center;justify-content:center;padding:0}
 html[data-theme="starship"] .wrow .tplay{border-radius:22px}
-.tsheet{position:fixed;left:0;right:0;bottom:var(--navh,0px);z-index:35;height:max(224px,25vh);box-sizing:border-box;background:var(--sheet);
+.tsheet{position:fixed;left:0;right:0;bottom:var(--navh,0px);z-index:35;min-height:max(224px,25vh);max-height:60vh;box-sizing:border-box;background:var(--sheet);
   border-top:4px solid var(--tacc,var(--orange));border-radius:28px 28px 0 0;box-shadow:0 -12px 30px rgba(0,0,0,.55);
   padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px;transform:translateY(0);transition:transform .25s ease}
 .tsheet.hidden{display:flex!important;transform:translateY(calc(110% + var(--navh,0px)));pointer-events:none;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
@@ -344,7 +344,21 @@ html[data-theme="monoc"] .tsheet{box-shadow:0 -10px 30px rgba(20,20,20,.25)}
 .tsheet .tph span{flex:1;height:22px;border-radius:var(--rp);background:var(--dim);color:var(--text);font-size:11px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-transform:uppercase}
 .tsheet .tph span.done{background:var(--peri);color:var(--on)}
 .tsheet .tph span.now{background:var(--tacc,var(--orange));color:var(--tonc,var(--on))}
-body.tsheet-on{padding-bottom:calc(max(224px,25vh) + var(--navh,0px) + 20px)}
+body.tsheet-on{padding-bottom:calc(var(--tsh,max(224px,25vh)) + var(--navh,0px) + 20px)}
+/* voice control */
+.vrow{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.vsw{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 6px 0 10px;border-radius:var(--rp);background:var(--dim);color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.vsw i{width:30px;height:18px;border-radius:9px;background:var(--legu);position:relative;flex:none}
+.vsw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:7px;background:var(--bg);transition:left .15s}
+.vsw.on{color:var(--okt)}.vsw.on i{background:var(--ok)}.vsw.on i::after{left:14px}
+html[data-theme="starship"] .vsw{border-radius:0 18px 18px 0}
+.tsheet .thead{position:relative;display:flex;justify-content:center;align-items:center;min-height:8px;flex:none}
+.vpill{position:absolute;right:0;top:-4px;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;font-size:12px;font-weight:700;letter-spacing:.06em;background:var(--dim);color:var(--muted);white-space:nowrap;text-transform:uppercase}
+.vpill i{width:8px;height:8px;border-radius:4px;background:currentColor}
+.vpill.listen{background:var(--ok);color:var(--on)}.vpill.listen i{animation:vpulse 1.4s ease-in-out infinite}
+.vpill.start{background:var(--gold);color:var(--on)}
+.vpill.heard{background:var(--text);color:var(--bg)}
+@keyframes vpulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -624,7 +638,7 @@ function sideInfo(){
   $("#sd4").textContent=phaseOf(p.w).name.toUpperCase();
 }
 function render(){
-  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing"); if(VIEW!=="work"){ const ts=$("#tsheet"); if(ts){ ts.classList.add("hidden"); document.body.classList.remove("tsheet-on"); tmKey=""; } }
+  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing"); if(VIEW!=="work"){ const ts=$("#tsheet"); if(ts){ ts.classList.add("hidden"); document.body.classList.remove("tsheet-on"); tmKey=""; } vcStop(); }
   sideInfo(); $("#frame").classList.toggle("norail",VIEW==="work"||VIEW==="home"||VIEW==="landing"); $("#frame").classList.toggle("notitle",VIEW==="home"||VIEW==="landing");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));
   if(VIEW==="landing") vLanding(); else if(!PROG && (VIEW==="home"||VIEW==="work")) vEmpty(); else ({home:vHome,work:vWork,log:vLog,sys:vSys})[VIEW]();
@@ -775,6 +789,10 @@ let openEx=new Set(), warmOpen=null, coolOpen=null, AC=null, acIdx=0, justBurst=
 function exComplete(it){return it.rows.every(r=>r.logged)}
 function visibleIdx(){return cur.list.map((it,ei)=>ei).filter(ei=>cur.list[ei].section==="core"||addOpen)}
 function activeEi(){
+  if(AC && cur && AC.w===cur.w && AC.d===cur.d && AC.phase==="wait"){
+    return {key:"acwait", acc:"var(--sky)", frac:0, big:mmss(AC.dur), small:"Waiting", st:voiceOn()?'Say "Commence"':"Tap Start", title:W("burst"), meta:AC.label+" · "+AC.dur+" s",
+      chips:[{t:"Ready "+(tmLead()||0),s:""},{t:W("burst")+" "+AC.dur,s:""}], btns:[["Start","accom","s"],["Skip","acskip","d"]]};
+  }
   if(AC && cur && AC.w===cur.w && AC.d===cur.d){
     const ei=cur.list.findIndex(it=>it.ex.id===AC.exId);
     if(ei>=0 && AC.si<cur.list[ei].rows.length-1 && !exComplete(cur.list[ei])) return ei;
@@ -821,6 +839,7 @@ function burstHTML(exId,si,between){
 }
 function liveBurst(){
   const now=Date.now();
+  if(AC.phase==="wait") return `<div class="acl ready"><span class="t" id="acT2">▶</span><span class="w"><small>SAY "COMMENCE" · NEXT</small><b>${esc(AC.label)}</b></span><button class="pill s" id="acCom">Start</button><button class="pill d" id="acSkip">Skip</button></div>`;
   if(AC.phase==="ready"){
     const left=Math.max(0,Math.ceil(((AC.frozenAt||now)-0>0?(AC.readyEnd-(AC.frozenAt||now)):0)/1000));
     return `<div class="acl ready"><span class="t" id="acT2">${left}</span><span class="w"><small>GET READY · NEXT</small><b>${esc(AC.label)}</b></span><button class="pill s" id="acGo">Go now</button><button class="pill d" id="acSkip">Skip</button></div>`;
@@ -833,6 +852,7 @@ function startBurst(exId,si){
   const label=ACCEL_MOVES[acIdx++%ACCEL_MOVES.length];
   AC={w:cur.w,d:cur.d,exId,si,label,dur,phase:lead>0?"ready":"go",readyEnd:now+lead*1000,end:now+(lead+dur)*1000};
   if(lead<=0) AC.end=now+dur*1000;
+  if(voiceOn()) AC.phase="wait";
 }
 function completeBurst(early){
   if(!AC) return; const now=Date.now();
@@ -887,6 +907,7 @@ function unlockAudio(){ // iOS needs one tap before audio can play later from a 
 }
 document.addEventListener("click",unlockAudio,{passive:true});
 function beep(times){
+  tmQuiet=Date.now()+700;
   if(!S.settings.beep) return;
   try{ if(navigator.audioSession&&navigator.audioSession.type!=="transient") navigator.audioSession.type="transient"; }catch(e){}
   const a=beepEl(times); if(!a) return;
@@ -909,6 +930,7 @@ function vWork(){
   const tech=isDeload(w)?"SHORE LEAVE":techFor(w);
   let h=`<div class="pace"><div class="pbar"><div id="pFill" style="width:${(pi.sf*100).toFixed(1)}%"></div><div id="pMark" style="left:${(pi.tf*100).toFixed(1)}%"></div></div>
     <div class="prow"><button class="clk ${pi.running?"on":""}" id="clkBtn" aria-label="${pi.running?"Pause":"Start"} session clock">${pi.running?'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1" fill="currentColor"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>'}</button><span id="pTime" class="${pi.started&&!pi.running?"blink":""}">${mmss(pi.el)} / ${SESS_MIN}:00</span><span id="pStat" style="color:${pi.status[1]}">${pi.status[0]}</span><span>${pi.done}/${pi.total} · <button class="techbtn" id="techBtn">${tech} ›</button></span></div></div>`;
+  if(SRX) h+=`<div class="vrow"><button class="vsw ${voiceOn()?"on":""}" id="vSw" role="switch" aria-checked="${voiceOn()}" aria-label="Voice control during timers"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Voice</span><i aria-hidden="true"></i></button></div>`;
   if(!anyLogged) h+=`<button class="banner ${isDeload(w)?"blue":""} note bannerbtn" id="techBanner"><b>${isDeload(w)?"SHORE LEAVE":"WEEK "+(wip+1)+" OF CYCLE "+ph.key}</b> — ${esc(noteFor(w))} <span style="color:var(--lbl)">Tap for briefing ›</span></button>`;
   h+=`<div class="tline">`;
   const wDone=M.warm.length>=day.warm.length;
@@ -963,9 +985,12 @@ function vWork(){
   const g=$("#acGo"), sk=$("#acSkip"), p15=$("#acPlus2"), dn=$("#acDone2");
   if(g) g.onclick=()=>{if(AC){AC.phase="go";AC.end=Date.now()+AC.dur*1000;AC.readyEnd=Date.now();delete AC.frozenAt;vWork()}};
   if(sk) sk.onclick=()=>{AC=null;vWork()};
+  const ac=$("#acCom"); if(ac) ac.onclick=acCommence;
   if(p15) p15.onclick=()=>{if(AC){AC.end+=15000;tickUI()}};
   if(dn) dn.onclick=()=>completeBurst(true);
   bindSets(); $("#finish").onclick=finishCheck; $("#delDrill").onclick=askDeleteDrill;
+  const vs=$("#vSw"); if(vs) vs.onclick=()=>{ const on=!voiceOn(); setVoice(on); toast(on?"Voice on · listens only while a timer is up":"Voice off"); };
+  tmAutoArm();
   tmKey=""; renderTM();
   if(justBurst){ justBurst=false; const n=document.querySelector("#activeEx .set:not(.logged)"); if(n) n.classList.add("nextup"); }
 }
@@ -1055,7 +1080,8 @@ function revealActive(){
 }
 /* live ticker: pace + burst countdown (end-time based, so it stays correct after switching apps) */
 function tickUI(){
-  if(AC){
+  if(AC&&AC.phase==="wait"){ const now=Date.now(); AC.readyEnd=now+tmLead()*1000; AC.end=AC.readyEnd+AC.dur*1000; delete AC.frozenAt; }
+  else if(AC){
     const now=Date.now(), c=S.clock&&S.clock[key(AC.w,AC.d)], paused=c&&!c.run;
     if(paused){ if(!AC.frozenAt) AC.frozenAt=now; }
     else if(AC.frozenAt){ const dt=now-AC.frozenAt; AC.readyEnd+=dt; AC.end+=dt; delete AC.frozenAt; }
@@ -1095,6 +1121,7 @@ function tmPhases(secs,side,rounds,spec){
 }
 function tmStart(o){
   if(!cur) return;
+  if(TM&&TM.waiting&&o.type==="set"&&TM.ei===o.ei&&TM.si===o.si){ tmCommence(); return; }
   if(AC) completeBurstSilently();
   clearTimeout(tmDoneTimer);
   const day=DAYS[cur.d-1]; let title,meta,phases;
@@ -1115,7 +1142,7 @@ function tmStart(o){
 }
 function tmElapsed(){ const p=TM.phases[TM.idx]; const left=TM.paused!=null?TM.paused:Math.max(0,TM.end-Date.now()); return p.dur-left/1000 }
 function tmTick(){
-  if(TM && !TM.done && TM.paused==null){
+  if(TM && !TM.done && !TM.waiting && TM.paused==null){
     const now=Date.now(); let snd=0;
     while(TM && !TM.done && now>=TM.end){
       if(TM.idx+1>=TM.phases.length){ tmFinish(false); return; }
@@ -1157,7 +1184,7 @@ function tmFinish(early){
   }
   beep(2); try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
   tmKey=""; renderTM();
-  tmDoneTimer=setTimeout(()=>{ if(TM===T){ TM=null; renderTM(); } },3000);
+  tmDoneTimer=setTimeout(()=>{ if(TM===T){ TM=null; tmAutoArm(); tmKey=""; renderTM(); } },3000);
 }
 function tmUndo(){
   const T=TM; if(!T) return; clearTimeout(tmDoneTimer); TM=null;
@@ -1167,6 +1194,11 @@ function tmUndo(){
 }
 function tmModel(){
   const now=Date.now();
+  if(TM&&TM.waiting){
+    const T=TM, p0=T.phases.find(p=>p.k==="work")||T.phases[0];
+    return {key:"wait", acc:"var(--lbl)", frac:0, big:mmss(p0.dur), small:"Waiting", st:voiceOn()?'Say "Commence"':"Tap Start", title:T.title, meta:T.meta,
+      chips:T.phases.filter(p=>p.chip).map(p=>({t:p.chip,s:""})), btns:[["Start","commence","o"],["Not now","dismiss","d"]]};
+  }
   if(TM){
     const T=TM;
     if(T.done) return {key:"done", acc:"var(--ok)", frac:1, check:true, st:T.type==="set"?(T.logged?"Logged":"Done"):"Ticked off", title:T.type==="set"?"Set logged":"Stretch done",
@@ -1192,35 +1224,41 @@ function tmModel(){
 function renderTM(){
   const el=$("#tsheet"); if(!el) return;
   const nv=document.querySelector("nav"); if(nv){ const h=document.body.classList.contains("landing")?0:nv.offsetHeight; if(h!==tmNavH){ tmNavH=h; document.documentElement.style.setProperty("--navh",h+"px"); } }
+  if(el.offsetHeight&&!el.classList.contains("hidden")) document.documentElement.style.setProperty("--tsh",el.offsetHeight+"px");
   const m=(VIEW==="work")?tmModel():null;
   el.classList.toggle("hidden",!m); document.body.classList.toggle("tsheet-on",!!m);
-  if(!m){ tmKey=""; return; }
+  if(!m){ tmKey=""; vcSync(); return; }
   const dash=`${(TM_C*Math.max(0,Math.min(1,m.frac))).toFixed(1)} ${TM_C.toFixed(1)}`;
   if(m.key!==tmKey){
     tmKey=m.key; el.style.setProperty("--tacc",m.acc); el.style.setProperty("--tonc",m.acc==="var(--orange)"?"var(--on-o)":"var(--on)");
     const center=m.check?`<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33 L27 46 L51 19" fill="none" style="stroke:var(--ok)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`
       :`<b id="tmBig">${m.big}</b><small id="tmSmall">${esc(m.small)}</small>`;
-    el.innerHTML=`<div class="grab" aria-hidden="true"></div>
+    el.innerHTML=`<div class="thead"><div class="grab" aria-hidden="true"></div>${vcPillHTML()}</div>
       <div class="tmain"><div class="tring"><svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" fill="none" style="stroke:var(--dim)" stroke-width="12"/>
         <circle id="tmArc" cx="70" cy="70" r="60" fill="none" style="stroke:${m.acc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${dash}" transform="rotate(-90 70 70)"/></svg><div class="tv">${center}</div></div>
         <div class="tinfo"><div class="tst" id="tmSt">${esc(m.st)}</div><div class="tti">${esc(m.title)}</div><div class="tme">${esc(m.meta)}</div>
           <div class="tbtns">${m.btns.map(b=>`<button class="${b[2].replace("wide","").trim()} ${b[2].includes("wide")?"wide":""}" data-ta="${b[1]}">${esc(b[0])}</button>`).join("")}</div></div></div>
       ${m.chips.length?`<div class="tph">${m.chips.slice(0,10).map(c=>`<span class="${c.s}">${esc(c.t)}</span>`).join("")}</div>`:""}`;
     el.querySelectorAll("[data-ta]").forEach(b=>b.onclick=()=>tmAction(b.dataset.ta));
+    const vp=$("#vcPill"); if(vp) vp.onclick=()=>{ VC.muted=!VC.muted; if(VC.blocked){ VC.blocked=false; VC.denials=0; VC.muted=false; } vcSync(); vcPillUpdate(); };
   }else{
     const a=$("#tmArc"); if(a) a.setAttribute("stroke-dasharray",dash);
     const bg=$("#tmBig"); if(bg && bg.textContent!==m.big) bg.textContent=m.big;
     const st=$("#tmSt"); if(st && st.textContent!==m.st) st.textContent=m.st;
   }
+  vcPillUpdate(); vcSync();
 }
 function tmAction(a){
   const now=Date.now();
   if(a==="pause"&&TM&&TM.paused==null){ TM.paused=Math.max(0,TM.end-now); }
   else if(a==="resume"&&TM&&TM.paused!=null){ TM.end=now+TM.paused; TM.paused=null; tmLastTick=-1; }
   else if(a==="cancel"){ TM=null; }
+  else if(a==="commence"){ tmCommence(); return; }
+  else if(a==="dismiss"){ if(TM){ tmDismissed.add(`${TM.w}-${TM.d}-${TM.ei}-${TM.si}`); } TM=null; }
+  else if(a==="accom"){ acCommence(); }
   else if(a==="end"){ tmFinish(true); return; }
   else if(a==="undo"){ tmUndo(); return; }
-  else if(a==="close"){ clearTimeout(tmDoneTimer); TM=null; renderTM(); revealActive(); return; }
+  else if(a==="close"){ clearTimeout(tmDoneTimer); TM=null; tmAutoArm(); tmKey=""; renderTM(); revealActive(); return; }
   else if(a==="acgo"&&AC){ AC.phase="go"; AC.end=now+AC.dur*1000; AC.readyEnd=now; delete AC.frozenAt; beep(1); if(VIEW==="work") vWork(); }
   else if(a==="acskip"){ AC=null; if(VIEW==="work") vWork(); }
   else if(a==="acplus"&&AC){ AC.end+=15000; }
@@ -1228,6 +1266,106 @@ function tmAction(a){
   tmKey=""; renderTM();
 }
 setInterval(tmTick,250);
+/* ---------- voice control during timers (Commence · All stop · Proceed · Reset) ---------- */
+const SRX=window.SpeechRecognition||window.webkitSpeechRecognition;
+const VKEY="warpcore.voice";                       // per-device: not part of backups
+const VC={rec:null,active:false,muted:false,acted:0,lastStart:0,heard:"",heardUntil:0,blocked:false,denials:0,timer:null};
+let tmQuiet=0, tmDismissed=new Set();
+function voiceOn(){ try{ return !!SRX && localStorage.getItem(VKEY)==="1"; }catch(e){ return false; } }
+function setVoice(on){
+  try{ localStorage.setItem(VKEY,on?"1":"0"); }catch(e){}
+  VC.blocked=false; VC.denials=0; VC.muted=false;
+  if(on && navigator.mediaDevices && navigator.mediaDevices.getUserMedia){   // ask for the mic now, while the person is tapping
+    navigator.mediaDevices.getUserMedia({audio:true}).then(s=>s.getTracks().forEach(t=>t.stop())).catch(()=>{ VC.blocked=true; toast("Microphone blocked. Allow it in Chrome's site settings."); renderTM(); });
+  }
+  if(!on){ if(TM&&TM.waiting&&TM.auto) TM=null; if(AC&&AC.phase==="wait") acCommence(); }
+  if(VIEW==="work") vWork(); else vcSync();
+}
+const VCMD=[["commence",/\b(commence[sd]?|commencing|commen[cs]e|kamen[cs]e)\b/],
+  ["allstop",/\b(all[ -]?stop(s|ped)?|all stuff|alls top|ol stop|hall stop)\b/],
+  ["proceed",/\b(proceed(s|ed|ing)?|pro[ -]?seed|precede|procede)\b/],
+  ["reset",/\b(re[ -]?set(s)?|restart|re[ -]?start)\b/]];
+function vcMatch(raw){
+  const t=(raw||"").toLowerCase().replace(/[^a-z' -]/g," ").replace(/\s+/g," ").trim();
+  if(!t || /\b(google|hey|ok)\b/.test(t)) return null;
+  if(t.split(" ").length>2) return null;            // only short commands; ignore chatter and lyrics
+  for(const [k,re] of VCMD) if(re.test(t)) return k;
+  return null;
+}
+const VC_LABEL={commence:"Commence",allstop:"All stop",proceed:"Proceed",reset:"Reset"};
+function vcRun(k){
+  VC.heard=VC_LABEL[k]; VC.heardUntil=Date.now()+1300;
+  const now=Date.now();
+  if(k==="commence"){ if(TM&&TM.waiting) tmCommence(); else if(!TM&&AC&&AC.phase==="wait") acCommence(); }
+  else if(k==="allstop"){ if(TM&&!TM.done&&!TM.waiting&&TM.paused==null){ TM.paused=Math.max(0,TM.end-now); } }
+  else if(k==="proceed"){ if(TM&&!TM.done&&TM.paused!=null){ TM.end=now+TM.paused; TM.paused=null; tmLastTick=-1; beep(1); } else if(TM&&TM.waiting) tmCommence(); else if(!TM&&AC&&AC.phase==="wait") acCommence(); }
+  else if(k==="reset"){
+    if(TM&&!TM.done&&!TM.waiting){ const p=TM.phases[TM.idx]; if(TM.paused!=null) TM.paused=p.dur*1000; else { TM.end=now+p.dur*1000; tmLastTick=-1; if(p.k==="work") beep(1); } }
+    else if(!TM&&AC){ if(AC.phase==="go"){ AC.end=now+AC.dur*1000; beep(1); } else if(AC.phase==="ready"){ AC.readyEnd=now+tmLead()*1000; AC.end=AC.readyEnd+AC.dur*1000; } }
+  }
+  tmKey=""; renderTM();
+}
+function vcWanted(){ return voiceOn() && !VC.muted && !VC.blocked && VIEW==="work" && document.visibilityState==="visible" && !!tmModel(); }
+function vcSync(){ if(vcWanted()){ if(!VC.rec && !VC.timer) vcStart(); } else vcStop(); }
+function vcStop(){ clearTimeout(VC.timer); VC.timer=null; const r=VC.rec; VC.rec=null; VC.active=false; if(r){ r.onend=null; r.onerror=null; r.onresult=null; try{ r.abort(); }catch(e){} } }
+function vcStart(){
+  if(!SRX) return;
+  const r=new SRX(); VC.rec=r; r.lang="en-US"; r.continuous=true; r.interimResults=true; r.maxAlternatives=4;
+  r.onstart=()=>{ VC.active=true; VC.denials=0; };
+  r.onresult=e=>{
+    const now=Date.now();
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i], alts=[...res].map(a=>a.transcript.trim());
+      if(!res.isFinal){                                   // act while the word is still being spoken
+        const k=vcMatch(alts[0]); if(k && now>tmQuiet && now-VC.acted>2500){ VC.acted=now; vcRun(k); }
+        continue;
+      }
+      if(VC.acted && now-VC.acted<2500){ VC.acted=0; continue; }   // final copy of a command already acted on
+      VC.acted=0;
+      if(now<tmQuiet) continue;                           // the app's own beeps
+      for(const a of alts){ const k=vcMatch(a); if(k){ vcRun(k); break; } }
+    }
+  };
+  r.onerror=e=>{ if(e.error==="not-allowed"||e.error==="service-not-allowed"){ VC.denials++; if(VC.denials>1){ VC.blocked=true; renderTM(); } } };
+  r.onend=()=>{ if(VC.rec!==r) return; VC.rec=null; VC.active=false;
+    if(vcWanted()){ const wait=Date.now()-VC.lastStart<1500?1500:250; VC.timer=setTimeout(()=>{ VC.timer=null; vcSync(); },wait); } };
+  try{ VC.lastStart=Date.now(); r.start(); }catch(e){ VC.rec=null; }
+}
+document.addEventListener("visibilitychange",()=>vcSync());
+function vcPillHTML(){ return voiceOn()?`<button class="vpill" id="vcPill" aria-live="polite"><i></i><span id="vcPillT"></span></button>`:""; }
+function vcPillUpdate(){
+  const p=$("#vcPill"); if(!p) return; const now=Date.now(); let c,t;
+  if(VC.blocked){ c="off"; t="Mic blocked"; } else if(VC.muted){ c="off"; t="Muted · tap"; }
+  else if(now<VC.heardUntil){ c="heard"; t="Heard: "+VC.heard; } else if(VC.active){ c="listen"; t="Listening"; } else { c="start"; t="Starting…"; }
+  if(p.dataset.c!==c) { p.className="vpill "+c; p.dataset.c=c; }
+  const tt=$("#vcPillT"); if(tt.textContent!==t) tt.textContent=t;
+}
+/* the waiting sheet: with voice on, the next timed set waits for "Commence" */
+function tmArm(ei,si,auto){
+  const it=cur.list[ei], r=it.rows[si], ex=it.ex; let phases,meta;
+  if(ex.unit==="rounds"){ const sp=roundSpec(ex), n=Math.max(1,r.r||1); phases=tmPhases(0,false,n,sp); meta=`Set ${si+1} of ${it.rows.length} · ${n} rounds · ${sp.work}s / ${sp.rest}s`; }
+  else { const side=ex.unit==="sec/side", secs=Math.max(5,r.r||30); phases=tmPhases(secs,side); meta=`Set ${si+1} of ${it.rows.length} · ${secs} s${side?" per side":""}`; }
+  TM={type:"set",ei,si,w:cur.w,d:cur.d,title:ex.name,meta,phases,idx:0,end:0,paused:null,done:false,waiting:true,auto:!!auto};
+}
+function tmCommence(){
+  if(!TM||!TM.waiting) return;
+  if(TM.type==="set" && cur && cur.list[TM.ei]) tmArm(TM.ei,TM.si,TM.auto);   // pick up any time edited while waiting
+  if(AC) completeBurstSilently();
+  { const c=clk(); if(!c||!c.run) clkStart(); }
+  TM.waiting=false; TM.idx=0; TM.end=Date.now()+TM.phases[0].dur*1000; tmLastTick=-1;
+  if(TM.phases[0].k==="work") beep(1);
+  tmKey=""; renderTM();
+}
+function acCommence(){ if(!AC||AC.phase!=="wait") return; const now=Date.now(), L=tmLead(); AC.phase=L>0?"ready":"go"; AC.readyEnd=now+L*1000; AC.end=AC.readyEnd+AC.dur*1000; if(L<=0) beep(1); if(VIEW==="work") vWork(); }
+function tmAutoArm(){
+  if(!voiceOn()||VIEW!=="work"||!cur) return;
+  if(TM&&TM.waiting&&TM.auto){ const it=cur.list[TM.ei]; if(!it||it.rows[TM.si].logged||TM.w!==cur.w||TM.d!==cur.d){ TM=null; } else return; }
+  if(TM||AC) return;
+  const a=activeEi(); if(a==null||!cur.list[a]) return;
+  const it=cur.list[a], si=it.rows.findIndex(r=>!r.logged); if(si<0||!isTimed(it.ex)) return;
+  const k=`${cur.w}-${cur.d}-${a}-${si}`; if(tmDismissed.has(k)) return;
+  tmArm(a,si,true);
+}
 /* technique briefing */
 function openTech(){
   const w=cur.w, tech=isDeload(w)?"SHORE LEAVE":techFor(w), tb=(PROG.techniqueBriefs||{}), b=tb[tech];
@@ -1648,6 +1786,7 @@ function appearanceHTML(){
   THEMES.forEach(t=>{const on=themeId()===t.id; h+=`<button class="thr ${on?"on":""}" role="radio" aria-checked="${on}" data-th="${t.id}"><span class="sw" aria-hidden="true">${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span class="tn2"><b>${esc(t.name)}</b><small>${esc(t.sub)}</small></span><span class="rd" aria-hidden="true"></span></button>`});
   h+=`</div><div class="row" style="margin-top:10px"><button class="pill ${S.settings.words!==false?"b":"d"}" id="wordsT">Theme words: ${S.settings.words!==false?"Match theme":"Starship words"}</button></div>
     <div class="row" style="margin-top:8px"><button class="pill ${S.settings.home!==false?"b":"d"}" id="homeT">Open to: ${S.settings.home!==false?"Home":"Plan / Command"}</button></div>
+    ${SRX?`<div class="row" style="margin-top:8px"><button class="pill ${voiceOn()?"b":"d"}" id="voiceT">Voice control during timers: ${voiceOn()?"On":"Off"}</button></div><div class="note muted" style="font-size:12px;margin-top:4px">Say Commence, All stop, Proceed or Reset while a timer is up. This device only; needs Wi-Fi.</div>`:""}
     <div class="label" style="margin-top:12px">Your name</div><input id="nameIn" class="namein" maxlength="40" autocomplete="name" value="${esc(S.settings.user||"")}" placeholder="Shown at the top of Home">
     <div class="note muted" style="margin-top:6px;font-size:12px">Your theme choice stays until you change it here or reset settings.</div></div>`;
   return h;
@@ -1656,6 +1795,7 @@ function bindAppearance(rerender){
   document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.th; save(); rerender()});
   $("#wordsT").onclick=()=>{S.settings.words=S.settings.words===false; save(); rerender()};
   $("#homeT").onclick=()=>{S.settings.home=S.settings.home===false; save(); rerender()};
+  const vt=$("#voiceT"); if(vt) vt.onclick=()=>{ setVoice(!voiceOn()); rerender(); };
   $("#nameIn").onchange=e=>{S.settings.user=e.target.value.trim().slice(0,40); save(); toast("Name saved")};
 }
 
