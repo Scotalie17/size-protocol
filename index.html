@@ -443,6 +443,12 @@ html:not([data-theme="starship"]) .tpl{border-radius:var(--r);border-left-width:
 select.namein{appearance:auto}
 .wkhead{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.1em;color:var(--lbl);text-transform:uppercase;margin:12px 2px 6px}
 
+
+.qtiles{grid-template-columns:repeat(2,1fr)}
+.sarow{display:flex;align-items:center;gap:6px;background:var(--dim2);border-left:6px solid var(--c);border-radius:var(--r,0 14px 14px 0);padding:8px 8px 8px 12px;margin-top:6px}
+.san{flex:1;display:flex;flex-direction:column}.san b{font-size:17px;color:var(--c)}.san small{font-size:12px;color:var(--muted)}
+.sarow .pill{width:46px;padding:8px 0}.sat{min-width:70px;text-align:center;font-size:24px;color:var(--head);font-variant-numeric:tabular-nums}
+.sasteps{display:flex;gap:4px;margin:4px 0 2px}.sasteps span{flex:1;height:6px;border-radius:3px}
 /* ---------- Volt theme ---------- */
 html[data-theme="volt"]{
   --bg:#0e0f0c; --dim2:#1a1b17; --dim:#26281f; --text:#f2f1ea; --muted:#a3a397; --on:#0e0f0c; --on-o:#0e0f0c;
@@ -1823,6 +1829,87 @@ function sheetToProgram(an,name,weeks){
   validateProgram(p); return p;
 }
 function saveProgramToLibrary(p,activate){ S.library=S.library||{}; S.library[p.id]=p; if(activate||!PROG) activateProgram(p); else save(); }
+/* ===================== sauna + cold plunge ===================== */
+const SA_DEFAULT=[["sauna",900],["cold",240],["sauna",900],["cold",180],["sauna",900],["cold",120]];
+const SA_COL={sauna:"#ff8a3d",cold:"#4cc3ff"}, SA_NAME={sauna:"Sauna",cold:"Cold plunge"};
+function saDefault(){ return (S.saunaDefault||SA_DEFAULT).map(([k,secs])=>({k,secs})); }
+function saStart(){ if(S.qa){ VIEW="quick"; render(); toast("Finish or discard your current quick workout first"); return; }
+  S.qa={id:uid("q"),type:"sauna",state:"setup",t0:Date.now(),phases:saDefault(),idx:0,base:0,act:[],auto:!!S.saunaAuto};
+  qSave(); VIEW="quick"; render(); window.scrollTo(0,0); }
+function saRound(Q,i){ return Q.phases.slice(0,i+1).filter(p=>p.k==="sauna").length||1; }
+function saRounds(Q){ return Q.phases.filter(p=>p.k==="sauna").length; }
+function saBegin(Q,i){ Q.idx=i; Q.base=0; Q.hit=false; const L=tmLead(); Q.state=L>0?"ready":"run"; Q.readyEnd=Date.now()+L*1000; if(L<=0){ Q.startAt=Date.now(); beep(1); } }
+function saNext(){ const Q=QD(); if(!Q||Q.type!=="sauna") return;
+  if(Q.state==="run"||Q.state==="paused"){ Q.act[Q.idx]=Math.round(qElapsed(Q)); }
+  if(Q.idx>=Q.phases.length-1){ saFinish(); return; }
+  saBegin(Q,Q.idx+1); qSave(); vQuick(); }
+function saFinish(){ const Q=QD(); if(Q.state==="run"||Q.state==="paused") Q.act[Q.idx]=Math.round(qElapsed(Q));
+  Q.state="finish"; Q.end=Date.now(); Q.secs=Q.act.reduce((a,b)=>a+(b||0),0); qSave(); vQuick(); window.scrollTo(0,0); }
+function saCommence(){ const Q=QD(); if(Q.state==="setup"){ Q.t0=Date.now(); Q.act=[]; saBegin(Q,0); qSave(); vQuick(); }
+  else if(Q.state==="paused") qProceed(); else if(Q.state==="run"&&Q.hit) saNext(); }
+function saVoice(k){ const Q=QD(); if(k==="commence") saCommence(); else if(k==="allstop") qAllStop(); else if(k==="proceed") qProceed();
+  else if(k==="reset"&&(Q.state==="run"||Q.state==="paused")){ Q.base=0; Q.startAt=Date.now(); Q.hit=false; if(Q.state==="run") beep(1); qSave(); vQuick(); }
+  else if(k==="end"&&Q.state!=="setup") saFinish(); }
+function saTick(Q,now){
+  if(Q.state==="ready"){ const left=Math.ceil((Q.readyEnd-now)/1000); if(left<=0){ Q.state="run"; Q.startAt=Q.readyEnd; Q.base=0; beep(1); wakeOn(); qSave(); vQuick(); return; } else if(left!==qLastTick){ qLastTick=left; beep(3); } }
+  if(Q.state==="run"){ const e=qElapsed(Q), P=Q.phases[Q.idx];
+    if(!Q.hit&&e>=P.secs){ Q.hit=true; beep(2); setTimeout(()=>beep(2),700); try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(x){}
+      if(Q.auto){ Q.act[Q.idx]=P.secs; if(Q.idx>=Q.phases.length-1){ Q.base=P.secs; Q.state="paused"; saFinish(); return; } saBegin(Q,Q.idx+1); qSave(); vQuick(); return; }
+      qSave(); vQuick(); return; } }
+  const el=$("#qBig"); if(!el) return; const P=Q.phases[Q.idx], e=qElapsed(Q); let big,sub,frac;
+  if(Q.state==="ready"){ big=String(Math.max(1,Math.ceil((Q.readyEnd-now)/1000))); sub="GET READY · "+SA_NAME[P.k].toUpperCase(); frac=0; }
+  else if(e>=P.secs){ big="+"+mmss(Math.floor(e-P.secs)); sub="EXTRA TIME"; frac=1; }
+  else { big=mmss(Math.ceil(P.secs-e)); sub="LEFT OF "+mmss(P.secs); frac=e/P.secs; }
+  if(Q.state==="paused") sub="PAUSED · "+sub;
+  el.textContent=big; $("#qSub").textContent=sub; const a=$("#qArc"); if(a) a.setAttribute("stroke-dasharray",`${(2*Math.PI*104*Math.min(1,frac)).toFixed(1)} 999`);
+  const tot=$("#qEl"); if(tot) tot.textContent=mmss(Math.floor(Q.act.reduce((s,x)=>s+(x||0),0)+(Q.state==="ready"?0:e))); }
+function vSauna(){ const Q=QD(); setTitle("Sauna · cold plunge","off-plan"); let h="";
+  const sum=k=>Q.phases.filter(p=>p.k===k).reduce((a,p)=>a+p.secs,0);
+  if(Q.state==="setup"){
+    h+=`<div class="label">Phases · ${saRounds(Q)} rounds · ${mmss(sum("sauna")+sum("cold"))} total</div>`
+      +Q.phases.map((p,i)=>`<div class="sarow" style="--c:${SA_COL[p.k]}"><span class="san"><b>${SA_NAME[p.k]}</b><small>Round ${saRound(Q,i)}</small></span>
+        <button class="pill d" data-sat="${i}:${p.k==="cold"?-30:-60}" aria-label="Less time">−</button><b class="sat">${mmss(p.secs)}</b><button class="pill d" data-sat="${i}:${p.k==="cold"?30:60}" aria-label="More time">+</button></div>`).join("")
+      +`<div class="row" style="margin-top:8px"><button class="pill d" id="saAdd">+ Add round</button><button class="pill d" id="saDel" ${Q.phases.length<=2?"disabled":""}>− Remove last</button></div>
+      <div class="row" style="margin-top:6px"><button class="pill d" id="saSaveDef">Save as my default</button><button class="pill d" id="saReset">Reset to 15/4/3/2</button></div>
+      <button class="btog ${Q.auto?"on":""}" id="saAuto" role="switch" aria-checked="${Q.auto}" style="margin-top:10px"><span><b>Start next phase automatically</b><small>${Q.auto?"After a 5-second countdown":"Off: next phase waits for Commence or a tap"}</small></span><i></i></button>
+      <button class="pill o engage" id="saGo" style="margin-top:12px">${esc(W("engage")==="Engage"?"Commence":"Start")}</button>
+      ${voiceOn()?`<div class="note" style="text-align:center;margin-top:8px;color:var(--inf)">Say "Commence" · voice is on ${vcPillHTML()}</div>`:""}
+      <button class="pill d" id="qDiscard" style="width:100%;margin-top:10px">Cancel</button>`;
+  } else if(Q.state==="finish"){
+    const act=k=>Q.phases.reduce((a,p,i)=>a+(p.k===k?(Q.act[i]||0):0),0), done=Q.act.filter((x,i)=>x&&Q.phases[i].k==="sauna").length;
+    h+=`<div class="panel qdone"><div class="label" style="color:var(--okt)">Session complete</div><div class="big">${mmss(Q.secs||0)}</div><div class="note">${done} of ${saRounds(Q)} rounds</div></div>
+      <div class="qstats"><div style="border-top:4px solid ${SA_COL.sauna}"><small>Sauna</small><b>${mmss(act("sauna"))}</b></div><div style="border-top:4px solid ${SA_COL.cold}"><small>Cold</small><b>${mmss(act("cold"))}</b></div><div><small>Rounds</small><b>${done}/${saRounds(Q)}</b></div></div>
+      <div class="label" style="margin-top:10px">Note · optional</div><input id="saNote" class="namein" maxlength="80" placeholder="e.g. plunge 45°F" value="${esc(Q.note||"")}">
+      <button class="pill o engage" id="qSave" style="margin-top:12px">Save session</button><button class="pill d" id="qDiscard" style="width:100%;margin-top:8px">Discard</button>`;
+  } else {
+    const P=Q.phases[Q.idx], nx=Q.phases[Q.idx+1], col=SA_COL[P.k];
+    h+=`<div class="qhead"><b style="color:${col}">${SA_NAME[P.k]}</b><span class="note muted">Round ${saRound(Q,Q.idx)} of ${saRounds(Q)} ${vcPillHTML()}</span></div>
+      <div class="sasteps">${Q.phases.map((p,i)=>`<span style="background:${i<Q.idx?SA_COL[p.k]:i===Q.idx?SA_COL[p.k]:"var(--dim)"};opacity:${i<Q.idx?.45:1}"></span>`).join("")}</div>
+      <div class="qring"><svg width="236" height="236" viewBox="0 0 236 236" aria-hidden="true"><circle cx="118" cy="118" r="104" fill="none" style="stroke:var(--dim)" stroke-width="18"/><circle id="qArc" cx="118" cy="118" r="104" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 118 118)"/></svg>
+        <div class="qv"><b id="qBig">0:00</b><small id="qSub"></small></div></div>
+      ${Q.hit&&!Q.auto?`<button class="pill engage" id="saNext" style="background:${nx?SA_COL[nx.k]:"var(--ok)"};color:#000;margin:4px 0 8px">${nx?"Start "+SA_NAME[nx.k]+" · "+mmss(nx.secs):"Finish session"}</button>`:""}
+      <div class="qstats"><div><small>Total</small><b id="qEl">0:00</b></div><div><small>Next</small><b style="color:${nx?SA_COL[nx.k]:"var(--text)"}">${nx?SA_NAME[nx.k].replace(" plunge","")+" "+mmss(nx.secs):"Done"}</b></div><div><small>Mode</small><b>${Q.auto?"Auto":"Commence"}</b></div></div>
+      <div class="qbtns">${Q.state==="paused"?`<button class="pill s" id="qPro">Proceed</button>`:`<button class="pill p" id="qStop" ${Q.state==="ready"?"disabled":""}>All stop</button>`}<button class="pill d" id="saRes">Reset</button><button class="pill d" id="saSkip">${nx?"Skip →":"Finish"}</button></div>
+      <button class="pill r" id="qEnd" style="width:100%;margin-top:8px;height:50px">End session</button>
+      ${voiceOn()?`<div class="note muted" style="text-align:center;font-size:12px;margin-top:8px">Voice: Commence${Q.auto?"":" (starts the next phase)"} · All stop · Proceed · Reset · End session</div>`:""}`;
+  }
+  $("#view").innerHTML=h+CREDIT; saBind(); qTick();
+}
+function saBind(){ const Q=QD(), b=$, on=(s,f)=>document.querySelectorAll(s).forEach(f);
+  if(b("#qDiscard")) b("#qDiscard").onclick=qDiscard; if(b("#qSave")) b("#qSave").onclick=qFinishSave;
+  on("[data-sat]",x=>x.onclick=()=>{ const [i,d]=x.dataset.sat.split(":").map(Number); const p=Q.phases[i]; p.secs=Math.max(30,Math.min(3600,p.secs+d)); qSave(); vQuick(); });
+  if(b("#saAdd")) b("#saAdd").onclick=()=>{ if(Q.phases.length>=16) return; const lc=Q.phases.filter(p=>p.k==="cold").slice(-1)[0]; Q.phases.push({k:"sauna",secs:900},{k:"cold",secs:lc?Math.max(60,lc.secs-60):120}); qSave(); vQuick(); };
+  if(b("#saDel")) b("#saDel").onclick=()=>{ Q.phases.splice(-2,2); qSave(); vQuick(); };
+  if(b("#saSaveDef")) b("#saSaveDef").onclick=()=>{ S.saunaDefault=Q.phases.map(p=>[p.k,p.secs]); S.saunaAuto=Q.auto; save(); toast("Saved as your default"); };
+  if(b("#saReset")) b("#saReset").onclick=()=>{ Q.phases=SA_DEFAULT.map(([k,secs])=>({k,secs})); delete S.saunaDefault; qSave(); vQuick(); toast("Back to 15 / 4 / 3 / 2"); };
+  if(b("#saAuto")) b("#saAuto").onclick=()=>{ Q.auto=!Q.auto; qSave(); vQuick(); };
+  if(b("#saGo")) b("#saGo").onclick=saCommence; if(b("#saNext")) b("#saNext").onclick=saNext; if(b("#saSkip")) b("#saSkip").onclick=saNext;
+  if(b("#qStop")) b("#qStop").onclick=qAllStop; if(b("#qPro")) b("#qPro").onclick=qProceed; if(b("#qEnd")) b("#qEnd").onclick=()=>askConfirm("End session?","Time so far is kept.","End",saFinish);
+  if(b("#saRes")) b("#saRes").onclick=()=>saVoice("reset");
+  if(b("#saNote")) b("#saNote").oninput=e=>{ Q.note=e.target.value.slice(0,80); qSave(); };
+  const vp=$("#vcPill"); if(vp) vp.onclick=()=>{ VC.muted=!VC.muted; if(VC.blocked){ VC.blocked=false; VC.denials=0; VC.muted=false; } vcSync(); vcPillUpdate(); };
+}
+
 /* ===================== v2: quick workouts ===================== */
 const CARDIO_DEFAULT=["Mountain bike","Elliptical","Stationary bike"];
 let qTimerKey="";
@@ -1852,14 +1939,17 @@ function qCoreSuggest(Q){ if(Q.core) return; const cat=CAT(); let pool=[];
 function qSwapCore(i){ const Q=QD(); const used=Q.core.map(c=>c.id); const nx=Q.corePool.find(id=>!used.includes(id)); if(nx){ Q.core[i]={id:nx,status:null}; qSave(); vQuick(); } else toast("No other core moves to swap in"); }
 function qFinishSave(){ const Q=QD(); if(!Q) return; const cat=CAT();
   const rec={id:Q.id,type:Q.type,start:Q.t0,end:Q.end||Date.now()};
-  if(Q.type==="cardio"){ Object.assign(rec,{activity:Q.activity,mode:Q.mode,target:Q.mode==="tm"?Q.target:0,secs:Q.secs,over:Q.mode==="tm"?Math.max(0,Q.secs-Q.target):0,dist:Q.dist||0}); }
+  if(Q.type==="sauna"){ Object.assign(rec,{secs:Q.secs||0,note:Q.note||"",phases:Q.phases.map((p,i)=>({k:p.k,target:p.secs,act:Q.act[i]||0})).filter(p=>p.act),
+      sauna:Q.phases.reduce((a,p,i)=>a+(p.k==="sauna"?(Q.act[i]||0):0),0),cold:Q.phases.reduce((a,p,i)=>a+(p.k==="cold"?(Q.act[i]||0):0),0),rounds:Q.act.filter((x,i)=>x&&Q.phases[i].k==="sauna").length}); }
+  else if(Q.type==="cardio"){ Object.assign(rec,{activity:Q.activity,mode:Q.mode,target:Q.mode==="tm"?Q.target:0,secs:Q.secs,over:Q.mode==="tm"?Math.max(0,Q.secs-Q.target):0,dist:Q.dist||0}); }
   else { Object.assign(rec,{name:Q.name||"Quick strength",secs:Math.round((rec.end-Q.t0)/1000),bursts:Q.burstsDone||0,items:Q.items.map(it=>({id:it.id,name:it.name,unit:it.unit,rows:it.rows.filter(r=>r.logged).map(r=>({wt:r.wt,r:r.r,logged:true}))})).filter(it=>it.rows.length)}); }
   rec.core=(Q.core||[]).map(c=>({id:c.id,name:(cat[c.id]||{name:c.id}).name,status:c.status||"skip"}));
   S.quick=S.quick||[]; S.quick.push(rec); S.qa=null; save();
-  toast(rec.type==="cardio"?`Saved · ${rec.activity} ${mmss(rec.secs)}`:`Saved · ${rec.items.length} lifts`); VIEW="landing"; render(); }
+  toast(rec.type==="sauna"?`Saved · sauna ${mmss(rec.sauna)} · cold ${mmss(rec.cold)}`:rec.type==="cardio"?`Saved · ${rec.activity} ${mmss(rec.secs)}`:`Saved · ${rec.items.length} lifts`); VIEW="landing"; render(); }
 function qDiscard(){ askConfirm("Discard this workout?","Nothing from it will be saved.","Discard",()=>{ S.qa=null; save(); VIEW="landing"; render(); }); }
-function qVoiceWanted(){ const Q=QD(); if(!Q) return false; if(Q.type==="cardio") return ["setup","ready","run","paused"].includes(Q.state); return !!Q.burst; }
+function qVoiceWanted(){ const Q=QD(); if(!Q) return false; if(Q.type==="sauna"||Q.type==="cardio") return ["setup","ready","run","paused"].includes(Q.state); return !!Q.burst; }
 function qVoice(k){ const Q=QD(); if(!Q) return;
+  if(Q.type==="sauna"){ saVoice(k); return; }
   if(Q.type==="cardio"){ if(k==="commence") qCommence(); else if(k==="allstop") qAllStop(); else if(k==="proceed") qProceed(); else if(k==="reset") qReset(); else if(k==="end") qEnd(); }
   else if(Q.burst){ if(k==="commence") qBurstGo(); else if(k==="reset") qReset(); else if(k==="end"||k==="allstop") qBurstDone(true); } }
 /* bursts inside a quick strength workout */
@@ -1871,7 +1961,8 @@ let qLastTick=-1;
 function qTick(){
   if(VIEW!=="quick"){ return; }
   const Q=QD(); if(Q){ const now=Date.now();
-    if(Q.type==="cardio"){
+    if(Q.type==="sauna") saTick(Q,now);
+    else if(Q.type==="cardio"){
       if(Q.state==="ready"){ const left=Math.ceil((Q.readyEnd-now)/1000); if(left<=0){ Q.state="run"; Q.startAt=Q.readyEnd; Q.base=0; beep(1); qSave(); vQuick(); } else if(left!==qLastTick){ qLastTick=left; beep(3); } }
       if(Q.state==="run"&&Q.mode==="tm"&&!Q.hit&&qElapsed(Q)>=Q.target){ Q.hit=true; beep(2); try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){} qSave(); vQuick(); }
       const el=$("#qBig"); if(el){ const e=qElapsed(Q); let big,sub,frac,col;
@@ -1895,6 +1986,7 @@ setInterval(qTick,250);
 function vQuick(){
   const Q=QD(); $("#frame").classList.add("norail");
   if(!Q){ VIEW="landing"; render(); return; }
+  if(Q.type==="sauna"){ vSauna(); return; }
   setTitle(Q.type==="cardio"?"Cardio session":"Quick strength", Q.type==="cardio"?"off-plan":"off-plan");
   const cat=CAT(); let h="";
   if(Q.type==="cardio"){
@@ -2284,7 +2376,7 @@ function aiLoad(txt){ txt=String(txt||"").trim(); if(!txt){ toast("Paste Claude'
 /* ===================== v2: home ===================== */
 function libraryMigrate(){ S.library=S.library||{}; if(S.program&&!S.library[S.program.id]) S.library[S.program.id]=S.program; if(S.program) S.library[S.program.id]=S.program; }
 function recentItems(){ const out=[];
-  for(const q of (S.quick||[])) out.push({t:q.end,txt:q.type==="cardio"?`${q.activity} · ${mmss(q.secs)}${q.dist?" · "+q.dist+" mi":""}`:`${q.name||"Quick strength"} · ${q.items.length} lifts`,col:q.type==="cardio"?"var(--sky)":"var(--lav)"});
+  for(const q of (S.quick||[])) out.push(q.type==="sauna"?{t:q.end,txt:`Sauna ${mmss(q.sauna)} · cold ${mmss(q.cold)} · ${q.rounds} rounds`,col:"#ff8a3d"}:{t:q.end,txt:q.type==="cardio"?`${q.activity} · ${mmss(q.secs)}${q.dist?" · "+q.dist+" mi":""}`:`${q.name||"Quick strength"} · ${q.items.length} lifts`,col:q.type==="cardio"?"var(--sky)":"var(--lav)"});
   const seen={}; for(const l of S.logs){ const k=(l.pid||"")+"|"+l.w+"-"+l.d; if(!seen[k]||l.t>seen[k].t) seen[k]={t:l.t,pid:l.pid,w:l.w,d:l.d}; }
   for(const k in seen){ const g=seen[k]; out.push({t:g.t,txt:`W${g.w} D${g.d} · ${dayName(g.pid||DEFAULT_PID,g.d)}`,col:"var(--orange)"}); }
   return out.sort((a,b)=>b.t-a.t).slice(0,3); }
@@ -2307,6 +2399,7 @@ function vLanding(){
   h+=`<div class="lsect">Quick workout · off-plan</div><div class="qtiles">
     <button class="qtile" data-qq="cardio" style="--c:var(--sky)"><i>+</i><b>Cardio</b><small>Ride, elliptical…</small></button>
     <button class="qtile" data-qq="strength" style="--c:var(--orange)"><i>+</i><b>Strength</b><small>Pick lifts as you go</small></button>
+    <button class="qtile" data-qq="sauna" style="--c:#ff8a3d"><i>≋</i><b>Sauna</b><small>Hot · cold rounds</small></button>
     <button class="qtile" data-qq="routine" style="--c:var(--lav)"><i>↻</i><b>Routines</b><small>${nR?nR+" saved":"None yet"}</small></button></div>`;
   const rec=recentItems(); if(rec.length) h+=`<div class="lsect">Recent</div>`+rec.map(r=>`<div class="recent" style="--c:${r.col}"><span>${esc(r.txt)}</span><small>${new Date(r.t).toLocaleDateString(undefined,{weekday:"short"}).toUpperCase()}</small></div>`).join("");
   const progs=Object.values(S.library||{});
@@ -2317,7 +2410,7 @@ function vLanding(){
   const nb=()=>{ BMODE="menu"; BLD=null; SHEET=null; VIEW="build"; render(); };
   $("#newBtn").onclick=nb; const n2=$("#newBtn2"); if(n2) n2.onclick=nb;
   const qr=$("#qResume"); if(qr) qr.onclick=()=>{ VIEW="quick"; render(); };
-  document.querySelectorAll("[data-qq]").forEach(x=>x.onclick=()=>{ const k=x.dataset.qq; if(k==="routine") qStart("strength",{sub:"routine"}); else qStart(k); });
+  document.querySelectorAll("[data-qq]").forEach(x=>x.onclick=()=>{ const k=x.dataset.qq; if(k==="routine") qStart("strength",{sub:"routine"}); else if(k==="sauna") saStart(); else qStart(k); });
   document.querySelectorAll("[data-pp]").forEach(x=>x.onclick=()=>{ const p=S.library[x.dataset.pp]; if(!p||p.id===S.pid) { if(p) toast(p.name+" is already active"); return; }
     askConfirm("Switch program?",`Switch to <b>${esc(p.name)}</b>. Progress on ${esc(PROG?PROG.name:"the current program")} is kept, so you can switch back any time.`,"Switch",()=>{ try{ activateProgram(p); toast("Active: "+p.name); vLanding(); }catch(e){ toast(e.message); } }); });
   $("#lLogs").onclick=()=>go("log"); $("#lEng").onclick=()=>go("sys");
@@ -2327,11 +2420,14 @@ function vLanding(){
 /* ===================== v2: quick logs ===================== */
 function weekStart(t){ const d=new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d.getTime(); }
 function quickLog(){ const Q=(S.quick||[]).slice().sort((a,b)=>b.end-a.end); if(!Q.length) return `<div class="panel note">No quick workouts yet. Start one from Home.</div>`;
-  const wk={}; for(const q of Q){ const k=weekStart(q.end); const w=wk[k]=wk[k]||{c:0,secs:0,dist:0,s:0}; if(q.type==="cardio"){ w.c++; w.secs+=q.secs||0; w.dist+=q.dist||0; } else w.s++; }
+  const wk={}; for(const q of Q){ const k=weekStart(q.end); const w=wk[k]=wk[k]||{c:0,secs:0,dist:0,s:0,sa:0,hot:0,cold:0}; if(q.type==="sauna"){ w.sa++; w.hot+=q.sauna||0; w.cold+=q.cold||0; } else if(q.type==="cardio"){ w.c++; w.secs+=q.secs||0; w.dist+=q.dist||0; } else w.s++; }
   let h=""; let lastWk=null;
   for(const q of Q){ const k=weekStart(q.end);
-    if(k!==lastWk){ lastWk=k; const w=wk[k]; h+=`<div class="wkhead"><span>Week of ${new Date(k).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span>${w.c?`${w.c} cardio · ${mmss(w.secs)}${w.dist?" · "+(+w.dist.toFixed(1))+" mi":""}`:""}${w.c&&w.s?" · ":""}${w.s?w.s+" strength":""}</span></div>`; }
+    if(k!==lastWk){ lastWk=k; const w=wk[k]; h+=`<div class="wkhead"><span>Week of ${new Date(k).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span><span>${w.c?`${w.c} cardio · ${mmss(w.secs)}${w.dist?" · "+(+w.dist.toFixed(1))+" mi":""}`:""}${w.c&&w.s?" · ":""}${w.s?w.s+" strength":""}${w.sa?((w.c||w.s)?" · ":"")+"sauna "+Math.round(w.hot/60)+"m · cold "+Math.round(w.cold/60)+"m":""}</span></div>`; }
     const date=new Date(q.end).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}), open=openQ===q.id, coreN=(q.core||[]).filter(c=>c.status==="done").length;
+    if(q.type==="sauna"){ h+=`<div class="hist-item qlog" data-oq="${esc(q.id)}" style="border-left-color:#ff8a3d"><h4>Sauna · cold plunge</h4>
+      <div class="meta">${esc(date)} · ${mmss(q.secs||0)} · ${q.rounds} rounds · sauna ${mmss(q.sauna)} · cold ${mmss(q.cold)}</div>
+      ${open?`<div class="cue">${q.phases.map(p=>(p.k==="sauna"?"Sauna ":"Cold ")+mmss(p.act)).join(" → ")}</div>${q.note?`<div class="cue">${esc(q.note)}</div>`:""}<button class="pill d" data-qdl="${esc(q.id)}" style="margin-top:8px;height:40px">Delete</button>`:""}</div>`; continue; }
     h+=`<div class="hist-item qlog" data-oq="${esc(q.id)}" style="border-left-color:${q.type==="cardio"?"var(--sky)":"var(--lav)"}"><h4>${esc(q.type==="cardio"?q.activity:(q.name||"Quick strength"))}</h4>
       <div class="meta">${esc(date)} · ${mmss(q.secs||0)}${q.type==="cardio"?(q.over?" · +"+mmss(q.over)+" over":"")+(q.dist?" · "+q.dist+" mi · "+(q.dist/(q.secs/3600)).toFixed(1)+" mph":""):" · "+q.items.length+" lifts · "+(q.bursts||0)+" bursts"}${coreN?" · core "+coreN+"/3":""}</div>
       ${open?(q.type==="strength"?q.items.map(it=>`<div class="cue">${esc(it.name)}: ${it.rows.map(r=>(r.wt?r.wt+"×":"")+r.r+(/^sec/.test(it.unit)?"s":"")).join(", ")}</div>`).join(""):`<div class="cue">${q.mode==="tm"?"Timer "+mmss(q.target):"Stopwatch"} · started ${new Date(q.start).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}</div>`)
