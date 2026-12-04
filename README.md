@@ -14,7 +14,8 @@ Application created by S. Scott Larsen · MONOC Engineering
 - **Engineering:** import and export for the **program**, the **logs**, or **everything**. Log imports merge and ask before overwriting anything. Every export can be saved as a file or copied as text.
 - Works fully offline after the first load (service worker). Data lives in localStorage with an IndexedDB mirror.
 - **Quick workouts (off-plan):** cardio sessions (any activity, stopwatch or timer with overtime, distance, optional core finisher, voice "End session") and quick strength (start empty, from a routine, repeat last, or any program day; bursts, warm-up and core finisher toggles; save as routine). They go to Logs → Cardio · Quick and never move your plan.
-- **Program builder:** 8 templates (Rising Reps Cycle, HIIT Intervals, Shred, Weight Loss, Station Circuit, Strength Foundation, Push/Pull/Legs, Blank) with switches for bursts, last-set technique, deload, daily core and warm-up; spreadsheet import/export (.xlsx and .csv template); copy a program; exercise library with your own moves. Create with AI is a placeholder for a later update.
+- **Program builder:** 8 templates (Rising Reps Cycle, HIIT Intervals, Shred, Weight Loss, Station Circuit, Strength Foundation, Push/Pull/Legs, Blank) with switches for bursts, last-set technique, deload, daily core and warm-up; spreadsheet import/export (.xlsx and .csv template); copy a program; exercise library with your own moves. Create with AI: describe your goals, copy a ready-made prompt into Claude, paste the reply back and the program loads.
+- **Themes:** MONOC (default), Starship and Volt (dark, electric chartreuse, floating dock nav).
 - **My programs:** keep several programs and switch between them from Home; progress on each is kept.
 
 ## Install on iPhone

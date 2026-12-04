@@ -11,6 +11,7 @@
 <title>Warp Core · MONOC</title>
 <script>try{var _o=JSON.parse(localStorage.getItem("monarch.sizeprotocol.v1")||"{}");document.documentElement.setAttribute("data-theme",(_o.settings&&_o.settings.theme)||"monoc")}catch(e){document.documentElement.setAttribute("data-theme","monoc")}</script>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
@@ -441,6 +442,65 @@ html:not([data-theme="starship"]) .tpl{border-radius:var(--r);border-left-width:
 .lbrow{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--dim)}.lbrow span{flex:1;display:flex;flex-direction:column;min-width:0}.lbrow b{font-size:15px;color:var(--text)}.lbrow small{font-size:12px;color:var(--muted)}
 select.namein{appearance:auto}
 .wkhead{display:flex;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.1em;color:var(--lbl);text-transform:uppercase;margin:12px 2px 6px}
+
+/* ---------- Volt theme ---------- */
+html[data-theme="volt"]{
+  --bg:#0e0f0c; --dim2:#1a1b17; --dim:#26281f; --text:#f2f1ea; --muted:#a3a397; --on:#0e0f0c; --on-o:#0e0f0c;
+  --orange:#d7ff3e; --acct:#d7ff3e; --peach:#2c2e26; --head:#f2f1ea; --lav:#b9b4ff; --peri:#3a3d33; --lbl:#a3a397;
+  --sky:#b9b4ff; --inf:#c9c5ff; --gold:#d7ff3e; --warnt:#d7ff3e; --red:#ff7a59; --redt:#ff8f73; --tan:#3a3d33; --blue:#b9b4ff;
+  --ok:#d7ff3e; --okt:#d7ff3e; --hot:#1f2214; --hot2:#1d1f15; --redbg:#2a1510; --sheet:#16170f; --field:#0e0f0c;
+  --logw:#4a5a14; --logl:#3a3d33; --logt:#f2f1ea; --legu:#3a3d33;
+  --st-c:#8aa62a; --st-p:#5e5a99; --st-t:#d7ff3e; --st-s:#ff7a59; --st-u:#26281f; --st-d:#1f2a1a;
+  --stt-c:#c4e86a; --stt-p:#c9c5ff; --stt-t:#d7ff3e; --stt-s:#ff8f73;
+  --font:"Inter",-apple-system,system-ui,sans-serif; --disp:"Bricolage Grotesque","Inter",-apple-system,system-ui,sans-serif; --r:22px; --rp:999px;
+}
+html[data-theme="volt"] button{text-transform:none;letter-spacing:0}
+html[data-theme="volt"] .pill.d{background:var(--dim);color:var(--text)}
+html[data-theme="volt"] :is(.p,.b,.l){color:var(--text)}
+html[data-theme="volt"] .l{background:var(--lav);color:var(--on)}
+html[data-theme="volt"] :is(.big,.title h1,.pcard .pn,.brand h1,.qv b,.qdone .big,.qstep b,.bnum b,.qtile b,.tpl b,.bopt b,.qcb b) {font-family:var(--disp);letter-spacing:-.02em;text-transform:none}
+html[data-theme="volt"] .big{font-weight:800}
+html[data-theme="volt"] .title{border-bottom:0}
+html[data-theme="volt"] .title h1{color:var(--text);font-weight:700;font-size:26px}
+html[data-theme="volt"] .label{letter-spacing:.14em;font-weight:600}
+html[data-theme="volt"] :is(.panel,.hist-item,.drill,.drow){box-shadow:inset 0 0 0 1px #2a2c24}
+html[data-theme="volt"] .scrim{background:rgba(0,0,0,.7)}
+html[data-theme="volt"] .ibtn,html[data-theme="volt"] .ibtn2{background:var(--dim);color:var(--text);box-shadow:none}
+html[data-theme="volt"] .chk{background:var(--dim);color:var(--muted)}
+html[data-theme="volt"] .set.logged .chk,html[data-theme="volt"] .qrow.logged .chk{background:var(--acct);color:var(--on)}
+html[data-theme="volt"] .seg2 button.on,html[data-theme="volt"] .seg3 button.on,html[data-theme="volt"] .chips2 button.on{background:var(--text);color:var(--on)}
+html[data-theme="volt"] .pcard{background:var(--acct);color:var(--on);border-left:0;border-radius:30px;padding:18px}
+html[data-theme="volt"] .pcard :is(.pn,.pm,.label,.pbadge,.note){color:var(--on)!important}
+html[data-theme="volt"] .pcard .pn{font-size:34px;font-weight:800;line-height:.98}
+html[data-theme="volt"] .pcard .gobtn{background:var(--on);color:var(--acct);border-radius:30px}
+html[data-theme="volt"] .pcard .gobtn small{color:var(--acct)}
+html[data-theme="volt"] .pprog{background:rgba(14,15,12,.2)}html[data-theme="volt"] .pprog i{background:var(--on)}
+html[data-theme="volt"] .brand small{color:var(--muted)}
+html[data-theme="volt"] .uchip{background:var(--dim);color:var(--text)}
+html[data-theme="volt"] .qtile{border-left:0;background:var(--dim2);border-radius:24px;padding:14px;min-height:112px;justify-content:space-between}
+html[data-theme="volt"] .qtile i{width:38px;height:38px;border-radius:19px;background:var(--dim);display:flex;align-items:center;justify-content:center;color:var(--text)}
+html[data-theme="volt"] .qtile b{color:var(--text);font-size:19px;font-weight:600}
+html[data-theme="volt"] .qtile:last-child{background:var(--lav)}html[data-theme="volt"] .qtile:last-child :is(b,small,i){color:var(--on)}html[data-theme="volt"] .qtile:last-child i{background:rgba(0,0,0,.1)}
+html[data-theme="volt"] :is(.recent,.qcb,.bopt,.tpl,.qcore,.qex){border-left:0;border-radius:20px}
+html[data-theme="volt"] .recent{border-left:0;padding-left:14px;position:relative}
+html[data-theme="volt"] .recent::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--c);margin-right:8px;flex:none}
+html[data-theme="volt"] .recent span{flex:1}
+html[data-theme="volt"] .pchip.on{background:var(--text);color:var(--on)}
+html[data-theme="volt"] .lfoot button{background:var(--dim);color:var(--text)}
+html[data-theme="volt"] .newp b{background:var(--acct)}
+html[data-theme="volt"] .acl{box-shadow:inset 0 0 0 1.5px var(--lav)}html[data-theme="volt"] .acl.ready{box-shadow:inset 0 0 0 1.5px var(--acct)}
+html[data-theme="volt"] .tsheet{box-shadow:0 -10px 40px rgba(0,0,0,.6);border-radius:28px 28px 0 0}
+html[data-theme="volt"] .engage,html[data-theme="volt"] .gobtn{font-family:var(--disp);font-weight:800;letter-spacing:0;text-transform:none}
+/* Volt nav: floating dock with a raised Workout button */
+html[data-theme="volt"] nav{background:linear-gradient(to top,var(--bg) 70%,rgba(14,15,12,0));padding:14px 14px calc(12px + var(--safe-b));align-items:center}
+html[data-theme="volt"] nav::before{content:"";position:absolute;left:10px;right:10px;top:10px;bottom:calc(6px + var(--safe-b));border-radius:34px;background:#1a1b17;box-shadow:inset 0 0 0 1px #2a2c24,0 10px 30px rgba(0,0,0,.5);z-index:-1}
+html[data-theme="volt"] nav.five{grid-template-columns:44px 1fr 64px 1fr 1fr;gap:2px}
+html[data-theme="volt"] nav button{background:transparent!important;color:var(--muted)!important;border-radius:22px!important;height:50px;font-size:13px;font-weight:600}
+html[data-theme="volt"] nav button.on{outline:0;color:var(--acct)!important;background:#2c2e26!important}
+html[data-theme="volt"] nav.five{grid-template-areas:"h p w l s"}
+html[data-theme="volt"] nav [data-v="work"]{width:60px;height:60px;justify-self:center;border-radius:30px!important;background:var(--acct)!important;color:var(--on)!important;font-size:0;margin-top:-22px;box-shadow:0 0 0 6px var(--bg);position:relative}
+html[data-theme="volt"] nav [data-v="work"]::after{content:"";position:absolute;left:50%;top:50%;margin:-11px 0 0 -7px;border-left:20px solid var(--on);border-top:11px solid transparent;border-bottom:11px solid transparent}
+html[data-theme="volt"] nav [data-v="work"].on{box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--acct)}
 </style>
 </head>
 <body>
@@ -598,10 +658,12 @@ const key=(w,d)=>w+"-"+d;
 const defaultSettings=()=>({accel:30,vibrate:true,lead:5,beep:true,awake:true,theme:"monoc",words:true,home:true,user:"S. Larsen",hero:0});
 const THEMES=[
  {id:"monoc",name:"MONOC",sub:"Default · clean working look",sw:["#f2eee6","#141414","#c44a15","#e4ddd0"],meta:"#f2eee6"},
- {id:"starship",name:"Starship",sub:"Console frame · Engage / Impulse burst",sw:["#ff9c3a","#cc99ff","#9999ff","#000"],meta:"#000000"}];
+ {id:"starship",name:"Starship",sub:"Console frame · Engage / Impulse burst",sw:["#ff9c3a","#cc99ff","#9999ff","#000"],meta:"#000000"},
+ {id:"volt",name:"Volt",sub:"Dark · electric chartreuse · floating dock",sw:["#0e0f0c","#d7ff3e","#b9b4ff","#f2f1ea"],meta:"#0e0f0c"}];
 const WORDS={
  starship:{engage:"Engage",burst:"Impulse burst",done:"Drill complete",eng:"Engineering",logs:"Logs",cmd:"Command",train:"Training",warm:"Pre-flight check",cool:"Cool-down",end:"End drill",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Acknowledge"},
- monoc:{engage:"Start",burst:"Cardio burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done"},};
+ monoc:{engage:"Start",burst:"Cardio burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done"},
+ volt:{engage:"Start workout",burst:"Burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done"},};
 const themeId=()=>{const t=(S.settings||{}).theme; return THEMES.some(x=>x.id===t)?t:"monoc"};
 function W(k){ const set=(S.settings||{}).words===false?"starship":themeId(); return (WORDS[set]||WORDS.starship)[k]||WORDS.starship[k]||k; }
 function applyTheme(){
@@ -1999,7 +2061,7 @@ function vBuild(){
   const back=`<button class="pill d" id="bBack" style="margin-bottom:10px">‹ ${BMODE==="menu"?"Home":"Back"}</button>`;
   if(BMODE==="menu"){ setTitle(W("newp"),"build · import · library");
     const opt=(id,t,s,col,soon)=>`<button class="bopt" data-bm="${id}" style="--c:${col}" ${soon?"disabled":""}><b>${esc(t)}${soon?' <span class="soon">SOON</span>':""}</b><small>${esc(s)}</small></button>`;
-    h+=back+opt("ai","Create with AI","Describe your goals and equipment; get a full program. Coming in a later update.","var(--lav)",true)
+    h+=back+opt("ai","Create with AI","Describe your goals, copy a prompt into Claude, paste the reply back. A built-in AI is coming later.","var(--lav)")
       +opt("tpl","Build from a template","Pick a style, set the switches, fill each day. 8 templates.","var(--orange)")
       +opt("sheet","Spreadsheet","Download the Excel or CSV template, fill it in, upload it here.","var(--gold)")
       +opt("copy","Copy a program","Start from one you already have and change it.","var(--peri)")
@@ -2055,6 +2117,21 @@ function vBuild(){
           <button class="pill o engage" id="sGo" style="width:100%" ${open.length?"disabled":""}>${open.length?"Fix the rows above first":"Import & make active"}</button>
           ${open.length?`<button class="pill d" id="sAll" style="width:100%;margin-top:8px;height:46px">Apply all suggested fixes</button>`:""}`; } }
   }
+  else if(BMODE==="ai"){ setTitle("Create with AI","copy · paste"); const A=aiForm();
+    const fld=(k,label,ph,big)=>`<div class="label" style="margin-top:10px">${label}</div>${big?`<textarea data-ai="${k}" placeholder="${esc(ph)}" style="display:block;width:100%;min-height:70px;margin-top:8px">${esc(A[k])}</textarea>`:`<input class="namein" data-ai="${k}" placeholder="${esc(ph)}" value="${esc(A[k])}">`}`;
+    h+=back+`<div class="panel"><div class="label">1 · Your goals</div>
+      ${fld("goal","Goal","e.g. build size in chest and arms, lose 10 lb")}
+      <div class="bnum"><span>Weeks</span><button class="pill d" data-aiw="-1">−</button><b>${A.weeks}</b><button class="pill d" data-aiw="1">+</button></div>
+      <div class="bnum"><span>Days per week</span><button class="pill d" data-aid="-1">−</button><b>${A.days}</b><button class="pill d" data-aid="1">+</button></div>
+      <div class="bnum"><span>Session minutes</span><button class="pill d" data-aim="-5">−</button><b>${A.minutes}</b><button class="pill d" data-aim="5">+</button></div>
+      ${fld("equip","Equipment","e.g. dumbbells to 75 lb, hex bar, bench, bands, stationary bike")}
+      ${fld("limits","Injuries or limits","e.g. lower back: no barbell deadlifts or sit-ups",true)}
+      ${fld("notes","Anything else","e.g. like impulse bursts between sets, rest-pause on last sets",true)}</div>
+      <div class="panel"><div class="label">2 · Copy the prompt</div><div class="note" style="margin:6px 0 8px">Open Claude (app or claude.ai), paste it, and send. It includes the Warp Core program format so the reply loads straight in.</div>
+        <button class="pill o" id="aiCopy" style="width:100%;height:52px">Copy prompt for Claude</button></div>
+      <div class="panel"><div class="label">3 · Paste Claude's reply</div><div class="note" style="margin:6px 0 8px">Paste the whole reply. Warp Core finds the program in it, checks it, and asks before switching.</div>
+        <textarea id="aiPaste" placeholder="Paste the reply here" style="display:block;width:100%;min-height:110px"></textarea>
+        <button class="pill l" id="aiLoad" style="width:100%;height:52px;margin-top:8px">Load program</button></div>`; }
   else if(BMODE==="copy"){ setTitle("Copy a program","");
     const progs=Object.values(S.library||{}); h+=back+(progs.length?progs.map(p=>`<div class="qcard"><button class="qcb" data-cp2="${esc(p.id)}"><b>${esc(p.name)}</b><span>${p.weeks||"?"} weeks · ${p.days.length} days${p.id===S.pid?" · active":""}</span></button></div>`).join(""):`<div class="panel note">No programs yet.</div>`); }
   else if(BMODE==="lib"){ setTitle("Exercise library",Object.keys(cat).length+" exercises");
@@ -2147,10 +2224,63 @@ function bBind(){ const on=(s,f)=>document.querySelectorAll(s).forEach(f), b=$;
       if(PROG) askConfirm("Switch to "+esc(p.name)+"?",`Progress on <b>${esc(PROG.name)}</b> is kept.`,"Import & switch",doit); else doit(); }catch(e){ toast(e.message); } };
   on("[data-cp2]",x=>x.onclick=()=>{ const src=S.library[x.dataset.cp2], p=JSON.parse(JSON.stringify(src)); p.name=src.name+" (copy)"; p.id=src.id.replace(/-[a-z0-9]+$/,"")+"-copy-"+Date.now().toString(36);
     qPrompt("Copy program","Name for the copy",p.name,v=>{ p.name=v; S.library[p.id]=p; save(); toast("Copied · it's in My programs"); BMODE="menu"; vBuild(); }); });
+  on("[data-ai]",x=>x.oninput=()=>{ aiForm()[x.dataset.ai]=x.value; save(); });
+  on("[data-aiw]",x=>x.onclick=()=>{ const A=aiForm(); A.weeks=Math.max(1,Math.min(52,A.weeks+ +x.dataset.aiw)); save(); vBuild(); });
+  on("[data-aid]",x=>x.onclick=()=>{ const A=aiForm(); A.days=Math.max(1,Math.min(7,A.days+ +x.dataset.aid)); save(); vBuild(); });
+  on("[data-aim]",x=>x.onclick=()=>{ const A=aiForm(); A.minutes=Math.max(10,Math.min(120,A.minutes+ +x.dataset.aim)); save(); vBuild(); });
+  if(b("#aiCopy")) b("#aiCopy").onclick=()=>{ const t=aiPrompt(); const ok=()=>toast("Copied · paste it into Claude");
+    try{ navigator.clipboard.writeText(t).then(ok,()=>aiShow(t)); }catch(e){ aiShow(t); } };
+  if(b("#aiLoad")) b("#aiLoad").onclick=()=>aiLoad($("#aiPaste").value);
   if(b("#lbQ")) b("#lbQ").oninput=()=>libList(); on("[data-lg]",x=>x.onclick=()=>{ libG=x.dataset.lg; vBuild(); });
   if(b("#lbAdd")) b("#lbAdd").onclick=()=>libEdit(null);
 }
 
+
+/* ===================== v2: create with AI (copy / paste) ===================== */
+function aiForm(){ S.aiForm=S.aiForm||{goal:"",weeks:12,days:4,minutes:35,equip:"",limits:"",notes:""}; return S.aiForm; }
+function aiShow(t){ const x=$("#aiPaste"); x.value=t; x.focus(); x.select(); toast("Select all and copy, then clear this box"); }
+function aiPrompt(){ const A=aiForm(), cat=CAT();
+  const names=[...new Set(Object.values(cat).filter(e=>!String(e.id).startsWith("mv")).map(e=>e.name))].sort().join(", ");
+  const ex={format:"monarch-program",version:1,id:"my-program-1",name:"My Program",subtitle:"Built with Claude",sessionMinutes:A.minutes,weeks:8,
+    cycles:[{key:"1",name:"Cycle 1",weeks:[1,4],deloadLast:true},{key:"2",name:"Cycle 2",weeks:[5,8],deloadLast:true}],
+    tiers:{main:["10-12","8-10","6-8","10"],arm:["12-15","10-12","8-10","12"],acc:["15","12-15","12","15"]},tierStep:{main:[0,1,2,0],arm:[0,1,1,0],acc:[0,1,1,0]},
+    weekNotes:["Week 1 note","Week 2 note","Week 3 note","Deload note"],techniques:["STANDARD","REST-PAUSE","DROP SETS","SHORE LEAVE"],
+    techniqueBriefs:{"REST-PAUSE":{title:"Rest-pause",steps:["Finish the set.","Rest 15 s.","Do as many more clean reps as you can."]}},
+    bursts:{mode:"every",secs:30},burstMoves:["Jumping jacks","High knees"],standingOrders:["One-line rule shown in Settings"],
+    days:[{code:"D1",name:"Upper",armDay:true,warmup:[{text:"Easy bike — 3 min"}],cooldown:[{text:"Doorway chest stretch — 30 s"}]}],
+    plan:{"1":[{core:["db_bench","plank"],add:[]}],"2":[{core:["db_bench","plank"],add:[]}]},
+    exercises:{db_bench:{name:"DB Bench Press",kind:"main",load:"db",sets:4,start:35,inc:5,unit:"reps",cue:"Elbows about 45°",how:["Step 1","Step 2","Step 3"]},
+      plank:{name:"Plank",kind:"core",load:"none",sets:2,start:0,inc:0,fixed:"30-45",unit:"sec",cue:"Ribs down",how:["Step 1","Step 2"]}}};
+  return `Design a training program for my workout app, Warp Core. Reply with ONE JSON object in a single \`\`\`json code block, then at most 5 short lines explaining it.
+
+ABOUT ME
+- Goal: ${A.goal||"(not given: general strength and fitness)"}
+- Length: ${A.weeks} weeks · ${A.days} days per week · about ${A.minutes} minutes per session
+- Equipment: ${A.equip||"(not given: assume dumbbells, a bench and bands)"}
+- Injuries or limits: ${A.limits||"none given"}
+- Other wishes: ${A.notes||"none"}
+
+FORMAT RULES (the app rejects anything else)
+- "format" must be "monarch-program". "id" is lowercase-with-dashes. "weeks" = ${A.weeks}.
+- "cycles": consecutive blocks covering weeks 1-${A.weeks}; each has key, name, weeks [first,last], deloadLast (true = last week of the block is a lighter deload).
+- "days": exactly ${A.days} entries, in order. warmup/cooldown are lists of {text}; put a time like "30 s" or "2 min" in the text when it is timed.
+- "plan": one entry per cycle key; each is a list with exactly one {core:[exercise ids], add:[]} per day, in day order. Every id must exist in "exercises".
+- "exercises": id -> {name, kind, load, sets, start, inc, unit, cue, how}. kind: main | arm | acc | core | carry | cardio. load: db | bb | kb | band | none. unit: reps | reps/side | sec | sec/side | rounds. start = starting weight in lb (0 if bodyweight/band), inc = lb to add when the top of the range is hit. how = 2-4 short how-to steps; cue = one short coaching line.
+- Rep ranges come from "tiers" by kind (main, arm, acc; others use acc), one entry per week of a cycle (the last entry is the deload week). "tierStep" gives the matching weight step per week. Use "fixed":"30-45" on an exercise to override its range (seconds for sec units, rounds for rounds).
+- For unit "rounds" add "work" and "rest" in seconds (interval timer).
+- "techniques": one per week of a cycle, from STANDARD, REST-PAUSE, DROP SETS, TOP WEEK; use SHORE LEAVE for the deload week. "weekNotes" matches it, one short line each.
+- "bursts": {"mode":"every"|"last"|"off","secs":20-60} = short cardio bursts after sets. "burstMoves": 2-4 easy moves.
+- Prefer these exercise names when they fit (the app has videos and briefs for them): ${names}.
+
+SHAPE EXAMPLE (structure only; write the real program for me):
+${JSON.stringify(ex)}`; }
+function aiLoad(txt){ txt=String(txt||"").trim(); if(!txt){ toast("Paste Claude's reply first"); return; }
+  const fence=txt.match(/```(?:json)?\s*([\s\S]*?)```/i); let j=fence?fence[1]:txt;
+  if(!fence){ const a=j.indexOf("{"), z=j.lastIndexOf("}"); if(a>=0&&z>a) j=j.slice(a,z+1); }
+  let o; try{ o=JSON.parse(j); }catch(e){ toast("Couldn't find the program in that text"); return; }
+  o.builtWith=o.builtWith||"ai"; try{ validateProgram(o); }catch(e){ toast(e.message); return; }
+  if(S.library&&S.library[o.id]&&S.library[o.id]!==o) o.id=o.id+"-"+Date.now().toString(36);
+  importProgram(o); }
 /* ===================== v2: home ===================== */
 function libraryMigrate(){ S.library=S.library||{}; if(S.program&&!S.library[S.program.id]) S.library[S.program.id]=S.program; if(S.program) S.library[S.program.id]=S.program; }
 function recentItems(){ const out=[];
