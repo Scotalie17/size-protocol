@@ -25,7 +25,7 @@
   --st-c:#9999ff; --st-p:#ffcc99; --st-t:#ff9c3a; --st-s:#e8606a; --st-u:#2a2a33; --st-d:#17322a; --legu:#4a4a58; --stt-c:var(--st-c); --stt-p:var(--st-p); --stt-t:var(--st-t); --stt-s:var(--st-s);
   --r:18px; --rp:999px;
   --font:"Antonio","Oswald","Bebas Neue","Roboto Condensed","Arial Narrow","Helvetica Neue",sans-serif;
-  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --safe-l:env(safe-area-inset-left,0px); --safe-r:env(safe-area-inset-right,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-stretch:condensed;
@@ -449,6 +449,86 @@ select.namein{appearance:auto}
 .san{flex:1;display:flex;flex-direction:column}.san b{font-size:17px;color:var(--c)}.san small{font-size:12px;color:var(--muted)}
 .sarow .pill{width:46px;padding:8px 0}.sat{min-width:70px;text-align:center;font-size:24px;color:var(--head);font-variant-numeric:tabular-nums}
 .sasteps{display:flex;gap:4px;margin:4px 0 2px}.sasteps span{flex:1;height:6px;border-radius:3px}
+
+/* ---------- sauna full-screen timer ---------- */
+.sarow{--c:#c44a15}.sarow.cold{--c:#1f5f8f}
+html[data-theme="volt"] .sarow{--c:#ff8a3d}html[data-theme="volt"] .sarow.cold{--c:#5fd0ff}
+html[data-theme="starship"] .sarow{--c:#ff9c3a}html[data-theme="starship"] .sarow.cold{--c:#99ccff}
+.sast{border-top:4px solid #c44a15}.sast.cold{border-top-color:#1f5f8f}
+.sa-note{margin-top:12px}.sa-note summary{font-size:14px;color:var(--muted);padding:8px 0;cursor:pointer}
+body.sa-on{overflow:hidden}body.sa-on nav{z-index:5}body.sa-on .toast{z-index:60}
+.sa-full{--pc:#c44a15;--ink:#fff;--bt:rgba(255,255,255,.2);--bi:#fff;--d:-apple-system,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--pc);color:var(--ink);font-family:var(--d);
+  padding:calc(var(--safe-t) + 26px) calc(var(--safe-r,0px) + 16px) calc(var(--safe-b) + 16px) calc(var(--safe-l,0px) + 16px);-webkit-user-select:none;user-select:none}
+.sa-full.cold{--pc:#1f5f8f}
+.sa-full.wait{background:var(--bg);color:var(--text);--ink:var(--text);--bt:var(--dim);--bi:var(--text)}
+.sa-full button{font-family:var(--d);text-transform:none;letter-spacing:0;border:0;cursor:pointer}
+.sa-h{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"n i e" "r v v";align-items:center;gap:6px 8px}
+.sa-hn{grid-area:n;font-size:24px;font-weight:800;min-width:0}.sa-rd{grid-area:r;font-size:14px;opacity:.85}
+.sa-h .vpill{grid-area:v;justify-self:end}.sa-ib{grid-area:i}.sa-end{grid-area:e}
+@media (orientation:landscape){.sa-h{grid-template-columns:auto 1fr auto auto auto;grid-template-areas:"n r v i e";gap:12px}}
+.sa-ib{width:44px;height:44px;border-radius:22px;background:var(--bt);color:var(--bi);font-size:20px;font-weight:800;font-style:italic;flex:none}
+.sa-end{height:44px;padding:0 14px;border-radius:22px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-size:14px;font-weight:700;flex:none}
+.sa-full .vpill{flex:none;position:static;height:36px;padding:0 14px;border-radius:18px;font-size:13px}
+.sa-body{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;grid-template-areas:"m m" "l r";gap:10px}
+.sa-mid{grid-area:m;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
+.sa-t{font-size:min(35vw,24vh);font-weight:800;letter-spacing:-.05em;line-height:.88;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sa-sub{font-size:17px;font-weight:600;opacity:.9;text-align:center;min-height:1.3em}
+.sa-bar{width:min(320px,80%);height:8px;border-radius:4px;background:var(--bt);overflow:hidden;margin-top:10px}.sa-bar i{display:block;height:100%;width:0;background:var(--ink)}
+.sa-full.over .sa-t{animation:saPulse 1.2s ease-in-out infinite}@keyframes saPulse{50%{opacity:.55}}
+.sa-nudge{display:flex;gap:10px;margin-top:14px}.sa-nudge button{width:108px;height:50px;border-radius:14px;background:var(--bt);color:var(--bi);font-size:18px;font-weight:700}
+.sa-l{grid-area:l}.sa-r{grid-area:r}.sa-l,.sa-r{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sa-b1{height:76px;border-radius:16px;background:var(--ink);color:var(--pc);font-size:24px;font-weight:800}
+.sa-b1.alt{background:var(--bt);color:var(--bi);box-shadow:inset 0 0 0 2px var(--ink)}
+.sa-b2{height:56px;border-radius:14px;background:var(--bt);color:var(--bi);font-size:18px;font-weight:700}
+.sa-full.over .sa-b1.alt{background:var(--ink);color:var(--pc)}
+.wait .sa-body{grid-template-columns:1fr;grid-template-areas:"m" "s"}
+.sa-up{font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--pc)}
+.wait .sa-t{color:var(--pc);font-size:min(30vw,20vh)}
+.sa-gap{font-size:13px;color:var(--muted);margin-top:10px}
+.sa-s{grid-area:s;display:flex;flex-direction:column;gap:6px}
+.sa-go{height:100px;border-radius:18px;background:var(--pc);color:#fff;font-size:30px;font-weight:800}
+.sa-hint{text-align:center;font-size:14px;color:var(--muted);min-height:1.2em}
+@media (orientation:landscape){
+  .sa-full{padding-top:calc(var(--safe-t) + 10px)}
+  .sa-body{grid-template-columns:minmax(150px,1fr) 2.6fr minmax(150px,1fr);grid-template-rows:1fr;grid-template-areas:"l m r";align-items:center}
+  .sa-t{font-size:min(16.5vw,42vh)}
+  .sa-b1{height:min(120px,26vh)}.sa-b2{height:min(76px,17vh)}
+  .sa-nudge{margin-top:8px}.sa-nudge button{height:44px}
+  .wait .sa-body{grid-template-columns:1.7fr 1fr;grid-template-areas:"m s"}
+  .wait .sa-t{font-size:min(18vw,34vh)}.sa-go{height:min(140px,34vh)}
+}
+.sa-scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:31}
+.sa-info{position:fixed;left:0;right:0;bottom:0;z-index:32;max-height:86vh;overflow:auto;background:var(--sheet);color:var(--text);border-radius:22px 22px 0 0;padding:16px 18px calc(var(--safe-b) + 24px);font-family:var(--font)}
+@media (orientation:landscape){.sa-info{left:auto;width:min(440px,60vw);top:0;border-radius:22px 0 0 22px}}
+.sa-ih{display:flex;justify-content:space-between;align-items:center}.sa-ih b{font-size:20px}.sa-ih button{width:44px;height:44px;border-radius:22px;background:var(--dim);color:var(--text);font-size:18px}
+.sa-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.sa-tot div{background:var(--dim2);border-radius:12px;padding:10px;display:flex;flex-direction:column}
+.sa-tot small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lbl)}.sa-tot b{font-size:20px}
+.sa-pl{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--dim);font-size:15px}.sa-pl.cur span{font-weight:800}
+.sa-pl i{width:12px;height:12px;border-radius:6px;background:#c44a15;flex:none}.sa-pl i.cold{background:#1f5f8f}.sa-pl span{flex:1}.sa-pl em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.sa-vk{margin-top:10px;border-top:1px solid var(--dim)}.sa-vk summary{padding:12px 0;font-size:15px;font-weight:700;cursor:pointer}
+.sa-vk div{display:flex;gap:10px;padding:6px 0;font-size:14px}.sa-vk div b{width:110px;flex:none}.sa-vk div span{color:var(--muted)}
+/* Volt: dark ground, the phase colour lights the time and the main buttons */
+html[data-theme="volt"] .sa-full{--pc:#ff8a3d;--d:"Bricolage Grotesque","Inter",system-ui,sans-serif;background:#0e0f0c;--ink:#f2f1ea;--bt:#26281f;--bi:#f2f1ea}
+html[data-theme="volt"] .sa-full.cold{--pc:#5fd0ff}
+html[data-theme="volt"] .sa-full:not(.wait) .sa-t{color:var(--pc);text-shadow:0 0 40px color-mix(in srgb,var(--pc) 45%,transparent)}
+html[data-theme="volt"] .sa-full .sa-hn{color:var(--pc)}
+html[data-theme="volt"] .sa-b1{background:var(--pc);color:#0e0f0c;border-radius:999px}html[data-theme="volt"] .sa-b1.alt{background:var(--bt);color:var(--ink);box-shadow:inset 0 0 0 2px var(--pc)}
+html[data-theme="volt"] .sa-full.over .sa-b1.alt{background:var(--pc);color:#0e0f0c}
+html[data-theme="volt"] :is(.sa-b2,.sa-nudge button,.sa-end,.sa-ib){border-radius:999px}
+html[data-theme="volt"] .sa-bar i{background:var(--pc)}html[data-theme="volt"] .sa-go{color:#0e0f0c;border-radius:999px}
+html[data-theme="volt"] .sa-pl i{background:#ff8a3d}html[data-theme="volt"] .sa-pl i.cold{background:#5fd0ff}
+/* Starship: black console with phase-coloured side bars and condensed display type */
+html[data-theme="starship"] .sa-full{--pc:#ff9c3a;--d:"Antonio","Oswald","Arial Narrow",sans-serif;background:#000;--ink:#ffd9b3;--bt:#2a2a33;--bi:#ffd9b3;border-left:14px solid var(--pc);border-right:14px solid var(--pc)}
+html[data-theme="starship"] .sa-full.cold{--pc:#99ccff}
+html[data-theme="starship"] .sa-full button,html[data-theme="starship"] .sa-hn,html[data-theme="starship"] .sa-rd{text-transform:uppercase;letter-spacing:.06em}
+html[data-theme="starship"] .sa-full:not(.wait) .sa-t{color:var(--pc);letter-spacing:-.01em;font-weight:700}
+html[data-theme="starship"] .sa-full .sa-hn{color:var(--pc)}
+html[data-theme="starship"] .sa-b1{background:var(--pc);color:#000;border-radius:38px}html[data-theme="starship"] .sa-b1.alt{background:var(--bt);color:var(--pc);box-shadow:inset 0 0 0 2px var(--pc)}
+html[data-theme="starship"] .sa-full.over .sa-b1.alt{background:var(--pc);color:#000}
+html[data-theme="starship"] :is(.sa-b2,.sa-nudge button,.sa-end,.sa-ib){border-radius:28px}
+html[data-theme="starship"] .sa-bar i{background:var(--pc)}html[data-theme="starship"] .sa-go{color:#000;border-radius:50px}
+html[data-theme="starship"] .sa-pl i{background:#ff9c3a}html[data-theme="starship"] .sa-pl i.cold{background:#99ccff}
 /* ---------- Volt theme ---------- */
 html[data-theme="volt"]{
   --bg:#0e0f0c; --dim2:#1a1b17; --dim:#26281f; --text:#f2f1ea; --muted:#a3a397; --on:#0e0f0c; --on-o:#0e0f0c;
@@ -788,7 +868,8 @@ function sideInfo(){
   $("#sd4").textContent=phaseOf(p.w).name.toUpperCase();
 }
 function render(){
-  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing"); if(VIEW!=="work"){ const ts=$("#tsheet"); if(ts){ ts.classList.add("hidden"); document.body.classList.remove("tsheet-on"); tmKey=""; } if(VIEW!=="quick") vcStop(); }
+  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing"); if(VIEW!=="quick") document.body.classList.remove("sa-on");
+  if(VIEW!=="work"){ const ts=$("#tsheet"); if(ts){ ts.classList.add("hidden"); document.body.classList.remove("tsheet-on"); tmKey=""; } if(VIEW!=="quick") vcStop(); }
   sideInfo(); $("#frame").classList.toggle("norail",["work","home","landing","quick","build"].includes(VIEW)); $("#frame").classList.toggle("notitle",VIEW==="home"||VIEW==="landing");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));
   if(VIEW==="landing") vLanding(); else if(!PROG && (VIEW==="home"||VIEW==="work")) vEmpty(); else ({home:vHome,work:vWork,log:vLog,sys:vSys,quick:vQuick,build:vBuild})[VIEW]();
@@ -1437,7 +1518,8 @@ const VCMD=[["commence",/\b(commence[sd]?|commencing|commen[cs]e|kamen[cs]e)\b/]
   ["allstop",/\b(all[ -]?stop(s|ped)?|all stuff|alls top|ol stop|hall stop)\b/],
   ["proceed",/\b(proceed(s|ed|ing)?|pro[ -]?seed|precede|procede)\b/],
   ["reset",/\b(re[ -]?set(s)?|restart|re[ -]?start)\b/],
-  ["end",/^(end|and|ends?) (session|the session|it)$|^end session$|^finish(ed)?$/]];
+  ["end",/^(end|and|ends?) (session|the session|it)$|^end session$|^finish(ed)?$/],
+  ["chrono",/^(chrono|chronos|chrono's|crono|kronos?|krono|chromo|chrome)$/]];
 function vcMatch(raw){
   const t=(raw||"").toLowerCase().replace(/[^a-z' -]/g," ").replace(/\s+/g," ").trim();
   if(!t || /\b(google|hey|ok)\b/.test(t)) return null;
@@ -1445,7 +1527,7 @@ function vcMatch(raw){
   for(const [k,re] of VCMD) if(re.test(t)) return k;
   return null;
 }
-const VC_LABEL={commence:"Commence",allstop:"All stop",proceed:"Proceed",reset:"Reset",end:"End session"};
+const VC_LABEL={commence:"Commence",allstop:"All stop",proceed:"Proceed",reset:"Reset",end:"End session",chrono:"Chrono"};
 function vcRun(k){
   VC.heard=VC_LABEL[k]; VC.heardUntil=Date.now()+1300;
   if(VIEW==="quick"){ qVoice(k); return; }
@@ -1831,82 +1913,107 @@ function sheetToProgram(an,name,weeks){
 function saveProgramToLibrary(p,activate){ S.library=S.library||{}; S.library[p.id]=p; if(activate||!PROG) activateProgram(p); else save(); }
 /* ===================== sauna + cold plunge ===================== */
 const SA_DEFAULT=[["sauna",900],["cold",240],["sauna",900],["cold",180],["sauna",900],["cold",120]];
-const SA_COL={sauna:"#ff8a3d",cold:"#4cc3ff"}, SA_NAME={sauna:"Sauna",cold:"Cold plunge"};
+const SA_NAME={sauna:"Sauna",cold:"Cold plunge"};
 function saDefault(){ return (S.saunaDefault||SA_DEFAULT).map(([k,secs])=>({k,secs})); }
 function saStart(){ if(S.qa){ VIEW="quick"; render(); toast("Finish or discard your current quick workout first"); return; }
-  S.qa={id:uid("q"),type:"sauna",state:"setup",t0:Date.now(),phases:saDefault(),idx:0,base:0,act:[],auto:!!S.saunaAuto};
+  S.qa={id:uid("q"),type:"sauna",state:"setup",t0:Date.now(),phases:saDefault(),idx:0,base:0,act:[],gaps:[]};
   qSave(); VIEW="quick"; render(); window.scrollTo(0,0); }
 function saRound(Q,i){ return Q.phases.slice(0,i+1).filter(p=>p.k==="sauna").length||1; }
 function saRounds(Q){ return Q.phases.filter(p=>p.k==="sauna").length; }
-function saBegin(Q,i){ Q.idx=i; Q.base=0; Q.hit=false; const L=tmLead(); Q.state=L>0?"ready":"run"; Q.readyEnd=Date.now()+L*1000; if(L<=0){ Q.startAt=Date.now(); beep(1); } }
-function saNext(){ const Q=QD(); if(!Q||Q.type!=="sauna") return;
-  if(Q.state==="run"||Q.state==="paused"){ Q.act[Q.idx]=Math.round(qElapsed(Q)); }
-  if(Q.idx>=Q.phases.length-1){ saFinish(); return; }
-  saBegin(Q,Q.idx+1); qSave(); vQuick(); }
-function saFinish(){ const Q=QD(); if(Q.state==="run"||Q.state==="paused") Q.act[Q.idx]=Math.round(qElapsed(Q));
-  Q.state="finish"; Q.end=Date.now(); Q.secs=Q.act.reduce((a,b)=>a+(b||0),0); qSave(); vQuick(); window.scrollTo(0,0); }
-function saCommence(){ const Q=QD(); if(Q.state==="setup"){ Q.t0=Date.now(); Q.act=[]; saBegin(Q,0); qSave(); vQuick(); }
-  else if(Q.state==="paused") qProceed(); else if(Q.state==="run"&&Q.hit) saNext(); }
-function saVoice(k){ const Q=QD(); if(k==="commence") saCommence(); else if(k==="allstop") qAllStop(); else if(k==="proceed") qProceed();
-  else if(k==="reset"&&(Q.state==="run"||Q.state==="paused")){ Q.base=0; Q.startAt=Date.now(); Q.hit=false; if(Q.state==="run") beep(1); qSave(); vQuick(); }
-  else if(k==="end"&&Q.state!=="setup") saFinish(); }
+function saRun(Q){ if(Q.state==="wait"&&Q.gapStart) Q.gaps[Q.idx]=Math.round((Date.now()-Q.gapStart)/1000);
+  Q.state="run"; Q.base=0; Q.hit=false; Q.startAt=Date.now(); Q.info=false; wakeOn(); }
+function saAdvance(skip){ const Q=QD(); if(!Q||Q.type!=="sauna"||!(Q.state==="run"||Q.state==="paused")) return;
+  Q.act[Q.idx]=skip?0:Math.round(qElapsed(Q)); if(skip) (Q.skipped=Q.skipped||[])[Q.idx]=true;
+  if(Q.idx>=Q.phases.length-1){ saFinish(true); return; }
+  Q.idx++; Q.state="wait"; Q.gapStart=Date.now(); Q.base=0; Q.hit=false; qSave(); vQuick(); }
+function saFinish(recorded){ const Q=QD(); if(!recorded&&(Q.state==="run"||Q.state==="paused")) Q.act[Q.idx]=Math.round(qElapsed(Q));
+  Q.state="finish"; Q.end=Date.now(); Q.info=false; Q.secs=Q.act.reduce((a,b)=>a+(b||0),0); wakeOff(); qSave(); vQuick(); window.scrollTo(0,0); }
+function saCommence(){ const Q=QD(); if(Q.state==="setup"){ Q.t0=Date.now(); Q.act=[]; Q.gaps=[]; Q.idx=0; saRun(Q); qSave(); vQuick(); }
+  else if(Q.state==="wait"){ saRun(Q); qSave(); vQuick(); } else if(Q.state==="paused") saProceed(); }
+function saStop(){ const Q=QD(); if(Q.state==="run"){ Q.base=qElapsed(Q); Q.state="paused"; qSave(); vQuick(); } }
+function saProceed(){ const Q=QD(); if(Q.state==="paused"){ Q.startAt=Date.now(); Q.state="run"; qSave(); vQuick(); } }
+function saReset(){ const Q=QD(); if(Q.state==="run"||Q.state==="paused"){ Q.base=0; Q.startAt=Date.now(); Q.hit=false; qSave(); vQuick(); } }
+function saNudge(d){ const Q=QD(), P=Q.phases[Q.idx]; P.secs=Math.max(30,Math.min(3600,P.secs+d));
+  if(Q.hit&&qElapsed(Q)<P.secs) Q.hit=false; qSave(); saPaint(); }
+function saSay(t){ try{ if(!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.rate=1; u.lang="en-US";
+  tmQuiet=Date.now()+4000; u.onend=()=>{ tmQuiet=Date.now()+600; }; speechSynthesis.speak(u); }catch(e){} }
+function saSpoken(s){ s=Math.max(0,Math.round(s)); const m=Math.floor(s/60), x=s%60; return (m?m+(m===1?" minute":" minutes"):"")+(m&&x?" ":"")+(x||!m?x+(x===1?" second":" seconds"):""); }
+function saChrono(){ const Q=QD(); if(!Q) return; const P=Q.phases[Q.idx];
+  if(Q.state==="wait"){ saSay(SA_NAME[P.k]+" is ready. "+saSpoken(P.secs)+". Say commence to start."); return; }
+  if(Q.state==="setup"){ saSay("Not started. Say commence to begin."); return; }
+  const e=qElapsed(Q), left=P.secs-e;
+  saSay((Q.state==="paused"?"Paused. ":"")+(left>=0?saSpoken(left)+" left":saSpoken(-left)+" over")); }
+function saVoice(k){ const Q=QD();
+  if(k==="commence") saCommence(); else if(k==="allstop") saStop(); else if(k==="proceed") saProceed(); else if(k==="reset") saReset();
+  else if(k==="chrono") saChrono(); else if(k==="end"&&Q.state!=="setup"&&Q.state!=="finish") saFinish(); }
 function saTick(Q,now){
-  if(Q.state==="ready"){ const left=Math.ceil((Q.readyEnd-now)/1000); if(left<=0){ Q.state="run"; Q.startAt=Q.readyEnd; Q.base=0; beep(1); wakeOn(); qSave(); vQuick(); return; } else if(left!==qLastTick){ qLastTick=left; beep(3); } }
-  if(Q.state==="run"){ const e=qElapsed(Q), P=Q.phases[Q.idx];
-    if(!Q.hit&&e>=P.secs){ Q.hit=true; beep(2); setTimeout(()=>beep(2),700); try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(x){}
-      if(Q.auto){ Q.act[Q.idx]=P.secs; if(Q.idx>=Q.phases.length-1){ Q.base=P.secs; Q.state="paused"; saFinish(); return; } saBegin(Q,Q.idx+1); qSave(); vQuick(); return; }
-      qSave(); vQuick(); return; } }
-  const el=$("#qBig"); if(!el) return; const P=Q.phases[Q.idx], e=qElapsed(Q); let big,sub,frac;
-  if(Q.state==="ready"){ big=String(Math.max(1,Math.ceil((Q.readyEnd-now)/1000))); sub="GET READY · "+SA_NAME[P.k].toUpperCase(); frac=0; }
-  else if(e>=P.secs){ big="+"+mmss(Math.floor(e-P.secs)); sub="EXTRA TIME"; frac=1; }
-  else { big=mmss(Math.ceil(P.secs-e)); sub="LEFT OF "+mmss(P.secs); frac=e/P.secs; }
-  if(Q.state==="paused") sub="PAUSED · "+sub;
-  el.textContent=big; $("#qSub").textContent=sub; const a=$("#qArc"); if(a) a.setAttribute("stroke-dasharray",`${(2*Math.PI*104*Math.min(1,frac)).toFixed(1)} 999`);
-  const tot=$("#qEl"); if(tot) tot.textContent=mmss(Math.floor(Q.act.reduce((s,x)=>s+(x||0),0)+(Q.state==="ready"?0:e))); }
-function vSauna(){ const Q=QD(); setTitle("Sauna · cold plunge","off-plan"); let h="";
-  const sum=k=>Q.phases.filter(p=>p.k===k).reduce((a,p)=>a+p.secs,0);
-  if(Q.state==="setup"){
-    h+=`<div class="label">Phases · ${saRounds(Q)} rounds · ${mmss(sum("sauna")+sum("cold"))} total</div>`
-      +Q.phases.map((p,i)=>`<div class="sarow" style="--c:${SA_COL[p.k]}"><span class="san"><b>${SA_NAME[p.k]}</b><small>Round ${saRound(Q,i)}</small></span>
+  if(Q.state==="run"){ const P=Q.phases[Q.idx];
+    if(!Q.hit&&qElapsed(Q)>=P.secs){ Q.hit=true; beep(2); setTimeout(()=>beep(2),800); try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(x){} qSave(); } }
+  saPaint(); }
+function saPaint(){ const Q=QD(); if(!Q||Q.type!=="sauna") return; const el=$("#saT"); if(!el) return;
+  const P=Q.phases[Q.idx];
+  if(Q.state==="wait"){ el.textContent=mmss(P.secs); const g=$("#saGap"); if(g) g.textContent=mmss(Math.floor((Date.now()-Q.gapStart)/1000)); return; }
+  const e=qElapsed(Q), over=e>=P.secs;
+  el.textContent=over?"+"+mmss(Math.floor(e-P.secs)):mmss(Math.ceil(P.secs-e));
+  const sub=(Q.state==="paused"?"Paused · ":"")+(over?"Over "+mmss(P.secs)+" · End phase when you're out":"left of "+mmss(P.secs));
+  const s=$("#saSub"); if(s&&s.textContent!==sub) s.textContent=sub;
+  const b=$("#saBar"); if(b) b.style.width=Math.min(100,e/P.secs*100).toFixed(1)+"%";
+  $("#saFull").classList.toggle("over",over); }
+function saInfoHTML(Q){ const act=k=>Q.phases.reduce((a,p,i)=>a+(p.k===k?(Q.act[i]||0):0),0)+(Q.phases[Q.idx].k===k&&(Q.state==="run"||Q.state==="paused")?Math.floor(qElapsed(Q)):0);
+  const tot=act("sauna")+act("cold");
+  const vk=[["Commence","Start the session or the next phase"],["All stop","Pause the timer"],["Proceed","Carry on after a pause"],["Reset","Restart this phase"],["Chrono","Hear the time left"],["End session","Finish and go to the summary"]];
+  return `<div class="sa-scrim" id="saInfoX"></div><section class="sa-info" aria-label="Session info"><div class="sa-ih"><b>Session</b><button id="saInfoC" aria-label="Close">✕</button></div>
+    <div class="sa-tot"><div><small>Total</small><b>${mmss(tot)}</b></div><div><small>Sauna</small><b>${mmss(act("sauna"))}</b></div><div><small>Cold</small><b>${mmss(act("cold"))}</b></div></div>
+    ${Q.phases.map((p,i)=>`<div class="sa-pl ${i===Q.idx?"cur":""}"><i class="${p.k}"></i><span>${SA_NAME[p.k]} · round ${saRound(Q,i)}</span><em>${i<Q.idx?((Q.skipped||[])[i]?"skipped":mmss(Q.act[i]||0)+" ✓"):i===Q.idx&&Q.state!=="wait"?mmss(Math.floor(qElapsed(Q)))+" of "+mmss(p.secs):mmss(p.secs)}</em></div>`).join("")}
+    <details class="sa-vk" ${voiceOn()?"":"open"}><summary>Voice commands${voiceOn()?"":" · voice is off in Settings"}</summary>${vk.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</details></section>`; }
+function vSauna(){ const Q=QD(); let h="";
+  document.body.classList.toggle("sa-on",Q.state!=="setup"&&Q.state!=="finish");
+  if(Q.state==="setup"){ setTitle("Sauna · cold plunge","off-plan"); const sum=Q.phases.reduce((a,p)=>a+p.secs,0);
+    h+=`<div class="label">Phases · ${saRounds(Q)} rounds · ${mmss(sum)} total</div>`
+      +Q.phases.map((p,i)=>`<div class="sarow ${p.k}"><span class="san"><b>${SA_NAME[p.k]}</b><small>Round ${saRound(Q,i)}</small></span>
         <button class="pill d" data-sat="${i}:${p.k==="cold"?-30:-60}" aria-label="Less time">−</button><b class="sat">${mmss(p.secs)}</b><button class="pill d" data-sat="${i}:${p.k==="cold"?30:60}" aria-label="More time">+</button></div>`).join("")
       +`<div class="row" style="margin-top:8px"><button class="pill d" id="saAdd">+ Add round</button><button class="pill d" id="saDel" ${Q.phases.length<=2?"disabled":""}>− Remove last</button></div>
-      <div class="row" style="margin-top:6px"><button class="pill d" id="saSaveDef">Save as my default</button><button class="pill d" id="saReset">Reset to 15/4/3/2</button></div>
-      <button class="btog ${Q.auto?"on":""}" id="saAuto" role="switch" aria-checked="${Q.auto}" style="margin-top:10px"><span><b>Start next phase automatically</b><small>${Q.auto?"After a 5-second countdown":"Off: next phase waits for Commence or a tap"}</small></span><i></i></button>
+      <div class="row" style="margin-top:6px"><button class="pill d" id="saSaveDef">Save as my default</button><button class="pill d" id="saReset0">Reset to 15/4/3/2</button></div>
+      <div class="note muted" style="font-size:12px;margin-top:8px">Each phase starts only when you tap Start or say "Commence". One alert when a phase's time is up.</div>
       <button class="pill o engage" id="saGo" style="margin-top:12px">${esc(W("engage")==="Engage"?"Commence":"Start")}</button>
-      ${voiceOn()?`<div class="note" style="text-align:center;margin-top:8px;color:var(--inf)">Say "Commence" · voice is on ${vcPillHTML()}</div>`:""}
+      ${voiceOn()?`<div class="note" style="text-align:center;margin-top:8px;color:var(--inf)">Say "Commence" · voice is on</div>`:""}
       <button class="pill d" id="qDiscard" style="width:100%;margin-top:10px">Cancel</button>`;
-  } else if(Q.state==="finish"){
+    $("#view").innerHTML=h+CREDIT; saBind(); return; }
+  if(Q.state==="finish"){ setTitle("Sauna · cold plunge","done");
     const act=k=>Q.phases.reduce((a,p,i)=>a+(p.k===k?(Q.act[i]||0):0),0), done=Q.act.filter((x,i)=>x&&Q.phases[i].k==="sauna").length;
     h+=`<div class="panel qdone"><div class="label" style="color:var(--okt)">Session complete</div><div class="big">${mmss(Q.secs||0)}</div><div class="note">${done} of ${saRounds(Q)} rounds</div></div>
-      <div class="qstats"><div style="border-top:4px solid ${SA_COL.sauna}"><small>Sauna</small><b>${mmss(act("sauna"))}</b></div><div style="border-top:4px solid ${SA_COL.cold}"><small>Cold</small><b>${mmss(act("cold"))}</b></div><div><small>Rounds</small><b>${done}/${saRounds(Q)}</b></div></div>
-      <div class="label" style="margin-top:10px">Note · optional</div><input id="saNote" class="namein" maxlength="80" placeholder="e.g. plunge 45°F" value="${esc(Q.note||"")}">
+      <div class="qstats"><div class="sast sauna"><small>Sauna</small><b>${mmss(act("sauna"))}</b></div><div class="sast cold"><small>Cold</small><b>${mmss(act("cold"))}</b></div><div><small>Rounds</small><b>${done}/${saRounds(Q)}</b></div></div>
+      <details class="sa-note" ${Q.note?"open":""}><summary>Add a note · optional</summary><input id="saNote" class="namein" maxlength="80" placeholder="e.g. plunge 45°F, felt great" value="${esc(Q.note||"")}"></details>
       <button class="pill o engage" id="qSave" style="margin-top:12px">Save session</button><button class="pill d" id="qDiscard" style="width:100%;margin-top:8px">Discard</button>`;
+    $("#view").innerHTML=h+CREDIT; saBind(); return; }
+  const P=Q.phases[Q.idx], nm=SA_NAME[P.k], rd=`Round ${saRound(Q,Q.idx)} of ${saRounds(Q)}`;
+  const head=`<header class="sa-h"><b class="sa-hn">${Q.state==="wait"?"Up next":nm}</b><span class="sa-rd">${rd}</span>${vcPillHTML()}<button class="sa-ib" id="saInfo" aria-label="Session info and voice commands">i</button><button class="sa-end" id="saEnd">End session</button></header>`;
+  const nudge=`<div class="sa-nudge"><button data-sn="-30" aria-label="30 seconds less">−30 s</button><button data-sn="30" aria-label="30 seconds more">+30 s</button></div>`;
+  if(Q.state==="wait"){
+    h=`<div class="sa-full wait ${P.k}" id="saFull">${head}<div class="sa-body">
+      <div class="sa-mid"><div class="sa-up">${nm}</div><div class="sa-t" id="saT" role="timer">${mmss(P.secs)}</div>${nudge}<div class="sa-gap">Getting in · <span id="saGap">0:00</span> · logged quietly</div></div>
+      <div class="sa-s"><button class="sa-go" id="saGo2">Start ${nm.toLowerCase()}</button><div class="sa-hint">${voiceOn()?'or say "Commence"':""}</div></div></div>${Q.info?saInfoHTML(Q):""}</div>`;
   } else {
-    const P=Q.phases[Q.idx], nx=Q.phases[Q.idx+1], col=SA_COL[P.k];
-    h+=`<div class="qhead"><b style="color:${col}">${SA_NAME[P.k]}</b><span class="note muted">Round ${saRound(Q,Q.idx)} of ${saRounds(Q)} ${vcPillHTML()}</span></div>
-      <div class="sasteps">${Q.phases.map((p,i)=>`<span style="background:${i<Q.idx?SA_COL[p.k]:i===Q.idx?SA_COL[p.k]:"var(--dim)"};opacity:${i<Q.idx?.45:1}"></span>`).join("")}</div>
-      <div class="qring"><svg width="236" height="236" viewBox="0 0 236 236" aria-hidden="true"><circle cx="118" cy="118" r="104" fill="none" style="stroke:var(--dim)" stroke-width="18"/><circle id="qArc" cx="118" cy="118" r="104" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 118 118)"/></svg>
-        <div class="qv"><b id="qBig">0:00</b><small id="qSub"></small></div></div>
-      ${Q.hit&&!Q.auto?`<button class="pill engage" id="saNext" style="background:${nx?SA_COL[nx.k]:"var(--ok)"};color:#000;margin:4px 0 8px">${nx?"Start "+SA_NAME[nx.k]+" · "+mmss(nx.secs):"Finish session"}</button>`:""}
-      <div class="qstats"><div><small>Total</small><b id="qEl">0:00</b></div><div><small>Next</small><b style="color:${nx?SA_COL[nx.k]:"var(--text)"}">${nx?SA_NAME[nx.k].replace(" plunge","")+" "+mmss(nx.secs):"Done"}</b></div><div><small>Mode</small><b>${Q.auto?"Auto":"Commence"}</b></div></div>
-      <div class="qbtns">${Q.state==="paused"?`<button class="pill s" id="qPro">Proceed</button>`:`<button class="pill p" id="qStop" ${Q.state==="ready"?"disabled":""}>All stop</button>`}<button class="pill d" id="saRes">Reset</button><button class="pill d" id="saSkip">${nx?"Skip →":"Finish"}</button></div>
-      <button class="pill r" id="qEnd" style="width:100%;margin-top:8px;height:50px">End session</button>
-      ${voiceOn()?`<div class="note muted" style="text-align:center;font-size:12px;margin-top:8px">Voice: Commence${Q.auto?"":" (starts the next phase)"} · All stop · Proceed · Reset · End session</div>`:""}`;
+    h=`<div class="sa-full ${P.k}" id="saFull">${head}<div class="sa-body">
+      <div class="sa-mid"><div class="sa-t" id="saT" role="timer">0:00</div><div class="sa-sub" id="saSub"></div><div class="sa-bar"><i id="saBar"></i></div>${nudge}</div>
+      <div class="sa-l">${Q.state==="paused"?`<button class="sa-b1" id="saPro">Proceed</button>`:`<button class="sa-b1" id="saStop">All stop</button>`}<button class="sa-b2" id="saRes">Reset</button></div>
+      <div class="sa-r"><button class="sa-b1 alt" id="saEndP">End phase</button><button class="sa-b2" id="saSkip">Skip →</button></div></div>${Q.info?saInfoHTML(Q):""}</div>`;
   }
-  $("#view").innerHTML=h+CREDIT; saBind(); qTick();
+  $("#view").innerHTML=h; saBind(); saPaint(); vcPillUpdate();
 }
-function saBind(){ const Q=QD(), b=$, on=(s,f)=>document.querySelectorAll(s).forEach(f);
-  if(b("#qDiscard")) b("#qDiscard").onclick=qDiscard; if(b("#qSave")) b("#qSave").onclick=qFinishSave;
+function saBind(){ const Q=QD(), b=$, on=(s,f)=>document.querySelectorAll(s).forEach(f), cl=(id,f)=>{ const e=b(id); if(e) e.onclick=f; };
+  cl("#qDiscard",qDiscard); cl("#qSave",qFinishSave);
   on("[data-sat]",x=>x.onclick=()=>{ const [i,d]=x.dataset.sat.split(":").map(Number); const p=Q.phases[i]; p.secs=Math.max(30,Math.min(3600,p.secs+d)); qSave(); vQuick(); });
-  if(b("#saAdd")) b("#saAdd").onclick=()=>{ if(Q.phases.length>=16) return; const lc=Q.phases.filter(p=>p.k==="cold").slice(-1)[0]; Q.phases.push({k:"sauna",secs:900},{k:"cold",secs:lc?Math.max(60,lc.secs-60):120}); qSave(); vQuick(); };
-  if(b("#saDel")) b("#saDel").onclick=()=>{ Q.phases.splice(-2,2); qSave(); vQuick(); };
-  if(b("#saSaveDef")) b("#saSaveDef").onclick=()=>{ S.saunaDefault=Q.phases.map(p=>[p.k,p.secs]); S.saunaAuto=Q.auto; save(); toast("Saved as your default"); };
-  if(b("#saReset")) b("#saReset").onclick=()=>{ Q.phases=SA_DEFAULT.map(([k,secs])=>({k,secs})); delete S.saunaDefault; qSave(); vQuick(); toast("Back to 15 / 4 / 3 / 2"); };
-  if(b("#saAuto")) b("#saAuto").onclick=()=>{ Q.auto=!Q.auto; qSave(); vQuick(); };
-  if(b("#saGo")) b("#saGo").onclick=saCommence; if(b("#saNext")) b("#saNext").onclick=saNext; if(b("#saSkip")) b("#saSkip").onclick=saNext;
-  if(b("#qStop")) b("#qStop").onclick=qAllStop; if(b("#qPro")) b("#qPro").onclick=qProceed; if(b("#qEnd")) b("#qEnd").onclick=()=>askConfirm("End session?","Time so far is kept.","End",saFinish);
-  if(b("#saRes")) b("#saRes").onclick=()=>saVoice("reset");
-  if(b("#saNote")) b("#saNote").oninput=e=>{ Q.note=e.target.value.slice(0,80); qSave(); };
+  cl("#saAdd",()=>{ if(Q.phases.length>=16) return; const lc=Q.phases.filter(p=>p.k==="cold").slice(-1)[0]; Q.phases.push({k:"sauna",secs:900},{k:"cold",secs:lc?Math.max(60,lc.secs-60):120}); qSave(); vQuick(); });
+  cl("#saDel",()=>{ Q.phases.splice(-2,2); qSave(); vQuick(); });
+  cl("#saSaveDef",()=>{ S.saunaDefault=Q.phases.map(p=>[p.k,p.secs]); save(); toast("Saved as your default"); });
+  cl("#saReset0",()=>{ Q.phases=SA_DEFAULT.map(([k,secs])=>({k,secs})); delete S.saunaDefault; qSave(); vQuick(); toast("Back to 15 / 4 / 3 / 2"); });
+  cl("#saGo",saCommence); cl("#saGo2",saCommence); cl("#saStop",saStop); cl("#saPro",saProceed); cl("#saRes",saReset);
+  cl("#saEndP",()=>saAdvance(false)); cl("#saSkip",()=>saAdvance(true));
+  cl("#saEnd",()=>askConfirm("End session?","Time so far is kept and you go to the summary.","End",()=>saFinish()));
+  on("[data-sn]",x=>x.onclick=()=>saNudge(+x.dataset.sn));
+  cl("#saInfo",()=>{ Q.info=true; vQuick(); }); cl("#saInfoC",()=>{ Q.info=false; vQuick(); }); cl("#saInfoX",()=>{ Q.info=false; vQuick(); });
+  const n=b("#saNote"); if(n) n.oninput=e=>{ Q.note=e.target.value.slice(0,80); qSave(); };
   const vp=$("#vcPill"); if(vp) vp.onclick=()=>{ VC.muted=!VC.muted; if(VC.blocked){ VC.blocked=false; VC.denials=0; VC.muted=false; } vcSync(); vcPillUpdate(); };
 }
 
@@ -1939,7 +2046,7 @@ function qCoreSuggest(Q){ if(Q.core) return; const cat=CAT(); let pool=[];
 function qSwapCore(i){ const Q=QD(); const used=Q.core.map(c=>c.id); const nx=Q.corePool.find(id=>!used.includes(id)); if(nx){ Q.core[i]={id:nx,status:null}; qSave(); vQuick(); } else toast("No other core moves to swap in"); }
 function qFinishSave(){ const Q=QD(); if(!Q) return; const cat=CAT();
   const rec={id:Q.id,type:Q.type,start:Q.t0,end:Q.end||Date.now()};
-  if(Q.type==="sauna"){ Object.assign(rec,{secs:Q.secs||0,note:Q.note||"",phases:Q.phases.map((p,i)=>({k:p.k,target:p.secs,act:Q.act[i]||0})).filter(p=>p.act),
+  if(Q.type==="sauna"){ Object.assign(rec,{secs:Q.secs||0,note:Q.note||"",transit:(Q.gaps||[]).reduce((a,b)=>a+(b||0),0),phases:Q.phases.map((p,i)=>({k:p.k,target:p.secs,act:Q.act[i]||0})).filter(p=>p.act),
       sauna:Q.phases.reduce((a,p,i)=>a+(p.k==="sauna"?(Q.act[i]||0):0),0),cold:Q.phases.reduce((a,p,i)=>a+(p.k==="cold"?(Q.act[i]||0):0),0),rounds:Q.act.filter((x,i)=>x&&Q.phases[i].k==="sauna").length}); }
   else if(Q.type==="cardio"){ Object.assign(rec,{activity:Q.activity,mode:Q.mode,target:Q.mode==="tm"?Q.target:0,secs:Q.secs,over:Q.mode==="tm"?Math.max(0,Q.secs-Q.target):0,dist:Q.dist||0}); }
   else { Object.assign(rec,{name:Q.name||"Quick strength",secs:Math.round((rec.end-Q.t0)/1000),bursts:Q.burstsDone||0,items:Q.items.map(it=>({id:it.id,name:it.name,unit:it.unit,rows:it.rows.filter(r=>r.logged).map(r=>({wt:r.wt,r:r.r,logged:true}))})).filter(it=>it.rows.length)}); }
@@ -1947,7 +2054,7 @@ function qFinishSave(){ const Q=QD(); if(!Q) return; const cat=CAT();
   S.quick=S.quick||[]; S.quick.push(rec); S.qa=null; save();
   toast(rec.type==="sauna"?`Saved · sauna ${mmss(rec.sauna)} · cold ${mmss(rec.cold)}`:rec.type==="cardio"?`Saved · ${rec.activity} ${mmss(rec.secs)}`:`Saved · ${rec.items.length} lifts`); VIEW="landing"; render(); }
 function qDiscard(){ askConfirm("Discard this workout?","Nothing from it will be saved.","Discard",()=>{ S.qa=null; save(); VIEW="landing"; render(); }); }
-function qVoiceWanted(){ const Q=QD(); if(!Q) return false; if(Q.type==="sauna"||Q.type==="cardio") return ["setup","ready","run","paused"].includes(Q.state); return !!Q.burst; }
+function qVoiceWanted(){ const Q=QD(); if(!Q) return false; if(Q.type==="sauna") return ["setup","wait","run","paused"].includes(Q.state); if(Q.type==="cardio") return ["setup","ready","run","paused"].includes(Q.state); return !!Q.burst; }
 function qVoice(k){ const Q=QD(); if(!Q) return;
   if(Q.type==="sauna"){ saVoice(k); return; }
   if(Q.type==="cardio"){ if(k==="commence") qCommence(); else if(k==="allstop") qAllStop(); else if(k==="proceed") qProceed(); else if(k==="reset") qReset(); else if(k==="end") qEnd(); }
@@ -1987,6 +2094,7 @@ function vQuick(){
   const Q=QD(); $("#frame").classList.add("norail");
   if(!Q){ VIEW="landing"; render(); return; }
   if(Q.type==="sauna"){ vSauna(); return; }
+  document.body.classList.remove("sa-on");
   setTitle(Q.type==="cardio"?"Cardio session":"Quick strength", Q.type==="cardio"?"off-plan":"off-plan");
   const cat=CAT(); let h="";
   if(Q.type==="cardio"){
