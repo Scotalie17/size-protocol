@@ -529,6 +529,44 @@ html[data-theme="starship"] .sa-full.over .sa-b1.alt{background:var(--pc);color:
 html[data-theme="starship"] :is(.sa-b2,.sa-nudge button,.sa-end,.sa-ib){border-radius:28px}
 html[data-theme="starship"] .sa-bar i{background:var(--pc)}html[data-theme="starship"] .sa-go{color:#000;border-radius:50px}
 html[data-theme="starship"] .sa-pl i{background:#ff9c3a}html[data-theme="starship"] .sa-pl i.cold{background:#99ccff}
+
+/* sauna views */
+.sa-full>header,.sa-full>.sa-body{position:relative;z-index:1}
+.sa-full{--dot:var(--ink);--pcd:#5a1f06}.sa-full.cold{--pcd:#0b2a40}
+html[data-theme="volt"] .sa-full,html[data-theme="starship"] .sa-full{--dot:var(--pc);--pcd:#000}
+html[data-theme="volt"] .sa-full{--pcd:#0e0f0c}
+.sa-stage{position:relative;flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;touch-action:pan-y;cursor:pointer}
+.sa-pager{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4px}
+.sa-pd{display:flex;gap:6px;align-items:center}.sa-pd button{width:10px;height:10px;border-radius:5px;padding:0;background:var(--ink);opacity:.35;transition:width .2s}
+.sa-pd button.on{width:28px;opacity:1;background:var(--dot)}
+.sa-pl2{font-size:13px;opacity:.85}.sa-pl2 b{font-weight:800}
+.sa-vt{font-size:clamp(26px,8vw,40px);font-weight:700;text-align:center;line-height:1.1}
+.sa-vs{font-size:15px;opacity:.8;text-align:center;line-height:1.45}
+.sa-peek{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(30vw,20vh);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:var(--pcd);border-radius:24px;color:var(--ink);box-shadow:0 0 0 2px var(--dot)}
+.sa-peek[hidden]{display:none}
+.sa-viz{width:min(80vw,40vh);height:auto;overflow:visible}
+.sa-dots circle{fill:var(--dot)}.sa-dots circle.off{fill:none;stroke:var(--ink);stroke-width:2;opacity:.3}.sa-dots circle.cur{stroke:var(--dot);stroke-width:5;paint-order:stroke}
+.sa-dt1{fill:var(--ink);font-size:20px;font-weight:700;opacity:.85;font-family:var(--d)}
+.sa-rt{fill:none;stroke:var(--ink);stroke-width:5;opacity:.18}.sa-rp{fill:none;stroke:var(--dot);stroke-width:6;stroke-linecap:round}
+.sa-bc{fill:var(--dot);opacity:.85}
+.sa-sq{fill:none;stroke:var(--ink);stroke-width:6;opacity:.25}.sa-sqp{fill:none;stroke:var(--dot);stroke-width:8;stroke-linecap:round}.sa-sqd{fill:var(--dot);stroke:var(--pcd);stroke-width:4}
+.sa-bl{font-size:clamp(28px,8.5vw,44px);font-weight:800;letter-spacing:-.02em}
+.sa-meth{height:38px;padding:0 14px;border-radius:19px;background:var(--bt);color:var(--bi);font-size:14px;font-weight:700}
+.sa-full.v-fill{background:var(--pcd);color:#fff;--ink:#fff;--bt:rgba(255,255,255,.16);--bi:#fff}
+.sa-fill{position:absolute;left:0;right:0;bottom:0;height:0;z-index:0;background:linear-gradient(to top,color-mix(in srgb,var(--pc) 70%,#000),var(--pc) 85%,color-mix(in srgb,var(--pc) 60%,#fff));transition:height .25s linear}
+.sa-fill.sauna{background:linear-gradient(to top,color-mix(in srgb,var(--pc) 65%,#000),var(--pc) 80%,color-mix(in srgb,var(--pc) 55%,#fff) 100%)}
+.sa-glowband{position:absolute;left:-10%;right:-10%;top:-40px;height:80px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--pc) 50%,#fff) 0%,color-mix(in srgb,var(--pc) 60%,transparent) 35%,transparent 70%);filter:blur(6px)}
+.sa-frost{position:absolute;left:0;top:-34px;width:100%;height:36px;display:block}.sa-frost path{fill:color-mix(in srgb,var(--pc) 55%,#fff)}
+.sa-full.v-fill .sa-b1{background:#fff;color:var(--pcd)}.sa-full.v-fill .sa-b1.alt{background:rgba(0,0,0,.35);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.sa-full.v-calm{background:#070806;color:#f2f1ea;--ink:#f2f1ea;--bt:#1c1d19;--bi:#f2f1ea}
+.sa-glow{position:absolute;left:-30%;right:-30%;bottom:-45%;height:90%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--pc) 70%,transparent),color-mix(in srgb,var(--pc) 18%,transparent) 60%,transparent);opacity:.25;z-index:0;pointer-events:none}
+.sa-full.v-calm .sa-l,.sa-full.v-calm .sa-r,.sa-full.v-calm .sa-nudge{opacity:.55}.sa-full.v-calm .sa-vt{opacity:.8}
+.sa-full.v-calm .sa-b1{background:var(--pc);color:#000}.sa-full.v-calm .sa-b1.alt{background:var(--bt);color:#f2f1ea;box-shadow:inset 0 0 0 2px var(--pc)}
+.sa-full.v-calm{--dot:var(--pc)}
+.sa-mo{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:8px;border-radius:16px;background:var(--dim2);color:var(--text);text-align:left;text-transform:none;letter-spacing:0}
+.sa-mo span{flex:1;display:flex;flex-direction:column;gap:2px}.sa-mo b{font-size:17px}.sa-mo small{font-size:13px;color:var(--muted)}.sa-mo em{font-style:normal;font-size:12px;color:var(--muted)}
+.sa-mo i{width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--muted);flex:none}.sa-mo.on{box-shadow:inset 0 0 0 2px var(--acct,var(--orange))}.sa-mo.on i{box-shadow:inset 0 0 0 7px var(--acct,var(--orange))}
+@media (orientation:landscape){ .sa-viz{width:auto;height:min(46vh,240px)} .sa-pager{margin-top:2px} .sa-vt{font-size:28px} .sa-peek{font-size:min(14vw,34vh)} }
 /* ---------- Volt theme ---------- */
 html[data-theme="volt"]{
   --bg:#0e0f0c; --dim2:#1a1b17; --dim:#26281f; --text:#f2f1ea; --muted:#a3a397; --on:#0e0f0c; --on-o:#0e0f0c;
@@ -1953,15 +1991,70 @@ function saTick(Q,now){
   if(Q.state==="run"){ const P=Q.phases[Q.idx];
     if(!Q.hit&&qElapsed(Q)>=P.secs){ Q.hit=true; beep(2); setTimeout(()=>beep(2),800); try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(x){} qSave(); } }
   saPaint(); }
-function saPaint(){ const Q=QD(); if(!Q||Q.type!=="sauna") return; const el=$("#saT"); if(!el) return;
+function saPaint(){ const Q=QD(); if(!Q||Q.type!=="sauna") return; const el=$("#saT")||$("#saStage"); if(!el) return;
   const P=Q.phases[Q.idx];
   if(Q.state==="wait"){ el.textContent=mmss(P.secs); const g=$("#saGap"); if(g) g.textContent=mmss(Math.floor((Date.now()-Q.gapStart)/1000)); return; }
-  const e=qElapsed(Q), over=e>=P.secs;
-  el.textContent=over?"+"+mmss(Math.floor(e-P.secs)):mmss(Math.ceil(P.secs-e));
+  const e=qElapsed(Q), over=e>=P.secs, tstr=over?"+"+mmss(Math.floor(e-P.secs)):mmss(Math.ceil(P.secs-e));
+  if(el.id==="saT") el.textContent=tstr;
   const sub=(Q.state==="paused"?"Paused · ":"")+(over?"Over "+mmss(P.secs)+" · End phase when you're out":"left of "+mmss(P.secs));
   const s=$("#saSub"); if(s&&s.textContent!==sub) s.textContent=sub;
   const b=$("#saBar"); if(b) b.style.width=Math.min(100,e/P.secs*100).toFixed(1)+"%";
-  $("#saFull").classList.toggle("over",over); }
+  $("#saFull").classList.toggle("over",over);
+  const f=Math.min(1,e/P.secs), fl=$("#saFillL"); if(fl) fl.style.height=(f*100).toFixed(2)+"%";
+  const g=$("#saGlow"); if(g) g.style.opacity=(.25+.75*f).toFixed(3);
+  const dd=document.querySelectorAll("[data-d]"); if(dd.length){ const {u,n}=saDotsSpec(P), gone=e/u;
+    dd.forEach(c=>{ const i=+c.dataset.d, st=i<Math.floor(gone)?"off":i===Math.floor(gone)&&!over?"cur":(over?"off":"on"); if(c.getAttribute("class")!==st) c.setAttribute("class",st); if(st==="cur") c.style.opacity=(1-(gone%1)*.75).toFixed(2); else c.style.opacity=""; }); }
+  const rg=$("#saRing"); if(rg){ const C=2*Math.PI*146; rg.setAttribute("stroke-dasharray",`${(C*f).toFixed(1)} ${C.toFixed(1)}`); }
+  const pk=$("#saPeek"); if(pk){ const show=Date.now()<SA_PEEK||over; if(pk.hidden===show) pk.hidden=!show; if(show) pk.textContent=tstr; } }
+/* ---- sauna: swipeable views (timer · fill · dots · breathe · calm) ---- */
+const SA_VIEWS=["timer","fill","dots","breathe","calm"], SA_VNAME={timer:"Timer",fill:"Fill",dots:"Dots",breathe:"Breathe",calm:"Calm"};
+const BREATH={long:{name:"Long exhale",sub:"4 in · 6 out",note:"Easiest when the cold hits",steps:[["in",4],["out",6]]},
+  box:{name:"Box breathing",sub:"4 in · 4 hold · 4 out · 4 hold",note:"Steady and focused",steps:[["in",4],["hold",4],["out",4],["hold2",4]]},
+  sigh:{name:"Physiological sigh",sub:"2 quick in · long out",note:"Fast calm-down",steps:[["in",2],["top",1],["out",6]]},
+  b478:{name:"4-7-8",sub:"4 in · 7 hold · 8 out",note:"Deep relax · good in the sauna",steps:[["in",4],["hold",7],["out",8]]},
+  even:{name:"Slow, even",sub:"5½ in · 5½ out",note:"Smooth pulse for the sauna",steps:[["in",5.5],["out",5.5]]}};
+const BR_LABEL={in:"Breathe in",top:"Top up",hold:"Hold",out:"Breathe out",hold2:"Hold"};
+function saView(k){ return (S.saView||{})[k]||"timer"; }
+function saBreath(k){ const m=(S.breath||{})[k]; return BREATH[m]?m:(k==="cold"?"long":"even"); }
+function saSetView(k,v){ S.saView=Object.assign({},S.saView||{},{[k]:v}); save(); vQuick(); }
+function saFrac(Q){ const P=Q.phases[Q.idx]; return Math.max(0,Math.min(1,qElapsed(Q)/P.secs)); }
+function saPager(v){ return `<div class="sa-pager"><div class="sa-pd">${SA_VIEWS.map(x=>`<button data-sv="${x}" class="${x===v?"on":""}" aria-label="${SA_VNAME[x]} view" aria-current="${x===v}"></button>`).join("")}</div><div class="sa-pl2"><b>${SA_VNAME[v]}</b> · swipe to change</div></div>`; }
+function saDotsSpec(P){ const u=P.secs>300?60:30; return {u,n:Math.min(40,Math.ceil(P.secs/u))}; }
+function saViewHTML(v,Q,P){
+  if(v==="timer") return `<div class="sa-t" id="saT" role="timer">0:00</div><div class="sa-sub" id="saSub"></div><div class="sa-bar"><i id="saBar"></i></div>`;
+  if(v==="fill") return `<div class="sa-vt">${P.k==="sauna"?"Heat rising":"Frost climbing"}</div><div class="sa-vs">Full at ${mmss(P.secs)} · tap to peek</div>`;
+  if(v==="calm") return `<div class="sa-vt">Nothing to watch.</div><div class="sa-vs">The glow brightens as the phase ends.<br>Tap or say "Chrono" to peek.</div>`;
+  if(v==="dots"){ const {u,n}=saDotsSpec(P), R=128; let d="";
+    for(let i=0;i<n;i++){ const a=-Math.PI/2+2*Math.PI*i/n, r=n>24?9:n>16?11:13; d+=`<circle data-d="${i}" cx="${(150+R*Math.cos(a)).toFixed(1)}" cy="${(150+R*Math.sin(a)).toFixed(1)}" r="${r}"/>`; }
+    return `<svg class="sa-viz sa-dots" viewBox="0 0 300 300" role="img" aria-label="One dot per ${u===60?"minute":"30 seconds"}">${d}<text x="150" y="146" text-anchor="middle" class="sa-dt1">One dot per</text><text x="150" y="172" text-anchor="middle" class="sa-dt1">${u===60?"minute":"30 seconds"}</text></svg>`; }
+  if(v==="breathe"){ const m=saBreath(P.k), box=m==="box", C=(2*Math.PI*146).toFixed(1);
+    return `<svg class="sa-viz sa-br" viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="146" class="sa-rt"/><circle id="saRing" cx="160" cy="160" r="146" class="sa-rp" stroke-dasharray="0 ${C}" transform="rotate(-90 160 160)"/>
+      ${box?`<rect x="55" y="55" width="210" height="210" rx="16" class="sa-sq"/><path id="saSqP" d="" class="sa-sqp"/><circle id="saSqD" cx="55" cy="265" r="14" class="sa-sqd"/>`:`<circle id="saBc" cx="160" cy="160" r="60" class="sa-bc"/>`}</svg>
+      <div class="sa-bl" id="saBl">Breathe in</div><button class="sa-meth" id="saMeth">${esc(BREATH[m].name)} ▾</button>`; }
+  return ""; }
+function saFillHTML(k){ return `<div class="sa-fill ${k}" id="saFillL">${k==="cold"?`<svg class="sa-frost" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path d="${saFrostPath()}"/></svg>`:`<i class="sa-glowband"></i>`}</div>`; }
+let SA_FROST=null;
+function saFrostPath(){ if(SA_FROST) return SA_FROST; let x=0,d="M0 30",s=7;
+  const rnd=()=>{ s=(s*9301+49297)%233280; return s/233280; };
+  while(x<400){ const w=10+rnd()*18, h=rnd()<.7?6+rnd()*18:22+rnd()*12; d+=` L${(x+w*.45).toFixed(0)} ${(30-h).toFixed(0)} L${(x+w).toFixed(0)} ${(30+rnd()*4).toFixed(0)}`; x+=w; }
+  return SA_FROST=d+" L400 36 L0 36 Z"; }
+function saBreathState(Q){ const P=Q.phases[Q.idx], m=BREATH[saBreath(P.k)], tot=m.steps.reduce((a,s)=>a+s[1],0); let t=qElapsed(Q)%tot;
+  for(const [k,d] of m.steps){ if(t<d) return {k,p:t/d,steps:m.steps}; t-=d; } return {k:"in",p:0,steps:m.steps}; }
+function saAnim(){ const Q=QD(); if(!Q||Q.type!=="sauna"||!$("#saBl")){ SA_RAF=0; return; } SA_RAF=requestAnimationFrame(saAnim);
+  const b=saBreathState(Q), ease=x=>.5-.5*Math.cos(Math.PI*x), lo=.42;
+  let sc; if(b.k==="in") sc=lo+(b.steps.some(s=>s[0]==="top")?.8-lo:1-lo)*ease(b.p); else if(b.k==="top") sc=.8+.2*ease(b.p); else if(b.k==="hold") sc=1; else if(b.k==="out") sc=1-(1-lo)*ease(b.p); else sc=lo;
+  const c=$("#saBc"); if(c) c.setAttribute("r",(118*sc).toFixed(1));
+  const dot=$("#saSqD"); if(dot){ const side=["in","hold","out","hold2"].indexOf(b.k), x0=55,y0=55,L=210, p=b.p;
+    const pts=[[x0,y0+L-L*p],[x0+L*p,y0],[x0+L,y0+L*p],[x0+L-L*p,y0+L]][side]; dot.setAttribute("cx",pts[0].toFixed(1)); dot.setAttribute("cy",pts[1].toFixed(1));
+    const st=[[x0,y0+L],[x0,y0],[x0+L,y0],[x0+L,y0+L]][side]; $("#saSqP").setAttribute("d",`M${st[0]} ${st[1]} L${pts[0].toFixed(1)} ${pts[1].toFixed(1)}`); }
+  const l=$("#saBl"), t=Q.state==="paused"?"Paused":BR_LABEL[b.k]; if(l.textContent!==t) l.textContent=t; }
+let SA_RAF=0, SA_PEEK=0;
+function saPeek(){ SA_PEEK=Date.now()+3500; saPaint(); }
+function saMethodHTML(k){ return `<div class="sa-scrim" id="saMX"></div><section class="sa-info" aria-label="Breathing method"><div class="sa-ih"><b>Breathing method</b><button id="saMC" aria-label="Close">✕</button></div>
+  <div class="note muted" style="margin:4px 0 6px">For the ${k==="cold"?"cold plunge":"sauna"}</div>
+  ${Object.entries(BREATH).map(([id,m])=>`<button class="sa-mo ${saBreath(k)===id?"on":""}" data-bm2="${id}"><span><b>${esc(m.name)}</b><small>${esc(m.sub)}</small><em>${esc(m.note)}</em></span><i></i></button>`).join("")}
+  <button class="pill d" id="saMBoth" style="width:100%;margin-top:10px;height:46px">Use ${esc(BREATH[saBreath(k)].name)} for sauna and plunge</button>
+  <div class="note muted" style="font-size:12px;margin-top:10px">No rapid "power" breathing here: it can cause blackouts in or near water.</div></section>`; }
 function saInfoHTML(Q){ const act=k=>Q.phases.reduce((a,p,i)=>a+(p.k===k?(Q.act[i]||0):0),0)+(Q.phases[Q.idx].k===k&&(Q.state==="run"||Q.state==="paused")?Math.floor(qElapsed(Q)):0);
   const tot=act("sauna")+act("cold");
   const vk=[["Commence","Start the session or the next phase"],["All stop","Pause the timer"],["Proceed","Carry on after a pause"],["Reset","Restart this phase"],["Chrono","Hear the time left"],["End session","Finish and go to the summary"]];
@@ -1997,12 +2090,13 @@ function vSauna(){ const Q=QD(); let h="";
       <div class="sa-mid"><div class="sa-up">${nm}</div><div class="sa-t" id="saT" role="timer">${mmss(P.secs)}</div>${nudge}<div class="sa-gap">Getting in · <span id="saGap">0:00</span> · logged quietly</div></div>
       <div class="sa-s"><button class="sa-go" id="saGo2">Start ${nm.toLowerCase()}</button><div class="sa-hint">${voiceOn()?'or say "Commence"':""}</div></div></div>${Q.info?saInfoHTML(Q):""}</div>`;
   } else {
-    h=`<div class="sa-full ${P.k}" id="saFull">${head}<div class="sa-body">
-      <div class="sa-mid"><div class="sa-t" id="saT" role="timer">0:00</div><div class="sa-sub" id="saSub"></div><div class="sa-bar"><i id="saBar"></i></div>${nudge}</div>
+    const v=saView(P.k);
+    h=`<div class="sa-full ${P.k} v-${v}" id="saFull">${v==="fill"?saFillHTML(P.k):""}${v==="calm"?'<i class="sa-glow" id="saGlow"></i>':""}${head}<div class="sa-body">
+      <div class="sa-mid"><div class="sa-stage" id="saStage">${saViewHTML(v,Q,P)}<div class="sa-peek" id="saPeek" hidden></div></div>${saPager(v)}${nudge}</div>
       <div class="sa-l">${Q.state==="paused"?`<button class="sa-b1" id="saPro">Proceed</button>`:`<button class="sa-b1" id="saStop">All stop</button>`}<button class="sa-b2" id="saRes">Reset</button></div>
-      <div class="sa-r"><button class="sa-b1 alt" id="saEndP">End phase</button><button class="sa-b2" id="saSkip">Skip →</button></div></div>${Q.info?saInfoHTML(Q):""}</div>`;
+      <div class="sa-r"><button class="sa-b1 alt" id="saEndP">End phase</button><button class="sa-b2" id="saSkip">Skip →</button></div></div>${Q.info?saInfoHTML(Q):""}${Q.picker?saMethodHTML(P.k):""}</div>`;
   }
-  $("#view").innerHTML=h; saBind(); saPaint(); vcPillUpdate();
+  $("#view").innerHTML=h; saBind(); saPaint(); vcPillUpdate(); if($("#saBl")&&!SA_RAF) SA_RAF=requestAnimationFrame(saAnim);
 }
 function saBind(){ const Q=QD(), b=$, on=(s,f)=>document.querySelectorAll(s).forEach(f), cl=(id,f)=>{ const e=b(id); if(e) e.onclick=f; };
   cl("#qDiscard",qDiscard); cl("#qSave",qFinishSave);
@@ -2015,7 +2109,17 @@ function saBind(){ const Q=QD(), b=$, on=(s,f)=>document.querySelectorAll(s).for
   cl("#saEndP",()=>saAdvance(false)); cl("#saSkip",()=>saAdvance(true));
   cl("#saEnd",()=>askConfirm("End session?","Time so far is kept and you go to the summary.","End",()=>saFinish()));
   on("[data-sn]",x=>x.onclick=()=>saNudge(+x.dataset.sn));
-  cl("#saInfo",()=>{ Q.info=true; vQuick(); }); cl("#saInfoC",()=>{ Q.info=false; vQuick(); }); cl("#saInfoX",()=>{ Q.info=false; vQuick(); });
+  cl("#saInfo",()=>{ Q.info=true; vQuick(); });
+  on("[data-sv]",x=>x.onclick=()=>saSetView(Q.phases[Q.idx].k,x.dataset.sv));
+  cl("#saMeth",()=>{ Q.picker=true; vQuick(); }); cl("#saMC",()=>{ Q.picker=false; vQuick(); }); cl("#saMX",()=>{ Q.picker=false; vQuick(); });
+  on("[data-bm2]",x=>x.onclick=()=>{ S.breath=Object.assign({},S.breath||{},{[Q.phases[Q.idx].k]:x.dataset.bm2}); save(); Q.picker=false; vQuick(); });
+  cl("#saMBoth",()=>{ const m=saBreath(Q.phases[Q.idx].k); S.breath={sauna:m,cold:m}; save(); Q.picker=false; vQuick(); toast("Using "+BREATH[m].name+" for both"); });
+  const stg=b("#saStage"); if(stg){ let sx=0,sy=0,down=false;
+    stg.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; down=true; sx=e.clientX; sy=e.clientY; });
+    stg.addEventListener("pointerup",e=>{ if(!down) return; down=false; const dx=e.clientX-sx, dy=e.clientY-sy, k=Q.phases[Q.idx].k, i=SA_VIEWS.indexOf(saView(k));
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ const n=SA_VIEWS[(i+(dx<0?1:-1)+SA_VIEWS.length)%SA_VIEWS.length]; saSetView(k,n); }
+      else if(Math.abs(dx)<12&&Math.abs(dy)<12&&saView(k)!=="timer") saPeek(); });
+    stg.addEventListener("pointercancel",()=>down=false); } cl("#saInfoC",()=>{ Q.info=false; vQuick(); }); cl("#saInfoX",()=>{ Q.info=false; vQuick(); });
   const n=b("#saNote"); if(n) n.oninput=e=>{ Q.note=e.target.value.slice(0,80); qSave(); };
   const vp=$("#vcPill"); if(vp) vp.onclick=()=>{ VC.muted=!VC.muted; if(VC.blocked){ VC.blocked=false; VC.denials=0; VC.muted=false; } vcSync(); vcPillUpdate(); };
 }
