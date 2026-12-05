@@ -868,7 +868,7 @@ function sideInfo(){
   $("#sd4").textContent=phaseOf(p.w).name.toUpperCase();
 }
 function render(){
-  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing"); if(VIEW!=="quick") document.body.classList.remove("sa-on");
+  applyTheme(); document.body.classList.toggle("landing",VIEW==="landing"); if(VIEW!=="quick"){ document.body.classList.remove("sa-on"); orientSync(); }
   if(VIEW!=="work"){ const ts=$("#tsheet"); if(ts){ ts.classList.add("hidden"); document.body.classList.remove("tsheet-on"); tmKey=""; } if(VIEW!=="quick") vcStop(); }
   sideInfo(); $("#frame").classList.toggle("norail",["work","home","landing","quick","build"].includes(VIEW)); $("#frame").classList.toggle("notitle",VIEW==="home"||VIEW==="landing");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));
@@ -1914,6 +1914,9 @@ function saveProgramToLibrary(p,activate){ S.library=S.library||{}; S.library[p.
 /* ===================== sauna + cold plunge ===================== */
 const SA_DEFAULT=[["sauna",900],["cold",240],["sauna",900],["cold",180],["sauna",900],["cold",120]];
 const SA_NAME={sauna:"Sauna",cold:"Cold plunge"};
+let orientFree=null;   // Android: keep the app upright except on the sauna timer (iPhone has no lock; it follows the phone)
+function orientSync(){ const free=document.body.classList.contains("sa-on"); if(free===orientFree) return; orientFree=free;
+  try{ const o=screen.orientation; if(!o||!o.lock) return; if(free) o.unlock(); else o.lock("portrait").catch(()=>{}); }catch(e){} }
 function saDefault(){ return (S.saunaDefault||SA_DEFAULT).map(([k,secs])=>({k,secs})); }
 function saStart(){ if(S.qa){ VIEW="quick"; render(); toast("Finish or discard your current quick workout first"); return; }
   S.qa={id:uid("q"),type:"sauna",state:"setup",t0:Date.now(),phases:saDefault(),idx:0,base:0,act:[],gaps:[]};
@@ -1967,7 +1970,7 @@ function saInfoHTML(Q){ const act=k=>Q.phases.reduce((a,p,i)=>a+(p.k===k?(Q.act[
     ${Q.phases.map((p,i)=>`<div class="sa-pl ${i===Q.idx?"cur":""}"><i class="${p.k}"></i><span>${SA_NAME[p.k]} · round ${saRound(Q,i)}</span><em>${i<Q.idx?((Q.skipped||[])[i]?"skipped":mmss(Q.act[i]||0)+" ✓"):i===Q.idx&&Q.state!=="wait"?mmss(Math.floor(qElapsed(Q)))+" of "+mmss(p.secs):mmss(p.secs)}</em></div>`).join("")}
     <details class="sa-vk" ${voiceOn()?"":"open"}><summary>Voice commands${voiceOn()?"":" · voice is off in Settings"}</summary>${vk.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</details></section>`; }
 function vSauna(){ const Q=QD(); let h="";
-  document.body.classList.toggle("sa-on",Q.state!=="setup"&&Q.state!=="finish");
+  document.body.classList.toggle("sa-on",Q.state!=="setup"&&Q.state!=="finish"); orientSync();
   if(Q.state==="setup"){ setTitle("Sauna · cold plunge","off-plan"); const sum=Q.phases.reduce((a,p)=>a+p.secs,0);
     h+=`<div class="label">Phases · ${saRounds(Q)} rounds · ${mmss(sum)} total</div>`
       +Q.phases.map((p,i)=>`<div class="sarow ${p.k}"><span class="san"><b>${SA_NAME[p.k]}</b><small>Round ${saRound(Q,i)}</small></span>
@@ -2094,7 +2097,7 @@ function vQuick(){
   const Q=QD(); $("#frame").classList.add("norail");
   if(!Q){ VIEW="landing"; render(); return; }
   if(Q.type==="sauna"){ vSauna(); return; }
-  document.body.classList.remove("sa-on");
+  document.body.classList.remove("sa-on"); orientSync();
   setTitle(Q.type==="cardio"?"Cardio session":"Quick strength", Q.type==="cardio"?"off-plan":"off-plan");
   const cat=CAT(); let h="";
   if(Q.type==="cardio"){
