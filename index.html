@@ -625,6 +625,105 @@ html[data-theme="volt"] nav.five{grid-template-areas:"h p w l s"}
 html[data-theme="volt"] nav [data-v="work"]{width:60px;height:60px;justify-self:center;border-radius:30px!important;background:var(--acct)!important;color:var(--on)!important;font-size:0;margin-top:-22px;box-shadow:0 0 0 6px var(--bg);position:relative}
 html[data-theme="volt"] nav [data-v="work"]::after{content:"";position:absolute;left:50%;top:50%;margin:-11px 0 0 -7px;border-left:20px solid var(--on);border-top:11px solid transparent;border-bottom:11px solid transparent}
 html[data-theme="volt"] nav [data-v="work"].on{box-shadow:0 0 0 6px var(--bg),0 0 0 9px var(--acct)}
+/* ---------- Volt: cleaner, lighter ---------- */
+html[data-theme="volt"]{--chip:#1f211b;--line:#2a2c24}
+/* toasts: slim dark strip above the dock */
+html[data-theme="volt"] .toast{top:auto;bottom:calc(96px + var(--safe-b));background:#1f211b;color:var(--text);box-shadow:inset 0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.5);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;padding:10px 16px;border-radius:14px;max-width:86vw}
+/* credit only in Settings */
+html[data-theme="volt"] body:not([data-view="sys"]) .credit{display:none}html[data-theme="volt"] .credit{font-size:11px;letter-spacing:.08em;text-transform:none;opacity:.6}
+/* general sizing */
+html[data-theme="volt"] .label,html[data-theme="volt"] .lsect{font-size:11px;letter-spacing:.12em;font-weight:600}
+html[data-theme="volt"] .pill{height:42px;font-size:15px;font-weight:600}
+html[data-theme="volt"] .pill.o,html[data-theme="volt"] .pill.engage{height:52px}
+html[data-theme="volt"] .panel{padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line)}
+/* home */
+html[data-theme="volt"] .hero2,html[data-theme="volt"] .lfoot{display:none}
+html[data-theme="volt"] .lhead h1{font-size:24px;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+html[data-theme="volt"] .pcard{padding:16px;border-radius:24px;gap:4px}
+html[data-theme="volt"] .pcard .pn{font-size:28px}
+html[data-theme="volt"] .pcard .gobtn{height:50px;font-size:18px;margin-top:8px}
+html[data-theme="volt"] .pcard .gobtn small{display:none}
+html[data-theme="volt"] .qtiles{grid-template-columns:repeat(4,1fr);gap:6px}
+html[data-theme="volt"] .qtile,html[data-theme="volt"] .qtile:last-child{background:var(--chip);min-height:0;padding:12px 6px 10px;border-radius:18px;align-items:center;text-align:center;gap:6px;box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme="volt"] .qtile:last-child :is(b,small,i){color:var(--text)}
+html[data-theme="volt"] .qtile i{width:34px;height:34px;border-radius:17px;background:#2a2c24;font-size:18px;color:var(--c)!important}
+html[data-theme="volt"] .qtile:last-child i{background:#2a2c24}
+html[data-theme="volt"] .qtile b{font-size:13px;font-weight:600;font-family:var(--font)}
+html[data-theme="volt"] .qtile small{display:none}
+html[data-theme="volt"] .recent{background:transparent;padding:10px 4px;border-radius:0;border-bottom:1px solid var(--line);margin:0}
+html[data-theme="volt"] .pchip{height:36px;font-size:13px}
+/* bottom dock: icons + small labels, no ring */
+html[data-theme="volt"] nav button:not([data-v="work"]){font-size:11px!important;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:54px}
+html[data-theme="volt"] nav :is([data-v="home"],[data-v="log"],[data-v="sys"])::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html[data-theme="volt"] nav [data-v="home"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='3'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+html[data-theme="volt"] nav [data-v="log"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M21 20H3'/%3E%3C/svg%3E")}
+html[data-theme="volt"] nav [data-v="sys"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h4M12 17h8'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='10' cy='17' r='2'/%3E%3C/svg%3E")}
+html[data-theme="volt"] nav .navhome svg{width:20px;height:20px}html[data-theme="volt"] nav .navhome::after{content:"Home";font-size:11px}
+html[data-theme="volt"] nav [data-v="work"].on{box-shadow:0 0 0 6px var(--bg)}
+/* workout: slimmer set rows */
+html[data-theme="volt"] .ex .body{border-radius:20px;padding:12px}
+html[data-theme="volt"] .ex .stripe{display:none}html[data-theme="volt"] .ex{grid-template-columns:1fr}
+html[data-theme="volt"] .ex h3{font-size:18px;text-transform:none;letter-spacing:0;font-family:var(--disp);font-weight:700}
+html[data-theme="volt"] .meta{font-size:11px}
+html[data-theme="volt"] .info{height:26px;padding:0 10px;border-radius:13px;background:#2a2c24;color:var(--text);font-size:12px;letter-spacing:.04em}
+html[data-theme="volt"] .set{grid-template-columns:24px 1fr 112px 44px;margin-top:4px}
+html[data-theme="volt"] .wbtn{height:42px;border-radius:12px;background:#24261f;color:var(--acct);font-size:20px;box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme="volt"] .step{height:42px;border-radius:12px;background:#24261f}
+html[data-theme="volt"] .step button{background:transparent!important;color:var(--muted);font-size:20px;border-radius:12px!important}
+html[data-theme="volt"] .step span{font-size:20px}
+html[data-theme="volt"] .chk{height:42px;border-radius:12px;font-size:20px;background:#24261f}
+html[data-theme="volt"] .set.logged .wbtn{background:#24261f;color:var(--muted)}html[data-theme="volt"] .set.logged .step span{color:var(--muted)}
+html[data-theme="volt"] .acd.ph{height:16px;margin:2px 0 0 30px;font-size:10px;opacity:.6}
+html[data-theme="volt"] .warm button{border-radius:12px;padding:8px 10px;font-size:14px;background:transparent;box-shadow:inset 0 -1px 0 var(--line);border-radius:0}
+html[data-theme="volt"] .sec-h .bar{height:2px;border-radius:1px}
+/* plan */
+html[data-theme="volt"] .hero svg{width:84px;height:84px}
+html[data-theme="volt"] .herot h2{font-size:22px;letter-spacing:0;text-transform:none;color:var(--text);font-family:var(--disp)}
+html[data-theme="volt"] .hero .pill{height:36px;font-size:14px;background:#24261f!important;color:var(--text)!important}
+html[data-theme="volt"] .legend span{font-size:10px}
+html[data-theme="volt"] .drill{min-height:52px;border-radius:16px;margin-bottom:6px}
+html[data-theme="volt"] .drill .dtag{width:44px;background:transparent!important;color:var(--muted)!important;font-size:13px}
+html[data-theme="volt"] .drill .dmain b{font-size:16px;text-transform:none;letter-spacing:0}
+html[data-theme="volt"] .drill .dmain small,html[data-theme="volt"] .drill .dstat{font-size:10px}
+html[data-theme="volt"] .drow{height:48px;border-radius:14px}
+html[data-theme="volt"] .dnext{border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+html[data-theme="volt"] .dnext .dtab{width:6px;font-size:0;padding:0}
+html[data-theme="volt"] .dname{font-size:24px;text-transform:none;letter-spacing:-.01em;font-family:var(--disp)}
+html[data-theme="volt"] .tgt{font-size:14px}
+html[data-theme="volt"] .drow .dtab{width:40px;background:transparent!important;color:var(--muted)!important;font-size:13px}
+html[data-theme="volt"] .drow{background:var(--chip)}
+html[data-theme="volt"] .hero2{display:none!important}
+html[data-theme="volt"] .toast{white-space:nowrap}
+html[data-theme="volt"] nav [data-v="work"].on{background:var(--acct)!important;color:var(--on)!important}
+html[data-theme="volt"] .ring{transform:scale(.72);transform-origin:left center;margin-right:-34px}
+html[data-theme="volt"] .wkbtns button{height:34px;font-size:13px;background:#24261f!important;color:var(--text)!important;border-radius:17px!important}
+html[data-theme="volt"] .hrep{font-size:13px}
+
+/* breathing: colour by breath step, pace control, colour-blind word */
+.sa-full{--bcol:var(--dot)}
+.v-breathe .sa-stage{touch-action:none}
+.sa-bc{fill:var(--bcol);opacity:.92;transition:fill .2s}.sa-sqp{stroke:var(--bcol)}.sa-sqd{fill:var(--bcol)}.sa-rp{stroke:var(--bcol)}
+html[data-theme="monoc"] .sa-full .sa-bc,html[data-theme="monoc"] .sa-full .sa-sqd{stroke:#fff;stroke-width:3}
+.sa-bl{color:var(--bcol)}
+html[data-theme="monoc"] .sa-full .sa-bl{color:var(--ink)}
+.sa-brc{display:flex;gap:8px;align-items:center}
+.sa-pace{height:38px;padding:0 12px;border-radius:19px;background:var(--bt);color:var(--bi);font-size:13px;font-weight:700}
+.sa-pdots{display:flex;align-items:center;gap:5px;margin-top:2px;flex-wrap:wrap;justify-content:center}.sa-pdots i{width:7px;height:7px;border-radius:4px;background:var(--ink);opacity:.3}.sa-pdots i.mid{width:3px}
+.sa-pdots i.on{opacity:1;background:var(--bcol);width:16px}.sa-pdots span{font-size:12px;opacity:.75;margin-left:6px}
+.sa-cbw{display:none;position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:min(16vw,9vh);letter-spacing:.02em;color:#000;-webkit-text-stroke:2px #fff;paint-order:stroke fill;pointer-events:none}
+body.cb .sa-cbw{display:block}
+.sa-stage{position:relative}
+.v-breathe .sa-stage .sa-cbw{top:calc(50% - 1.2em)}
+/* colour-blind friendly: symbols wherever colour carries meaning */
+.cbi,.cbs{display:none;font-style:normal}
+body.cb .cbi{display:inline-block;margin-right:6px}
+body.cb .cbs{display:inline-block;font-size:12px;width:12px;text-align:center}
+body.cb .legend i{display:none}
+body.cb .banner.red::before{content:"⚠ ";font-weight:800}
+body.cb .set.logged .n::after{content:" ✓"}
+body.cb .qtile[data-qq="sauna"] b::before{content:"♨ "}
+.vkey{margin-top:10px}.vkey summary{font-size:14px;font-weight:700;padding:8px 0;cursor:pointer;color:var(--text)}
+.vkey div{display:flex;gap:10px;padding:5px 0;font-size:13px;border-top:1px solid var(--dim)}.vkey div b{width:92px;flex:none;color:var(--text)}.vkey div span{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -785,15 +884,17 @@ const THEMES=[
  {id:"starship",name:"Starship",sub:"Console frame · Engage / Impulse burst",sw:["#ff9c3a","#cc99ff","#9999ff","#000"],meta:"#000000"},
  {id:"volt",name:"Volt",sub:"Dark · electric chartreuse · floating dock",sw:["#0e0f0c","#d7ff3e","#b9b4ff","#f2f1ea"],meta:"#0e0f0c"}];
 const WORDS={
- starship:{engage:"Engage",burst:"Impulse burst",done:"Drill complete",eng:"Engineering",logs:"Logs",cmd:"Command",train:"Training",warm:"Pre-flight check",cool:"Cool-down",end:"End drill",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Acknowledge"},
- monoc:{engage:"Start",burst:"Cardio burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done"},
- volt:{engage:"Start workout",burst:"Burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done"},};
+ starship:{engage:"Engage",burst:"Impulse burst",done:"Drill complete",eng:"Engineering",logs:"Logs",cmd:"Command",train:"Training",warm:"Pre-flight check",cool:"Cool-down",end:"End drill",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Acknowledge",vStart:"Commence",vPause:"All stop",vResume:"Proceed",vTime:"Chrono",today:"On duty",drill:"drill",bursts:"Impulse bursts",qstart:"Commence"},
+ monoc:{engage:"Start",burst:"Cardio burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done",vStart:"Start",vPause:"Pause",vResume:"Resume",vTime:"Time",today:"Today",drill:"workout",bursts:"Cardio bursts",qstart:"Start"},
+ volt:{engage:"Start workout",burst:"Burst",done:"Workout complete",eng:"Settings",logs:"Logs",cmd:"Plan",train:"Workout",warm:"Warm-up",cool:"Cool-down",end:"Finish workout",programs:"My programs",newp:"New program",alllogs:"All logs",ack:"Done",vStart:"Start",vPause:"Pause",vResume:"Resume",vTime:"Time",today:"Today",drill:"workout",bursts:"Bursts",qstart:"Start"},};
 const themeId=()=>{const t=(S.settings||{}).theme; return THEMES.some(x=>x.id===t)?t:"monoc"};
 function W(k){ const set=(S.settings||{}).words===false?"starship":themeId(); return (WORDS[set]||WORDS.starship)[k]||WORDS.starship[k]||k; }
+const ST_SYM={complete:"✓",progress:"◐",today:"●",skipped:"✕",upcoming:"○"};
 function applyTheme(){
   const t=themeId(); document.documentElement.setAttribute("data-theme",t);
   const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content",(THEMES.find(x=>x.id===t)||{}).meta||"#000");
   document.querySelectorAll("nav [data-w]").forEach(b=>b.textContent=W(b.dataset.w));
+  document.body.classList.toggle("cb",!!(S.settings&&S.settings.cb));
 }
 /* ---------- storage (localStorage + IndexedDB mirror) ---------- */
 const SKEY="monarch.sizeprotocol.v1";
@@ -910,6 +1011,7 @@ function render(){
   if(VIEW!=="work"){ const ts=$("#tsheet"); if(ts){ ts.classList.add("hidden"); document.body.classList.remove("tsheet-on"); tmKey=""; } if(VIEW!=="quick") vcStop(); }
   sideInfo(); $("#frame").classList.toggle("norail",["work","home","landing","quick","build"].includes(VIEW)); $("#frame").classList.toggle("notitle",VIEW==="home"||VIEW==="landing");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));
+  document.body.dataset.view=VIEW;
   if(VIEW==="landing") vLanding(); else if(!PROG && (VIEW==="home"||VIEW==="work")) vEmpty(); else ({home:vHome,work:vWork,log:vLog,sys:vSys,quick:vQuick,build:vBuild})[VIEW]();
   window.scrollTo(0,0);
 }
@@ -987,7 +1089,7 @@ function vHome(){
       <div class="hrep">${reps}</div>
       <div class="wkbtns"><button class="l" id="wPrev" ${w<=1?"disabled":""}>${w>1?"W"+(w-1):"—"}</button><button class="l" id="wNext" ${w>=NW?"disabled":""}>${w<NW?"W"+(w+1):"—"}</button></div>
     </div></div>
-    <div class="legend">${[["complete","Complete"],["progress","In progress"],["today","On duty"],["skipped","Missed"],["upcoming","Scheduled"]].map(([k,t])=>`<span><i style="background:${k==="upcoming"?"var(--legu)":ST_COL[k]}"></i>${t}</span>`).join("")}</div>`;
+    <div class="legend">${[["complete","Complete"],["progress","In progress"],["today",W("today")],["skipped","Missed"],["upcoming","Scheduled"]].map(([k,t])=>`<span><i style="background:${k==="upcoming"?"var(--legu)":ST_COL[k]}"></i><em class="cbs">${ST_SYM[k]}</em>${t}</span>`).join("")}</div>`;
   if(needBackup) h+=`<div class="banner red note">No backup in over a week. <b>Systems → Back up</b> keeps your data safe if the phone clears website data.</div>`;
   if(memOnly) h+=`<div class="banner red note">This browser is refusing storage. Logs will be lost when you close it.</div>`;
   if(w!==p.w) h+=`<button class="pill d" id="wBack" style="width:100%;margin-bottom:8px">Back to current week (W${p.w})</button>`;
@@ -996,7 +1098,7 @@ function vHome(){
     const s=st[d], k=key(w,d), name=esc(DAYS[d-1].name), tab=ST_COL[s], tfg=s==="upcoming"?"var(--text)":"var(--on)";
     const started=S.logs.some(l=>inP(l)&&l.w===w&&l.d===d);
     if(d===selD){
-      const lbl={today:"On duty",progress:"In progress",complete:"Complete",skipped:"Missed",upcoming:"Scheduled"}[s];
+      const lbl={today:W("today"),progress:"In progress",complete:"Complete",skipped:"Missed",upcoming:"Scheduled"}[s];
       const btn=s==="complete"?"Review":started?"Resume":W("engage");
       h+=`<div class="dnext"><div class="dtab top" style="background:${tab};color:${tfg}">${DAY_CODES[d-1]}</div><div class="dbody">
         <div class="label" style="color:${ST_TXT[s]}">${lbl} · about 20 min</div><div class="dname">${name}</div>
@@ -1059,7 +1161,7 @@ function exComplete(it){return it.rows.every(r=>r.logged)}
 function visibleIdx(){return cur.list.map((it,ei)=>ei).filter(ei=>cur.list[ei].section==="core"||addOpen)}
 function activeEi(){
   if(AC && cur && AC.w===cur.w && AC.d===cur.d && AC.phase==="wait"){
-    return {key:"acwait", acc:"var(--sky)", frac:0, big:mmss(AC.dur), small:"Waiting", st:voiceOn()?'Say "Commence"':"Tap Start", title:W("burst"), meta:AC.label+" · "+AC.dur+" s",
+    return {key:"acwait", acc:"var(--sky)", frac:0, big:mmss(AC.dur), small:"Waiting", st:voiceOn()?'Say "'+W("vStart")+'"':"Tap Start", title:W("burst"), meta:AC.label+" · "+AC.dur+" s",
       chips:[{t:"Ready "+(tmLead()||0),s:""},{t:W("burst")+" "+AC.dur,s:""}], btns:[["Start","accom","s"],["Skip","acskip","d"]]};
   }
   if(AC && cur && AC.w===cur.w && AC.d===cur.d){
@@ -1108,7 +1210,7 @@ function burstHTML(exId,si,between){
 }
 function liveBurst(){
   const now=Date.now();
-  if(AC.phase==="wait") return `<div class="acl ready"><span class="t" id="acT2">▶</span><span class="w"><small>SAY "COMMENCE" · NEXT</small><b>${esc(AC.label)}</b></span><button class="pill s" id="acCom">Start</button><button class="pill d" id="acSkip">Skip</button></div>`;
+  if(AC.phase==="wait") return `<div class="acl ready"><span class="t" id="acT2">▶</span><span class="w"><small>SAY "${esc(W("vStart").toUpperCase())}" · NEXT</small><b>${esc(AC.label)}</b></span><button class="pill s" id="acCom">Start</button><button class="pill d" id="acSkip">Skip</button></div>`;
   if(AC.phase==="ready"){
     const left=Math.max(0,Math.ceil(((AC.frozenAt||now)-0>0?(AC.readyEnd-(AC.frozenAt||now)):0)/1000));
     return `<div class="acl ready"><span class="t" id="acT2">${left}</span><span class="w"><small>GET READY · NEXT</small><b>${esc(AC.label)}</b></span><button class="pill s" id="acGo">Go now</button><button class="pill d" id="acSkip">Skip</button></div>`;
@@ -1212,7 +1314,7 @@ function vWork(){
   cur.list.forEach((it,ei)=>{
     if(it.section==="add" && cur.list[ei-1].section==="core"){
 
-      h+=`<div class="tl">${railHTML(prevDone?LINE_DONE:LINE_TODO,DOT(10,"var(--lav)"),addOpen?LINE_TODO:"var(--bg)")}<div class="tlc"><button class="tlrow" id="addTog"><span class="tn" style="color:var(--lbl)">${addOpen?"▾":"+"} Secondary drill</span><span class="tm">${PROG.addOnMinutes||10} min · ${cur.list.filter(x=>x.section==="add").length} lifts · optional</span></button></div></div>`;
+      h+=`<div class="tl">${railHTML(prevDone?LINE_DONE:LINE_TODO,DOT(10,"var(--lav)"),addOpen?LINE_TODO:"var(--bg)")}<div class="tlc"><button class="tlrow" id="addTog"><span class="tn" style="color:var(--lbl)">${addOpen?"▾":"+"} Secondary ${esc(W("drill"))}</span><span class="tm">${PROG.addOnMinutes||10} min · ${cur.list.filter(x=>x.section==="add").length} lifts · optional</span></button></div></div>`;
     }
     if(it.section==="add" && !addOpen) return;
 
@@ -1237,7 +1339,7 @@ function vWork(){
     <button class="tlrow" id="coolTog"><span class="tn" style="color:${cDone?"var(--muted)":"var(--sky)"}">${coolOpen?"▾":"▸"} ${esc(W("cool"))}</span><span class="tm" style="color:${cDone?"var(--ok)":"var(--muted)"}">${M.cool.length} / ${day.cool.length}</span></button>
     ${coolOpen?checklist(day.cool,M.cool,"data-ci",day.coolMv):""}</div></div>`;
   h+=`</div><button class="pill g" id="finish" style="width:100%;height:60px;font-size:22px;margin:14px 0 6px">${esc(W("end"))}</button>
-    <button class="pill d" id="delDrill" style="display:block;margin:14px auto 8px;color:var(--redt);font-size:14px;padding:8px 16px;box-shadow:inset 0 0 0 2px var(--red);background:transparent">Delete drill log</button>`;
+    <button class="pill d" id="delDrill" style="display:block;margin:14px auto 8px;color:var(--redt);font-size:14px;padding:8px 16px;box-shadow:inset 0 0 0 2px var(--red);background:transparent">Delete ${esc(W("drill"))} log</button>`;
   $("#view").innerHTML=h;
   $("#warmTog").onclick=()=>{warmOpen=!warmOpen;vWork()};
   const ct=$("#coolTog"); if(ct) ct.onclick=()=>{coolOpen=!coolOpen;vWork()};
@@ -1467,7 +1569,7 @@ function tmModel(){
   const now=Date.now();
   if(TM&&TM.waiting){
     const T=TM, p0=T.phases.find(p=>p.k==="work")||T.phases[0];
-    return {key:"wait", acc:"var(--lbl)", frac:0, big:mmss(p0.dur), small:"Waiting", st:voiceOn()?'Say "Commence"':"Tap Start", title:T.title, meta:T.meta,
+    return {key:"wait", acc:"var(--lbl)", frac:0, big:mmss(p0.dur), small:"Waiting", st:voiceOn()?'Say "'+W("vStart")+'"':"Tap Start", title:T.title, meta:T.meta,
       chips:T.phases.filter(p=>p.chip).map(p=>({t:p.chip,s:""})), btns:[["Start","commence","o"],["Not now","dismiss","d"]]};
   }
   if(TM){
@@ -1552,12 +1654,12 @@ function setVoice(on){
   if(!on){ if(TM&&TM.waiting&&TM.auto) TM=null; if(AC&&AC.phase==="wait") acCommence(); }
   if(VIEW==="work") vWork(); else vcSync();
 }
-const VCMD=[["commence",/\b(commence[sd]?|commencing|commen[cs]e|kamen[cs]e)\b/],
-  ["allstop",/\b(all[ -]?stop(s|ped)?|all stuff|alls top|ol stop|hall stop)\b/],
-  ["proceed",/\b(proceed(s|ed|ing)?|pro[ -]?seed|precede|procede)\b/],
-  ["reset",/\b(re[ -]?set(s)?|restart|re[ -]?start)\b/],
-  ["end",/^(end|and|ends?) (session|the session|it)$|^end session$|^finish(ed)?$/],
-  ["chrono",/^(chrono|chronos|chrono's|crono|kronos?|krono|chromo|chrome)$/]];
+const VCMD=[["commence",/\b(commence[sd]?|commencing|commen[cs]e|kamen[cs]e)\b|^(begin|launch|ignite|start)$/],
+  ["allstop",/\b(all[ -]?stop(s|ped)?|all stuff|alls top|ol stop|hall stop)\b|^(pause|paws|hold|freeze)$/],
+  ["proceed",/\b(proceed(s|ed|ing)?|pro[ -]?seed|precede|procede)\b|^(resume|continue|unpause|un ?pause)$/],
+  ["reset",/\b(re[ -]?set(s)?|restart|re[ -]?start)\b|^(redo|re do)$/],
+  ["end",/^(end|and|ends?) (session|the session|it)$|^end session$|^finish(ed)?$|^(done|complete|wrap up|wrap it)$/],
+  ["chrono",/^(chrono|chronos|chrono's|crono|kronos?|krono|chromo|chrome|time|remaining|status)$/]];
 function vcMatch(raw){
   const t=(raw||"").toLowerCase().replace(/[^a-z' -]/g," ").replace(/\s+/g," ").trim();
   if(!t || /\b(google|hey|ok)\b/.test(t)) return null;
@@ -1566,8 +1668,11 @@ function vcMatch(raw){
   return null;
 }
 const VC_LABEL={commence:"Commence",allstop:"All stop",proceed:"Proceed",reset:"Reset",end:"End session",chrono:"Chrono"};
+const VC_WORDS={commence:["Commence","Begin","Launch","Ignite","Start"],allstop:["All stop","Pause","Hold","Freeze"],proceed:["Proceed","Resume","Continue","Unpause"],reset:["Reset","Restart","Redo"],end:["End session","Finish","Done","Complete"],chrono:["Chrono","Time","Remaining","Status"]};
+const VC_THEMEKEY={commence:"vStart",allstop:"vPause",proceed:"vResume",chrono:"vTime"};
+function vcWordList(k){ const first=VC_THEMEKEY[k]?W(VC_THEMEKEY[k]):VC_WORDS[k][0]; return [first,...VC_WORDS[k].filter(w=>w!==first)]; }
 function vcRun(k){
-  VC.heard=VC_LABEL[k]; VC.heardUntil=Date.now()+1300;
+  VC.heard=VC_THEMEKEY[k]?W(VC_THEMEKEY[k]):VC_LABEL[k]; VC.heardUntil=Date.now()+1300;
   if(VIEW==="quick"){ qVoice(k); return; }
   const now=Date.now();
   if(k==="commence"){ if(TM&&TM.waiting) tmCommence(); else if(!TM&&AC&&AC.phase==="wait") acCommence(); }
@@ -2030,7 +2135,10 @@ function saViewHTML(v,Q,P){
   if(v==="breathe"){ const m=saBreath(P.k), box=m==="box", C=(2*Math.PI*146).toFixed(1);
     return `<svg class="sa-viz sa-br" viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="146" class="sa-rt"/><circle id="saRing" cx="160" cy="160" r="146" class="sa-rp" stroke-dasharray="0 ${C}" transform="rotate(-90 160 160)"/>
       ${box?`<rect x="55" y="55" width="210" height="210" rx="16" class="sa-sq"/><path id="saSqP" d="" class="sa-sqp"/><circle id="saSqD" cx="55" cy="265" r="14" class="sa-sqd"/>`:`<circle id="saBc" cx="160" cy="160" r="60" class="sa-bc"/>`}</svg>
-      <div class="sa-bl" id="saBl">Breathe in</div><button class="sa-meth" id="saMeth">${esc(BREATH[m].name)} ▾</button>`; }
+      <div class="sa-cbw" id="saCbw" aria-hidden="true">IN</div>
+      <div class="sa-bl" id="saBl">Breathe in</div>
+      <div class="sa-brc"><button class="sa-pace" data-pace="1" aria-label="Slower">Slower</button><button class="sa-meth" id="saMeth">${esc(BREATH[m].name)} ▾</button><button class="sa-pace" data-pace="-1" aria-label="Faster">Faster</button></div>
+      <div class="sa-pdots" aria-label="Pace ${saPaceLabel()}">${[-3,-2,-1,0,1,2,3].map(i=>`<i class="${i===saPace()?"on":""}${i===0?" mid":""}"></i>`).join("")}<span>${saPaceLabel()} · swipe up or down for method</span></div>`; }
   return ""; }
 function saFillHTML(k){ return `<div class="sa-fill ${k}" id="saFillL">${k==="cold"?`<svg class="sa-frost" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path d="${saFrostPath()}"/></svg>`:`<i class="sa-glowband"></i>`}</div>`; }
 let SA_FROST=null;
@@ -2038,8 +2146,13 @@ function saFrostPath(){ if(SA_FROST) return SA_FROST; let x=0,d="M0 30",s=7;
   const rnd=()=>{ s=(s*9301+49297)%233280; return s/233280; };
   while(x<400){ const w=10+rnd()*18, h=rnd()<.7?6+rnd()*18:22+rnd()*12; d+=` L${(x+w*.45).toFixed(0)} ${(30-h).toFixed(0)} L${(x+w).toFixed(0)} ${(30+rnd()*4).toFixed(0)}`; x+=w; }
   return SA_FROST=d+" L400 36 L0 36 Z"; }
-function saBreathState(Q){ const P=Q.phases[Q.idx], m=BREATH[saBreath(P.k)], tot=m.steps.reduce((a,s)=>a+s[1],0); let t=qElapsed(Q)%tot;
-  for(const [k,d] of m.steps){ if(t<d) return {k,p:t/d,steps:m.steps}; t-=d; } return {k:"in",p:0,steps:m.steps}; }
+function saPace(){ const v=S.breathPace|0; return Math.max(-3,Math.min(3,v)); }
+function saPaceLabel(){ const v=saPace(); return v===0?"Normal pace":v>0?`Slower ${v} of 3`:`Faster ${-v} of 3`; }
+function saSteps(k){ const m=BREATH[saBreath(k)], add=saPace()/3; return m.steps.map(([n,d])=>[n,Math.max(1,d+add)]); }
+const BR_COL={sauna:{in:"#ffc233",top:"#ffc233",hold:"#ffffff",hold2:"#ffffff",out:"#e0482a"},cold:{in:"#7fe9ff",top:"#7fe9ff",hold:"#ffffff",hold2:"#ffffff",out:"#3a63e0"}};
+function mixHex(a,b,t){ const pa=[1,3,5].map(i=>parseInt(a.slice(i,i+2),16)), pb=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16)); return "rgb("+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t)).join(",")+")"; }
+function saBreathState(Q){ const P=Q.phases[Q.idx], steps=saSteps(P.k), tot=steps.reduce((a,s)=>a+s[1],0); let t=qElapsed(Q)%tot;
+  for(let i=0;i<steps.length;i++){ const [k,d]=steps[i]; if(t<d) return {k,p:t/d,steps,prev:steps[(i-1+steps.length)%steps.length][0]}; t-=d; } return {k:"in",p:0,steps,prev:"out"}; }
 function saAnim(){ const Q=QD(); if(!Q||Q.type!=="sauna"||!$("#saBl")){ SA_RAF=0; return; } SA_RAF=requestAnimationFrame(saAnim);
   const b=saBreathState(Q), ease=x=>.5-.5*Math.cos(Math.PI*x), lo=.42;
   let sc; if(b.k==="in") sc=lo+(b.steps.some(s=>s[0]==="top")?.8-lo:1-lo)*ease(b.p); else if(b.k==="top") sc=.8+.2*ease(b.p); else if(b.k==="hold") sc=1; else if(b.k==="out") sc=1-(1-lo)*ease(b.p); else sc=lo;
@@ -2047,7 +2160,9 @@ function saAnim(){ const Q=QD(); if(!Q||Q.type!=="sauna"||!$("#saBl")){ SA_RAF=0
   const dot=$("#saSqD"); if(dot){ const side=["in","hold","out","hold2"].indexOf(b.k), x0=55,y0=55,L=210, p=b.p;
     const pts=[[x0,y0+L-L*p],[x0+L*p,y0],[x0+L,y0+L*p],[x0+L-L*p,y0+L]][side]; dot.setAttribute("cx",pts[0].toFixed(1)); dot.setAttribute("cy",pts[1].toFixed(1));
     const st=[[x0,y0+L],[x0,y0],[x0+L,y0],[x0+L,y0+L]][side]; $("#saSqP").setAttribute("d",`M${st[0]} ${st[1]} L${pts[0].toFixed(1)} ${pts[1].toFixed(1)}`); }
-  const l=$("#saBl"), t=Q.state==="paused"?"Paused":BR_LABEL[b.k]; if(l.textContent!==t) l.textContent=t; }
+  const l=$("#saBl"), t=Q.state==="paused"?"Paused":BR_LABEL[b.k]; if(l.textContent!==t) l.textContent=t;
+  const pal=BR_COL[Q.phases[Q.idx].k], col=mixHex(pal[b.prev],pal[b.k],Math.min(1,b.p/.35)), fs=document.getElementById("saFull"); if(fs) fs.style.setProperty("--bcol",col);
+  const w=$("#saCbw"), wt=Q.state==="paused"?"II":{in:"IN",top:"IN",hold:"HOLD",hold2:"HOLD",out:"OUT"}[b.k]; if(w&&w.textContent!==wt) w.textContent=wt; }
 let SA_RAF=0, SA_PEEK=0;
 function saPeek(){ SA_PEEK=Date.now()+3500; saPaint(); }
 function saMethodHTML(k){ return `<div class="sa-scrim" id="saMX"></div><section class="sa-info" aria-label="Breathing method"><div class="sa-ih"><b>Breathing method</b><button id="saMC" aria-label="Close">✕</button></div>
@@ -2057,22 +2172,22 @@ function saMethodHTML(k){ return `<div class="sa-scrim" id="saMX"></div><section
   <div class="note muted" style="font-size:12px;margin-top:10px">No rapid "power" breathing here: it can cause blackouts in or near water.</div></section>`; }
 function saInfoHTML(Q){ const act=k=>Q.phases.reduce((a,p,i)=>a+(p.k===k?(Q.act[i]||0):0),0)+(Q.phases[Q.idx].k===k&&(Q.state==="run"||Q.state==="paused")?Math.floor(qElapsed(Q)):0);
   const tot=act("sauna")+act("cold");
-  const vk=[["Commence","Start the session or the next phase"],["All stop","Pause the timer"],["Proceed","Carry on after a pause"],["Reset","Restart this phase"],["Chrono","Hear the time left"],["End session","Finish and go to the summary"]];
+  const vk=[["commence","Start the session or the next phase"],["allstop","Pause the timer"],["proceed","Carry on after a pause"],["reset","Restart this phase"],["chrono","Hear the time left"],["end","Finish and go to the summary"]].map(([k,d])=>{ const ws=vcWordList(k); return [ws[0],d+" · also "+ws.slice(1).join(", ")]; });
   return `<div class="sa-scrim" id="saInfoX"></div><section class="sa-info" aria-label="Session info"><div class="sa-ih"><b>Session</b><button id="saInfoC" aria-label="Close">✕</button></div>
     <div class="sa-tot"><div><small>Total</small><b>${mmss(tot)}</b></div><div><small>Sauna</small><b>${mmss(act("sauna"))}</b></div><div><small>Cold</small><b>${mmss(act("cold"))}</b></div></div>
-    ${Q.phases.map((p,i)=>`<div class="sa-pl ${i===Q.idx?"cur":""}"><i class="${p.k}"></i><span>${SA_NAME[p.k]} · round ${saRound(Q,i)}</span><em>${i<Q.idx?((Q.skipped||[])[i]?"skipped":mmss(Q.act[i]||0)+" ✓"):i===Q.idx&&Q.state!=="wait"?mmss(Math.floor(qElapsed(Q)))+" of "+mmss(p.secs):mmss(p.secs)}</em></div>`).join("")}
+    ${Q.phases.map((p,i)=>`<div class="sa-pl ${i===Q.idx?"cur":""}"><i class="${p.k}"></i><span class="cbi">${p.k==="sauna"?"♨":"❄"}</span><span>${SA_NAME[p.k]} · round ${saRound(Q,i)}</span><em>${i<Q.idx?((Q.skipped||[])[i]?"skipped":mmss(Q.act[i]||0)+" ✓"):i===Q.idx&&Q.state!=="wait"?mmss(Math.floor(qElapsed(Q)))+" of "+mmss(p.secs):mmss(p.secs)}</em></div>`).join("")}
     <details class="sa-vk" ${voiceOn()?"":"open"}><summary>Voice commands${voiceOn()?"":" · voice is off in Settings"}</summary>${vk.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("")}</details></section>`; }
 function vSauna(){ const Q=QD(); let h="";
   document.body.classList.toggle("sa-on",Q.state!=="setup"&&Q.state!=="finish"); orientSync();
   if(Q.state==="setup"){ setTitle("Sauna · cold plunge","off-plan"); const sum=Q.phases.reduce((a,p)=>a+p.secs,0);
     h+=`<div class="label">Phases · ${saRounds(Q)} rounds · ${mmss(sum)} total</div>`
-      +Q.phases.map((p,i)=>`<div class="sarow ${p.k}"><span class="san"><b>${SA_NAME[p.k]}</b><small>Round ${saRound(Q,i)}</small></span>
+      +Q.phases.map((p,i)=>`<div class="sarow ${p.k}"><span class="san"><b><span class="cbi">${p.k==="sauna"?"♨":"❄"}</span>${SA_NAME[p.k]}</b><small>Round ${saRound(Q,i)}</small></span>
         <button class="pill d" data-sat="${i}:${p.k==="cold"?-30:-60}" aria-label="Less time">−</button><b class="sat">${mmss(p.secs)}</b><button class="pill d" data-sat="${i}:${p.k==="cold"?30:60}" aria-label="More time">+</button></div>`).join("")
       +`<div class="row" style="margin-top:8px"><button class="pill d" id="saAdd">+ Add round</button><button class="pill d" id="saDel" ${Q.phases.length<=2?"disabled":""}>− Remove last</button></div>
       <div class="row" style="margin-top:6px"><button class="pill d" id="saSaveDef">Save as my default</button><button class="pill d" id="saReset0">Reset to 15/4/3/2</button></div>
-      <div class="note muted" style="font-size:12px;margin-top:8px">Each phase starts only when you tap Start or say "Commence". One alert when a phase's time is up.</div>
-      <button class="pill o engage" id="saGo" style="margin-top:12px">${esc(W("engage")==="Engage"?"Commence":"Start")}</button>
-      ${voiceOn()?`<div class="note" style="text-align:center;margin-top:8px;color:var(--inf)">Say "Commence" · voice is on</div>`:""}
+      <div class="note muted" style="font-size:12px;margin-top:8px">Each phase starts only when you tap Start or say "${esc(W("vStart"))}". One alert when a phase's time is up.</div>
+      <button class="pill o engage" id="saGo" style="margin-top:12px">${esc(W("qstart"))}</button>
+      ${voiceOn()?`<div class="note" style="text-align:center;margin-top:8px;color:var(--inf)">Say "${esc(W("vStart"))}" · voice is on</div>`:""}
       <button class="pill d" id="qDiscard" style="width:100%;margin-top:10px">Cancel</button>`;
     $("#view").innerHTML=h+CREDIT; saBind(); return; }
   if(Q.state==="finish"){ setTitle("Sauna · cold plunge","done");
@@ -2083,17 +2198,17 @@ function vSauna(){ const Q=QD(); let h="";
       <button class="pill o engage" id="qSave" style="margin-top:12px">Save session</button><button class="pill d" id="qDiscard" style="width:100%;margin-top:8px">Discard</button>`;
     $("#view").innerHTML=h+CREDIT; saBind(); return; }
   const P=Q.phases[Q.idx], nm=SA_NAME[P.k], rd=`Round ${saRound(Q,Q.idx)} of ${saRounds(Q)}`;
-  const head=`<header class="sa-h"><b class="sa-hn">${Q.state==="wait"?"Up next":nm}</b><span class="sa-rd">${rd}</span>${vcPillHTML()}<button class="sa-ib" id="saInfo" aria-label="Session info and voice commands">i</button><button class="sa-end" id="saEnd">End session</button></header>`;
+  const head=`<header class="sa-h"><b class="sa-hn"><span class="cbi">${P.k==="sauna"?"♨":"❄"}</span>${Q.state==="wait"?"Up next":nm}</b><span class="sa-rd">${rd}</span>${vcPillHTML()}<button class="sa-ib" id="saInfo" aria-label="Session info and voice commands">i</button><button class="sa-end" id="saEnd">End session</button></header>`;
   const nudge=`<div class="sa-nudge"><button data-sn="-30" aria-label="30 seconds less">−30 s</button><button data-sn="30" aria-label="30 seconds more">+30 s</button></div>`;
   if(Q.state==="wait"){
     h=`<div class="sa-full wait ${P.k}" id="saFull">${head}<div class="sa-body">
-      <div class="sa-mid"><div class="sa-up">${nm}</div><div class="sa-t" id="saT" role="timer">${mmss(P.secs)}</div>${nudge}<div class="sa-gap">Getting in · <span id="saGap">0:00</span> · logged quietly</div></div>
-      <div class="sa-s"><button class="sa-go" id="saGo2">Start ${nm.toLowerCase()}</button><div class="sa-hint">${voiceOn()?'or say "Commence"':""}</div></div></div>${Q.info?saInfoHTML(Q):""}</div>`;
+      <div class="sa-mid"><div class="sa-up"><span class="cbi">${P.k==="sauna"?"♨":"❄"}</span>${nm}</div><div class="sa-t" id="saT" role="timer">${mmss(P.secs)}</div>${nudge}<div class="sa-gap">Getting in · <span id="saGap">0:00</span> · logged quietly</div></div>
+      <div class="sa-s"><button class="sa-go" id="saGo2">Start ${nm.toLowerCase()}</button><div class="sa-hint">${voiceOn()?'or say "'+esc(W("vStart"))+'"':""}</div></div></div>${Q.info?saInfoHTML(Q):""}</div>`;
   } else {
     const v=saView(P.k);
     h=`<div class="sa-full ${P.k} v-${v}" id="saFull">${v==="fill"?saFillHTML(P.k):""}${v==="calm"?'<i class="sa-glow" id="saGlow"></i>':""}${head}<div class="sa-body">
       <div class="sa-mid"><div class="sa-stage" id="saStage">${saViewHTML(v,Q,P)}<div class="sa-peek" id="saPeek" hidden></div></div>${saPager(v)}${nudge}</div>
-      <div class="sa-l">${Q.state==="paused"?`<button class="sa-b1" id="saPro">Proceed</button>`:`<button class="sa-b1" id="saStop">All stop</button>`}<button class="sa-b2" id="saRes">Reset</button></div>
+      <div class="sa-l">${Q.state==="paused"?`<button class="sa-b1" id="saPro">${esc(W("vResume"))}</button>`:`<button class="sa-b1" id="saStop">${esc(W("vPause"))}</button>`}<button class="sa-b2" id="saRes">Reset</button></div>
       <div class="sa-r"><button class="sa-b1 alt" id="saEndP">End phase</button><button class="sa-b2" id="saSkip">Skip →</button></div></div>${Q.info?saInfoHTML(Q):""}${Q.picker?saMethodHTML(P.k):""}</div>`;
   }
   $("#view").innerHTML=h; saBind(); saPaint(); vcPillUpdate(); if($("#saBl")&&!SA_RAF) SA_RAF=requestAnimationFrame(saAnim);
@@ -2111,13 +2226,16 @@ function saBind(){ const Q=QD(), b=$, on=(s,f)=>document.querySelectorAll(s).for
   on("[data-sn]",x=>x.onclick=()=>saNudge(+x.dataset.sn));
   cl("#saInfo",()=>{ Q.info=true; vQuick(); });
   on("[data-sv]",x=>x.onclick=()=>saSetView(Q.phases[Q.idx].k,x.dataset.sv));
-  cl("#saMeth",()=>{ Q.picker=true; vQuick(); }); cl("#saMC",()=>{ Q.picker=false; vQuick(); }); cl("#saMX",()=>{ Q.picker=false; vQuick(); });
+  cl("#saMeth",()=>{ Q.picker=true; vQuick(); });
+  on("[data-pace]",x=>x.onclick=()=>{ S.breathPace=Math.max(-3,Math.min(3,saPace()+ +x.dataset.pace)); save(); vQuick(); toast(saPaceLabel()); }); cl("#saMC",()=>{ Q.picker=false; vQuick(); }); cl("#saMX",()=>{ Q.picker=false; vQuick(); });
   on("[data-bm2]",x=>x.onclick=()=>{ S.breath=Object.assign({},S.breath||{},{[Q.phases[Q.idx].k]:x.dataset.bm2}); save(); Q.picker=false; vQuick(); });
   cl("#saMBoth",()=>{ const m=saBreath(Q.phases[Q.idx].k); S.breath={sauna:m,cold:m}; save(); Q.picker=false; vQuick(); toast("Using "+BREATH[m].name+" for both"); });
   const stg=b("#saStage"); if(stg){ let sx=0,sy=0,down=false;
     stg.addEventListener("pointerdown",e=>{ if(e.target.closest("button")) return; down=true; sx=e.clientX; sy=e.clientY; });
     stg.addEventListener("pointerup",e=>{ if(!down) return; down=false; const dx=e.clientX-sx, dy=e.clientY-sy, k=Q.phases[Q.idx].k, i=SA_VIEWS.indexOf(saView(k));
       if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ const n=SA_VIEWS[(i+(dx<0?1:-1)+SA_VIEWS.length)%SA_VIEWS.length]; saSetView(k,n); }
+      else if(saView(k)==="breathe"&&Math.abs(dy)>40&&Math.abs(dy)>Math.abs(dx)){ const ids=Object.keys(BREATH), j=ids.indexOf(saBreath(k)), nm=ids[(j+(dy<0?1:-1)+ids.length)%ids.length];
+        S.breath=Object.assign({},S.breath||{},{[k]:nm}); save(); vQuick(); toast(BREATH[nm].name+" · "+BREATH[nm].sub); }
       else if(Math.abs(dx)<12&&Math.abs(dy)<12&&saView(k)!=="timer") saPeek(); });
     stg.addEventListener("pointercancel",()=>down=false); } cl("#saInfoC",()=>{ Q.info=false; vQuick(); }); cl("#saInfoX",()=>{ Q.info=false; vQuick(); });
   const n=b("#saNote"); if(n) n.oninput=e=>{ Q.note=e.target.value.slice(0,80); qSave(); };
@@ -2214,8 +2332,8 @@ function vQuick(){
         <div class="seg2"><button class="${Q.mode==="sw"?"on":""}" data-qm="sw">Stopwatch</button><button class="${Q.mode==="tm"?"on":""}" data-qm="tm">Timer</button></div>
         ${Q.mode==="tm"?`<div class="panel qset"><div class="qstep">${[-300,-60].map(d=>`<button class="pill d" data-qt="${d}">${d/60}</button>`).join("")}<b>${mmss(Q.target)}</b>${[60,300].map(d=>`<button class="pill d" data-qt="${d}">+${d/60}</button>`).join("")}</div>
           <div class="note muted" style="font-size:12px;text-align:center">When it hits zero it beeps, then keeps counting your overtime.</div></div>`:""}
-        <button class="pill o engage" id="qGo" style="margin-top:12px">${esc(W("engage")==="Engage"?"Commence":W("engage"))}</button>
-        ${voiceOn()?`<div class="note" style="text-align:center;margin-top:8px;color:var(--inf)">Say "Commence" · voice is on ${vcPillHTML()}</div>`:""}
+        <button class="pill o engage" id="qGo" style="margin-top:12px">${esc(W("qstart"))}</button>
+        ${voiceOn()?`<div class="note" style="text-align:center;margin-top:8px;color:var(--inf)">Say "${esc(W("vStart"))}" · voice is on ${vcPillHTML()}</div>`:""}
         <button class="pill d" id="qDiscard" style="width:100%;margin-top:10px">Cancel</button>`;
     } else if(Q.state==="finish"){
       h+=`<div class="panel qdone"><div class="label" style="color:var(--okt)">Session complete · ${esc(Q.activity)}</div><div class="big">${mmss(Q.secs)}</div>
@@ -2228,8 +2346,8 @@ function vQuick(){
         <div class="qring"><svg width="236" height="236" viewBox="0 0 236 236" aria-hidden="true"><circle cx="118" cy="118" r="104" fill="none" style="stroke:var(--dim)" stroke-width="18"/><circle id="qArc" cx="118" cy="118" r="104" fill="none" style="stroke:var(--orange)" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 118 118)"/></svg>
           <div class="qv"><b id="qBig">0:00</b><small id="qSub"></small></div></div>
         <div class="qstats"><div><small>Elapsed</small><b id="qEl">0:00</b></div><div><small>${Q.mode==="tm"?"Target":"Mode"}</small><b>${Q.mode==="tm"?mmss(Q.target):"Stopwatch"}</b></div><div><small>Started</small><b>${new Date(Q.t0).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</b></div></div>
-        <div class="qbtns">${Q.state==="paused"?`<button class="pill s" id="qPro">Proceed</button>`:`<button class="pill p" id="qStop" ${Q.state==="ready"?"disabled":""}>All stop</button>`}<button class="pill d" id="qRes">Reset</button><button class="pill r" id="qEnd">End session</button></div>
-        ${voiceOn()?`<div class="note muted" style="text-align:center;font-size:12px;margin-top:8px">Voice: Commence · All stop · Proceed · Reset · End session</div>`:""}`;
+        <div class="qbtns">${Q.state==="paused"?`<button class="pill s" id="qPro">${esc(W("vResume"))}</button>`:`<button class="pill p" id="qStop" ${Q.state==="ready"?"disabled":""}>${esc(W("vPause"))}</button>`}<button class="pill d" id="qRes">Reset</button><button class="pill r" id="qEnd">End session</button></div>
+        ${voiceOn()?`<div class="note muted" style="text-align:center;font-size:12px;margin-top:8px">Voice: ${[W("vStart"),W("vPause"),W("vResume"),"Reset","End session",W("vTime")].map(esc).join(" · ")} · more in Settings</div>`:""}`;
     }
   } else { // strength
     if(Q.state==="setup"){
@@ -2243,7 +2361,7 @@ function vQuick(){
         ${last?`<div class="qcard"><button class="qcb" data-qs="last"><b>Repeat last</b><span>${esc(last.name)} · ${new Date(last.end).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</span></button></div>`:""}
         ${PROG?`<div class="qcard"><button class="qcb" data-qs="day"><b>Pick a program day</b><span>Do any day from ${esc(PROG.name)} off-schedule</span></button></div>`:""}
         <div class="label" style="margin-top:12px">Options</div>
-        <div class="row"><button class="pill ${Q.bursts?"b":"d"}" id="qoB">Impulse bursts: ${Q.bursts?"On":"Off"}</button></div>
+        <div class="row"><button class="pill ${Q.bursts?"b":"d"}" id="qoB">${esc(W("bursts"))}: ${Q.bursts?"On":"Off"}</button></div>
         ${Q.bursts?`<div class="seg2" style="margin-top:6px">${[20,30,45,60].map(s=>`<button class="${Q.burstSecs===s?"on":""}" data-qbs="${s}">${s} s</button>`).join("")}</div>`:""}
         <div class="row" style="margin-top:6px"><button class="pill ${Q.warm?"b":"d"}" id="qoW">Warm-up: ${Q.warm?"On":"Off"}</button><button class="pill ${Q.coreFin?"b":"d"}" id="qoC">Core finisher: ${Q.coreFin?"On":"Off"}</button></div>
         <div class="note muted" style="font-size:12px;margin-top:8px">Same set rows, timers, bursts and voice as your program. It lands in your logs and never moves your plan.</div>
@@ -2743,7 +2861,7 @@ function sickbayLines(arms){
 function askDeleteDrill(){
   const {w,d}=cur, k=key(w,d), n=S.logs.filter(l=>inP(l)&&l.w===w&&l.d===d).length;
   $("#modal").innerHTML=`<div class="elbow" style="margin-bottom:10px"><div class="cap" style="background:var(--red)"></div><div class="bar"><div class="seg" style="flex:1;background:var(--red);border-radius:0 9px 9px 0"></div></div></div>
-   <div class="big" style="color:var(--redt)">Delete drill log?</div>
+   <div class="big" style="color:var(--redt)">Delete ${esc(W("drill"))} log?</div>
    <div class="note" style="margin:12px 0 14px;font-size:16px;line-height:1.45"><b>W${w} · D${d} · ${esc(DAYS[d-1].name)}</b>: ${n} logged set${n===1?"":"s"}.<br><br>This removes that day's sets, bursts, warm-up and cool-down ticks, clock time and drafts, and clears its complete or missed status. Other days, other history and the program aren't touched. This can't be undone.</div>
    <label class="label" for="delIn">Type DELETE to confirm</label>
    <input id="delIn" autocomplete="off" autocapitalize="characters" spellcheck="false" style="width:100%;margin:8px 0 14px;height:52px;border-radius:12px;border:2px solid var(--red);background:var(--field);color:var(--text);padding:0 14px;font-size:20px;letter-spacing:.12em;-webkit-user-select:text;user-select:text">
@@ -2778,7 +2896,7 @@ function vLog(){
   setTitle(W("logs"),S.logs.length+" sets · "+(S.quick||[]).length+" quick");
   if(!S.logs.length&&!(S.quick||[]).length){$("#view").innerHTML=`<div class="panel note">Nothing logged yet. Your workouts, quick sessions and progress charts will appear here.</div>`;return}
   if(!S.logs.length&&logMode!=="quick") logMode="quick";
-  let h=`<div class="seg3"><button class="${logMode==="drill"?"on":""}" data-lm="drill">By drill</button><button class="${logMode==="exercise"?"on":""}" data-lm="exercise">By exercise</button><button class="${logMode==="quick"?"on":""}" data-lm="quick">Cardio · Quick</button></div>`;
+  let h=`<div class="seg3"><button class="${logMode==="drill"?"on":""}" data-lm="drill">By ${esc(W("drill"))}</button><button class="${logMode==="exercise"?"on":""}" data-lm="exercise">By exercise</button><button class="${logMode==="quick"?"on":""}" data-lm="quick">Cardio · Quick</button></div>`;
   if(logMode==="quick") h+=quickLog();
   else if(logMode==="drill") h+= logDrill?drillDetail(logDrill):drillIndex();
   else h+=exerciseHistory();
@@ -3044,9 +3162,13 @@ function heroArt(){
 function appearanceHTML(){
   let h=`<div class="panel"><div class="label">Appearance</div><div class="thl" role="radiogroup" aria-label="Theme">`;
   THEMES.forEach(t=>{const on=themeId()===t.id; h+=`<button class="thr ${on?"on":""}" role="radio" aria-checked="${on}" data-th="${t.id}"><span class="sw" aria-hidden="true">${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span><span class="tn2"><b>${esc(t.name)}</b><small>${esc(t.sub)}</small></span><span class="rd" aria-hidden="true"></span></button>`});
-  h+=`</div><div class="row" style="margin-top:10px"><button class="pill ${S.settings.words!==false?"b":"d"}" id="wordsT">Theme words: ${S.settings.words!==false?"Match theme":"Starship words"}</button></div>
-    <div class="row" style="margin-top:8px"><button class="pill ${S.settings.home!==false?"b":"d"}" id="homeT">Open to: ${S.settings.home!==false?"Home":"Plan / Command"}</button></div>
-    ${SRX?`<div class="row" style="margin-top:8px"><button class="pill ${voiceOn()?"b":"d"}" id="voiceT">Voice control during timers: ${voiceOn()?"On":"Off"}</button></div><div class="note muted" style="font-size:12px;margin-top:4px">Say Commence, All stop, Proceed or Reset while a timer is up. This device only; needs Wi-Fi.</div>`:""}
+  const sw=themeId()==="volt", T_=(id,on,label,sub)=>sw?`<button class="btog ${on?"on":""}" id="${id}" role="switch" aria-checked="${on}" style="margin-top:8px"><span><b>${esc(label)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span><i></i></button>`
+      :`<div class="row" style="margin-top:8px"><button class="pill ${on?"b":"d"}" id="${id}">${esc(label)}: ${on?"On":"Off"}</button></div>`;
+  const vkey=`<details class="vkey"><summary>Voice commands</summary>${["commence","allstop","proceed","reset","end","chrono"].map(k=>{ const ws=vcWordList(k); return `<div><b>${esc(ws[0])}</b><span>${esc(ws.slice(1).join(" · "))}</span></div>`; }).join("")}<div class="note muted" style="font-size:12px;margin-top:6px">Any word on a line works, in every theme. One or two words at a time; the app only listens while a timer is up.</div></details>`;
+  h+=`</div>${sw?T_("wordsT",S.settings.words!==false,"Theme words","Off: use Starship words everywhere")+T_("homeT",S.settings.home!==false,"Open to Home","Off: open to Plan"):`<div class="row" style="margin-top:10px"><button class="pill ${S.settings.words!==false?"b":"d"}" id="wordsT">Theme words: ${S.settings.words!==false?"Match theme":"Starship words"}</button></div>
+    <div class="row" style="margin-top:8px"><button class="pill ${S.settings.home!==false?"b":"d"}" id="homeT">Open to: ${S.settings.home!==false?"Home":"Plan / Command"}</button></div>`}
+    ${T_("cbT",!!S.settings.cb,"Colour-blind friendly","Adds words, letters and symbols wherever colour carries meaning")}
+    ${SRX?T_("voiceT",voiceOn(),"Voice control during timers","This device only; needs Wi-Fi")+vkey:""}
     <div class="label" style="margin-top:12px">Your name</div><input id="nameIn" class="namein" maxlength="40" autocomplete="name" value="${esc(S.settings.user||"")}" placeholder="Shown at the top of Home">
     <div class="note muted" style="margin-top:6px;font-size:12px">Your theme choice stays until you change it here or reset settings.</div></div>`;
   return h;
@@ -3056,6 +3178,7 @@ function bindAppearance(rerender){
   $("#wordsT").onclick=()=>{S.settings.words=S.settings.words===false; save(); rerender()};
   $("#homeT").onclick=()=>{S.settings.home=S.settings.home===false; save(); rerender()};
   const vt=$("#voiceT"); if(vt) vt.onclick=()=>{ setVoice(!voiceOn()); rerender(); };
+  $("#cbT").onclick=()=>{ S.settings.cb=!S.settings.cb; save(); applyTheme(); rerender(); };
   $("#nameIn").onchange=e=>{S.settings.user=e.target.value.trim().slice(0,40); save(); toast("Name saved")};
 }
 
