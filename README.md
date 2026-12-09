@@ -15,7 +15,7 @@ Application created by S. Scott Larsen · MONOC Engineering
 - Works fully offline after the first load (service worker). Data lives in localStorage with an IndexedDB mirror.
 - **Quick workouts (off-plan):** sauna + cold plunge rounds (default 15/4, 15/3, 15/2, all adjustable, waits for Commence or auto-advances), cardio sessions (any activity, stopwatch or timer with overtime, distance, optional core finisher, voice "End session") and quick strength (start empty, from a routine, repeat last, or any program day; bursts, warm-up and core finisher toggles; save as routine). They go to Logs → Cardio · Quick and never move your plan.
 - **Program builder:** 8 templates (Rising Reps Cycle, HIIT Intervals, Shred, Weight Loss, Station Circuit, Strength Foundation, Push/Pull/Legs, Blank) with switches for bursts, last-set technique, deload, daily core and warm-up; spreadsheet import/export (.xlsx and .csv template); copy a program; exercise library with your own moves. Create with AI: describe your goals, copy a ready-made prompt into Claude, paste the reply back and the program loads.
-- **Themes:** MONOC (default), Starship and Volt (dark, electric chartreuse, floating dock nav).
+- **Themes:** MONOC Light (default), MONOC Dark, Volt and Starship. Light, Dark and Volt share one layout; each theme has its own sounds (Chime, Pulse, Signal), changeable in Settings.
 - **My programs:** keep several programs and switch between them from Home; progress on each is kept.
 
 ## Install on iPhone
